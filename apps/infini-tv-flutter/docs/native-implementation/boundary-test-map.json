@@ -1,0 +1,1039 @@
+{
+  "schemaVersion": 1,
+  "count": 27,
+  "classification": "coverage-characterization",
+  "catalog": {
+    "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/testing/manifest.json",
+    "sha256": "ace8e5f9bcaee097be7601363226bcbbe76fecc6a651d6fba906d37ea1da37b3"
+  },
+  "frozenCatalogCount": 131,
+  "changesCatalog": false,
+  "cases": [
+    {
+      "id": "G1_CACHE_001",
+      "method": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+      "featureId": "FEAT-TV-PLAYER",
+      "relatedLegacyIds": [
+        "LEG-LOCALVIDEO-001",
+        "LEG-LOCALVIDEO-002"
+      ],
+      "relatedMainCaseIds": [
+        "CACHE-02"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.CacheBoundaryTest",
+        "methodName": "G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+        "result": "SUCCESS",
+        "durationMs": 5,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/CacheBoundaryTest.java",
+        "sha256": "ea6fa9c959c3eb48def44cae07558336ec938fada568dc5780cde19558d7426a"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_CACHE_002",
+      "method": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+      "featureId": "FEAT-TV-SCREEN",
+      "relatedLegacyIds": [
+        "LEG-MEDIAPOLICY-001",
+        "LEG-MEDIAPOLICY-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-01"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.CacheBoundaryTest",
+        "methodName": "G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/CacheBoundaryTest.java",
+        "sha256": "ea6fa9c959c3eb48def44cae07558336ec938fada568dc5780cde19558d7426a"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_HEADERS_001",
+      "method": "com.infini.tv.core.sync.http.HeaderBoundaryTest#G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [
+        "LEG-MEDIAHEADERS-001",
+        "LEG-MEDIAHEADERS-002"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.http.HeaderBoundaryTest",
+        "methodName": "G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/http/HeaderBoundaryTest.java",
+        "sha256": "f373a81f1b9735ab67ed6652d82340bab6b815db9c77e41435a0bb7e6dd6e137"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_HTTP_001",
+      "method": "com.infini.tv.core.http.policy.FallbackBoundaryTest#G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+      "featureId": "FEAT-TV-HTTP",
+      "relatedLegacyIds": [
+        "LEG-FALLBACK-002",
+        "LEG-FALLBACK-004"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.http.policy.FallbackBoundaryTest",
+        "methodName": "G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/FallbackBoundaryTest.java",
+        "sha256": "47a6bbb779c74cc7440f012168a8d7a6ea8ece9d8ac1b0730856be8f4c5ff86c"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_HTTP_002",
+      "method": "com.infini.tv.core.http.policy.FallbackBoundaryTest#G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+      "featureId": "FEAT-TV-HTTP",
+      "relatedLegacyIds": [
+        "LEG-FALLBACK-003"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.http.policy.FallbackBoundaryTest",
+        "methodName": "G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/FallbackBoundaryTest.java",
+        "sha256": "47a6bbb779c74cc7440f012168a8d7a6ea8ece9d8ac1b0730856be8f4c5ff86c"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_LAYOUT_001",
+      "method": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+      "featureId": "FEAT-TV-LAYOUT",
+      "relatedLegacyIds": [
+        "LEG-LAYOUT-001",
+        "LEG-LAYOUT-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-02"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.LayoutBoundaryTest",
+        "methodName": "G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/LayoutBoundaryTest.java",
+        "sha256": "99613a9bd91cebd5388519cda15562026c914afcd6ace307f1ab9f31c61fc42b"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_LAYOUT_002",
+      "method": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+      "featureId": "FEAT-TV-LAYOUT",
+      "relatedLegacyIds": [
+        "LEG-LAYOUT-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-02"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.LayoutBoundaryTest",
+        "methodName": "G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/LayoutBoundaryTest.java",
+        "sha256": "99613a9bd91cebd5388519cda15562026c914afcd6ace307f1ab9f31c61fc42b"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_LAYOUT_003",
+      "method": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+      "featureId": "FEAT-TV-LAYOUT",
+      "relatedLegacyIds": [
+        "LEG-LAYOUT-003",
+        "LEG-LAYOUT-005"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-02"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.LayoutBoundaryTest",
+        "methodName": "G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/LayoutBoundaryTest.java",
+        "sha256": "99613a9bd91cebd5388519cda15562026c914afcd6ace307f1ab9f31c61fc42b"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_MODEL_001",
+      "method": "com.infini.tv.core.course.model.ModelBoundaryTest#G1_MODEL_001_metadataDefaultsOnlyMissingOrBlankRotation",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.course.model.ModelBoundaryTest",
+        "methodName": "G1_MODEL_001_metadataDefaultsOnlyMissingOrBlankRotation",
+        "result": "SUCCESS",
+        "durationMs": 3,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/model/ModelBoundaryTest.java",
+        "sha256": "e660b953637a8046787dbc4d8db17b42cd0a8c2605464d7c8222cedf25626041"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_MODEL_002",
+      "method": "com.infini.tv.core.course.model.ModelBoundaryTest#G1_MODEL_002_podExplicitZeroAndUnknownEndingDoNotUseFallback",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-003",
+        "LEG-TIMELINE-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-04"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.course.model.ModelBoundaryTest",
+        "methodName": "G1_MODEL_002_podExplicitZeroAndUnknownEndingDoNotUseFallback",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/model/ModelBoundaryTest.java",
+        "sha256": "e660b953637a8046787dbc4d8db17b42cd0a8c2605464d7c8222cedf25626041"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_MODEL_003",
+      "method": "com.infini.tv.core.course.model.ModelBoundaryTest#G1_MODEL_003_scheduleDisplayNullNormalizationAndTrimming",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.course.model.ModelBoundaryTest",
+        "methodName": "G1_MODEL_003_scheduleDisplayNullNormalizationAndTrimming",
+        "result": "SUCCESS",
+        "durationMs": 4,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/model/ModelBoundaryTest.java",
+        "sha256": "e660b953637a8046787dbc4d8db17b42cd0a8c2605464d7c8222cedf25626041"
+      },
+      "associationNote": "Schedule model normalization has no exact existing legacy/main case; feature-only association, no invented case ID."
+    },
+    {
+      "id": "G1_REDUCER_001",
+      "method": "com.infini.tv.core.presentation.ReducerBoundaryTest#G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+      "featureId": "FEAT-TV-SESSION",
+      "relatedLegacyIds": [
+        "LEG-REDUCER-001",
+        "LEG-REDUCER-002",
+        "LEG-REDUCER-003"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.presentation.ReducerBoundaryTest",
+        "methodName": "G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+        "result": "SUCCESS",
+        "durationMs": 3,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/presentation/ReducerBoundaryTest.java",
+        "sha256": "84c78a42f007a2df3b87ee23dd41f2e90cef7a938e6c3616d3952679207a9902"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_RETRY_001",
+      "method": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [
+        "LEG-RETRY-001",
+        "LEG-RETRY-002"
+      ],
+      "relatedMainCaseIds": [
+        "CACHE-05"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.CacheBoundaryTest",
+        "methodName": "G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+        "result": "SUCCESS",
+        "durationMs": 9,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/CacheBoundaryTest.java",
+        "sha256": "ea6fa9c959c3eb48def44cae07558336ec938fada568dc5780cde19558d7426a"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_SCREEN_001",
+      "method": "com.infini.tv.core.course.screen.ScreenBoundaryTest#G1_SCREEN_001_nullSourcesAreEmptyAndIdentityFieldsArePreserved",
+      "featureId": "FEAT-TV-SCREEN",
+      "relatedLegacyIds": [
+        "LEG-SCREEN-001",
+        "LEG-SCREEN-002"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.course.screen.ScreenBoundaryTest",
+        "methodName": "G1_SCREEN_001_nullSourcesAreEmptyAndIdentityFieldsArePreserved",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/screen/ScreenBoundaryTest.java",
+        "sha256": "3dfc2417c8d021254e899bce4cfd8e6aebad22649b06976eb7ea2b69cf77372d"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_001",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_001_nullAndEmptyCoursesHaveNoProgress",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-002",
+        "LEG-PROGRESS-004"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_001_nullAndEmptyCoursesHaveNoProgress",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_002",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_002_regularGridCountsLoopsNotCardsAndFreezesAtRest",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-001",
+        "LEG-PROGRESS-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_002_regularGridCountsLoopsNotCardsAndFreezesAtRest",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_003",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_003_switchMultipleSetsAndLoopsKeepIndependentPauses",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-005",
+        "LEG-PROGRESS-006",
+        "LEG-PROGRESS-007"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-03"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_003_switchMultipleSetsAndLoopsKeepIndependentPauses",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_004",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_004_screenWithMostWorkSegmentsWinsNotLongestDuration",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_004_screenWithMostWorkSegmentsWinsNotLongestDuration",
+        "result": "SUCCESS",
+        "durationMs": 4,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test.",
+      "knownRisk": "Legacy helper selects most work segments, not longest duration: 99s versus 2x5s selects 10s; this is not a correct-duration specification and cannot approve a real playback evaluator."
+    },
+    {
+      "id": "G1_TIMELINE_005",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_005_missingGroupsAndScreensDoNotInventWork",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-001"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-01"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_005_missingGroupsAndScreensDoNotInventWork",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_006",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_006_blankCardsAndEmptySetListsStayEmpty",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-001",
+        "LEG-SCREEN-001"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_006_blankCardsAndEmptySetListsStayEmpty",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_007",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_007_zeroWorkStillPreservesRealRestAndEnding",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-002",
+        "LEG-PROGRESS-003"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-04"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_007_zeroWorkStillPreservesRealRestAndEnding",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_008",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_008_cardFilterAcceptsIdNameOrMediaIndependently",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-SCREEN-002",
+        "LEG-PROGRESS-001"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_008_cardFilterAcceptsIdNameOrMediaIndependently",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_009",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_009_switchPairBoundariesAndInvalidRoundClamp",
+      "featureId": "FEAT-TV-SWITCH",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-005",
+        "LEG-PROGRESS-007"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-03"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_009_switchPairBoundariesAndInvalidRoundClamp",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_010",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_010_legacyPlannerTitlesAndEndingKindsRemainDisplayText",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-003",
+        "LEG-TIMELINE-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-04"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_010_legacyPlannerTitlesAndEndingKindsRemainDisplayText",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_011",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_011_plannerSkipsMissingLinkedGroupsAndMissingPhysicalScreen",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-001"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-01"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_011_plannerSkipsMissingLinkedGroupsAndMissingPhysicalScreen",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_012",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_012_plannerSameActionDoesNotEmitMoveStation",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_012_plannerSameActionDoesNotEmitMoveStation",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    },
+    {
+      "id": "G1_TIMELINE_013",
+      "method": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_013_zeroSwitchRestsAndFallbackLoopDoNotAddTransitions",
+      "featureId": "FEAT-TV-SWITCH",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-005",
+        "LEG-TIMELINE-006"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-03"
+      ],
+      "classification": "coverage-characterization",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "New candidate-only boundary test, not a migrated legacy method"
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelineBoundaryTest",
+        "methodName": "G1_TIMELINE_013_zeroSwitchRestsAndFallbackLoopDoNotAddTransitions",
+        "result": "SUCCESS",
+        "durationMs": 3,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "source": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelineBoundaryTest.java",
+        "sha256": "668408ae051d7514106f1a38870176bebf28c6be317108134c58d5f173b7a9b7"
+      },
+      "associationNote": "Related scope only; linked catalog cases are not executed or completed by this test."
+    }
+  ]
+}

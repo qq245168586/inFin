@@ -1,0 +1,116 @@
+{
+  "caseId": "LEG-DIAGQUEUE-001",
+  "method": "redactsCredentialsAndSignedUrlsAndBoundsEvents",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 34,
+    "endLine": 49,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void redactsCredentialsAndSignedUrlsAndBoundsEvents() throws Exception {\n    String secret = \"https://user:pw@host.test/video.mp4?token=hidden#secret Bearer bearerValue password=private pairToken=pairSecret\";\n    String clean = DiagnosticEvent.redact(secret, 2048);\n    assertTrue(clean.contains(\"https://host.test/video.mp4\"));\n    for (String value : new String[] {\"hidden\", \"bearerValue\", \"private\", \"pairSecret\", \"user:pw\", \"#secret\"}) {\n      assertFalse(clean.contains(value));\n    }\n    assertEquals(\"hello\", DiagnosticEvent.redact(\"hello world\", 5));\n    JSONObject record = DiagnosticEvent.create(DiagnosticEvent.Type.CRASH, \"UNCAUGHT_JAVA_EXCEPTION\",\n        String.join(\"\", Collections.nCopies(3000, \"x\")), new IOException(secret),\n        Collections.singletonMap(\"endpoint\", \"https://host/api?token=hidden\"), identity(), now.get());\n    assertEquals(2048, record.getString(\"message\").length());\n    assertFalse(record.toString().contains(\"hidden\"));\n    assertTrue(record.getString(\"stackTrace\").contains(\"IOException\"));\n    assertTrue(record.getString(\"occurredAt\").endsWith(\"Z\"));\n  }",
+  "methodSha256": "f30ab2cc4e4d6e2f4ac3d2adb20730a812c031518ba915e3b286a200399b8fcf",
+  "inputSource": "@Test public void redactsCredentialsAndSignedUrlsAndBoundsEvents() throws Exception {\n    String secret = \"https://user:pw@host.test/video.mp4?token=hidden#secret Bearer bearerValue password=private pairToken=pairSecret\";\n    String clean = DiagnosticEvent.redact(secret, 2048);\n    assertTrue(clean.contains(\"https://host.test/video.mp4\"));\n    for (String value : new String[] {\"hidden\", \"bearerValue\", \"private\", \"pairSecret\", \"user:pw\", \"#secret\"}) {\n      assertFalse(clean.contains(value));\n    }\n    assertEquals(\"hello\", DiagnosticEvent.redact(\"hello world\", 5));\n    JSONObject record = DiagnosticEvent.create(DiagnosticEvent.Type.CRASH, \"UNCAUGHT_JAVA_EXCEPTION\",\n        String.join(\"\", Collections.nCopies(3000, \"x\")), new IOException(secret),\n        Collections.singletonMap(\"endpoint\", \"https://host/api?token=hidden\"), identity(), now.get());\n    assertEquals(2048, record.getString(\"message\").length());\n    assertFalse(record.toString().contains(\"hidden\"));\n    assertTrue(record.getString(\"stackTrace\").contains(\"IOException\"));\n    assertTrue(record.getString(\"occurredAt\").endsWith(\"Z\"));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(clean.contains(\"https://host.test/video.mp4\"))",
+      "argumentsSource": [
+        "clean.contains(\"https://host.test/video.mp4\")"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "clean.contains(\"https://host.test/video.mp4\")"
+      },
+      "line": 37
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(clean.contains(value))",
+      "argumentsSource": [
+        "clean.contains(value)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "clean.contains(value)"
+      },
+      "line": 39
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"hello\", DiagnosticEvent.redact(\"hello world\", 5))",
+      "argumentsSource": [
+        "\"hello\"",
+        "DiagnosticEvent.redact(\"hello world\", 5)"
+      ],
+      "semantics": {
+        "expectedSource": "\"hello\"",
+        "actualSource": "DiagnosticEvent.redact(\"hello world\", 5)"
+      },
+      "line": 41
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2048, record.getString(\"message\").length())",
+      "argumentsSource": [
+        "2048",
+        "record.getString(\"message\").length()"
+      ],
+      "semantics": {
+        "expectedSource": "2048",
+        "actualSource": "record.getString(\"message\").length()"
+      },
+      "line": 45
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(record.toString().contains(\"hidden\"))",
+      "argumentsSource": [
+        "record.toString().contains(\"hidden\")"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "record.toString().contains(\"hidden\")"
+      },
+      "line": 46
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(record.getString(\"stackTrace\").contains(\"IOException\"))",
+      "argumentsSource": [
+        "record.getString(\"stackTrace\").contains(\"IOException\")"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "record.getString(\"stackTrace\").contains(\"IOException\")"
+      },
+      "line": 47
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(record.getString(\"occurredAt\").endsWith(\"Z\"))",
+      "argumentsSource": [
+        "record.getString(\"occurredAt\").endsWith(\"Z\")"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "record.getString(\"occurredAt\").endsWith(\"Z\")"
+      },
+      "line": 48
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "Type.CRASH"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

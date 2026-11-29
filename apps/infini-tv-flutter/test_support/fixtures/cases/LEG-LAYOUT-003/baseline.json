@@ -1,0 +1,54 @@
+{
+  "caseId": "LEG-LAYOUT-003",
+  "method": "calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json",
+    "startLine": 25,
+    "endLine": 29,
+    "fileSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows() {\n    assertEquals(180, TrainingLayoutCalculator.calculateWideRowHeight(320, 260, 146));\n    assertEquals(208, TrainingLayoutCalculator.calculateGridRowHeight(760, 20, 180, 160, 90));\n  }",
+  "methodSha256": "343923c5c6a4177af9ee7135e554bcb27b77a427bcd3a054c470ec0d0ada2acb",
+  "inputSource": "@Test\n  public void calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows() {\n    assertEquals(180, TrainingLayoutCalculator.calculateWideRowHeight(320, 260, 146));\n    assertEquals(208, TrainingLayoutCalculator.calculateGridRowHeight(760, 20, 180, 160, 90));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(180, TrainingLayoutCalculator.calculateWideRowHeight(320, 260, 146))",
+      "argumentsSource": [
+        "180",
+        "TrainingLayoutCalculator.calculateWideRowHeight(320, 260, 146)"
+      ],
+      "semantics": {
+        "expectedSource": "180",
+        "actualSource": "TrainingLayoutCalculator.calculateWideRowHeight(320, 260, 146)"
+      },
+      "line": 27
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(208, TrainingLayoutCalculator.calculateGridRowHeight(760, 20, 180, 160, 90))",
+      "argumentsSource": [
+        "208",
+        "TrainingLayoutCalculator.calculateGridRowHeight(760, 20, 180, 160, 90)"
+      ],
+      "semantics": {
+        "expectedSource": "208",
+        "actualSource": "TrainingLayoutCalculator.calculateGridRowHeight(760, 20, 180, 160, 90)"
+      },
+      "line": 28
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

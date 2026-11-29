@@ -1,0 +1,67 @@
+{
+  "caseId": "LEG-LAYOUT-005",
+  "method": "calculateRowGap_compactsDenseLayouts",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json",
+    "startLine": 48,
+    "endLine": 53,
+    "fileSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void calculateRowGap_compactsDenseLayouts() {\n    assertEquals(6, TrainingLayoutCalculator.calculateRowGap(5, 6, 8, 12));\n    assertEquals(8, TrainingLayoutCalculator.calculateRowGap(3, 6, 8, 12));\n    assertEquals(12, TrainingLayoutCalculator.calculateRowGap(2, 6, 8, 12));\n  }",
+  "methodSha256": "9d37ec494708aee5c41f1515df6cbad3b2c5243cf30fd67d927c0bc77ffb000e",
+  "inputSource": "@Test\n  public void calculateRowGap_compactsDenseLayouts() {\n    assertEquals(6, TrainingLayoutCalculator.calculateRowGap(5, 6, 8, 12));\n    assertEquals(8, TrainingLayoutCalculator.calculateRowGap(3, 6, 8, 12));\n    assertEquals(12, TrainingLayoutCalculator.calculateRowGap(2, 6, 8, 12));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(6, TrainingLayoutCalculator.calculateRowGap(5, 6, 8, 12))",
+      "argumentsSource": [
+        "6",
+        "TrainingLayoutCalculator.calculateRowGap(5, 6, 8, 12)"
+      ],
+      "semantics": {
+        "expectedSource": "6",
+        "actualSource": "TrainingLayoutCalculator.calculateRowGap(5, 6, 8, 12)"
+      },
+      "line": 50
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(8, TrainingLayoutCalculator.calculateRowGap(3, 6, 8, 12))",
+      "argumentsSource": [
+        "8",
+        "TrainingLayoutCalculator.calculateRowGap(3, 6, 8, 12)"
+      ],
+      "semantics": {
+        "expectedSource": "8",
+        "actualSource": "TrainingLayoutCalculator.calculateRowGap(3, 6, 8, 12)"
+      },
+      "line": 51
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(12, TrainingLayoutCalculator.calculateRowGap(2, 6, 8, 12))",
+      "argumentsSource": [
+        "12",
+        "TrainingLayoutCalculator.calculateRowGap(2, 6, 8, 12)"
+      ],
+      "semantics": {
+        "expectedSource": "12",
+        "actualSource": "TrainingLayoutCalculator.calculateRowGap(2, 6, 8, 12)"
+      },
+      "line": 52
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

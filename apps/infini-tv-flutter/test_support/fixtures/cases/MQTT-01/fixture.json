@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "caseId": "MQTT-01",
+  "status": "specified-not-run",
+  "oracle": "authored-literal-specification",
+  "reviewer": null,
+  "boundary": "connected manager subscribeToControlTopics with recording SDK",
+  "sources": [
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/mqtt/TvMqttMessageManager.java",
+      "symbols": [
+        "handleMessage",
+        "getSubscribedTopics",
+        "subscribeToControlTopics"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "fac57e1d325cbf45dbe5b293831da414d9b44a3c352942cdf7e9b7d02fccc836",
+      "excerpts": [
+        {
+          "symbol": "handleMessage",
+          "startLine": 28,
+          "endLine": 148,
+          "text": "\n\n  protected void handleMessage(String topic, String payload) {\n    try {\n      JSONObject json = new JSONObject(payload);\n      String type = json.optString(\"type\");\n      Log.d(TAG, \"MQTT payload type = \" + type);\n      if (\"refresh_checksum\".equals(type)) {\n        if (!shouldHandleAccountScopedMessage(topic, json)) {\n          return;\n        }\n        if (listener != null) {\n          listener.onRefreshRequested();\n        }\n        return;\n      }\n\n      if (\"assign_screen\".equals(type) && listener != null) {\n        listener.onAssignScreenRequested(\n            json.optString(\"deviceId\", \"\"),\n            json.optInt(\"screenNumber\", 0),\n            json.optString(\"venueId\", json.optString(\"accountNamespace\", \"\")));\n        return;\n      }\n\n      if (\"unbind_screen\".equals(type) && listener != null) {\n        listener.onUnbindScreenRequested(json.optString(\"deviceId\", \"\"));\n        return;\n      }\n\n      // When a venue is deleted (or devices are forcibly removed), TV should immediately fall back\n      // to pairing (QR) screen.\n      if (\"venue_deleted\".equals(type) && listener != null) {\n        if (!shouldHandleAccountScopedMessage(topic, json)) {\n          return;\n        }\n        listener.onUnbindScreenRequested(json.optString(\"deviceId\", \"\"));\n        return;\n      }\n\n      if (\"clear_cache\".equals(type) && listener != null) {\n        listener.onClearCacheRequested(json.optString(\"deviceId\", \"\"));\n        return;\n      }\n\n      if (\"install_app_update\".equals(type) && listener != null) {\n        listener.onInstallAppUpdateRequested(\n            json.optString(\"deviceId\", \"\"),\n            json.optInt(\"screenNumber\", 0),\n            json.optString(\"packageId\", \"\"),\n            json.optString(\"version\", \"\"),\n            json.optString(\"downloadUrl\", \"\"),\n            json.optString(\"checksum\", \"\"));\n        return;\n      }\n\n      if (!shouldHandleAccountScopedMessage(topic, json)) {\n        return;\n      }\n\n      if (\"session_updated\".equals(type) && listener != null) {\n        listener.onPlaybackSessionUpdated(\n            json.optString(\"sessionId\", \"\"),\n            json.optInt(\"version\", 0),\n            json.optString(\"state\", \"\"),\n            json.optLong(\"serverNowMs\", 0L));\n        return;\n      }\n\n      String scheduleId = json.optString(\"scheduleId\", \"\");\n      int courseId = json.optInt(\"courseId\", 0);\n      long scheduledStartAtMs = json.optLong(\"scheduledStartAtMs\", 0L);\n      String playbackSessionId = json.optString(\"playbackSessionId\", \"\");\n      String bundleChecksum = json.optString(\"bundleChecksum\", \"\");\n      if (\"show_course_plan\".equals(type) && listener != null) {\n        listener.onShowCoursePlanRequested(\n            scheduleId,\n            courseId,\n            json.optString(\"courseName\", \"\"),\n            playbackSessionId,\n            json.optJSONObject(\"coursePlan\"));\n        return;\n      }\n\n      if (\"preview_course\".equals(type) && listener != null) {\n        listener.onPreviewCourseRequested(\n            scheduleId, courseId, scheduledStartAtMs, playbackSessionId, bundleChecksum);\n        return;\n      }\n\n      if (\"start_course\".equals(type) && listener != null) {\n        listener.onStartCourseRequested(\n            scheduleId,\n            courseId,\n            scheduledStartAtMs,\n            json.optLong(\"playbackStartAtMs\", 0L),\n            json.optLong(\"serverNowMs\", 0L),\n            playbackSessionId,\n            bundleChecksum);\n        return;\n      }\n\n      if (\"pause_course\".equals(type) && listener != null) {\n        listener.onPauseCourseRequested(\n            scheduleId, courseId, json.optLong(\"pausedAtMs\", 0L), playbackSessionId);\n        return;\n      }\n\n      if (\"resume_course\".equals(type) && listener != null) {\n        listener.onResumeCourseRequested(\n            scheduleId, courseId, json.optLong(\"resumedAtMs\", 0L), playbackSessionId);\n        return;\n      }\n\n      if (\"terminate_course\".equals(type) && listener != null) {\n        listener.onTerminateCourseRequested(scheduleId, courseId, playbackSessionId);\n      }\n    } catch (Exception ignored) {\n      Log.w(TAG, \"MQTT payload parse failed\", ignored);\n    }\n  }",
+          "sha256": "20de8562c8735c6b24f948d7b37e85b4f0bbec4735e75e52009aa1d07479e367"
+        },
+        {
+          "symbol": "getSubscribedTopics",
+          "startLine": 268,
+          "endLine": 280,
+          "text": "\n\n  protected synchronized List<String> getSubscribedTopics() {\n    LinkedHashSet<String> topics = new LinkedHashSet<>();\n    if (accountBound && accountNamespace != null && !accountNamespace.trim().isEmpty()) {\n      topics.add(ServerConfig.buildControlTopic(accountNamespace));\n      topics.add(ServerConfig.buildSessionTopic(accountNamespace));\n    } else {\n      topics.add(ServerConfig.buildControlTopic(\"\"));\n      topics.add(ServerConfig.buildSessionTopic(\"\"));\n    }\n    return new ArrayList<>(topics);\n  }",
+          "sha256": "59b8334e753a57661670d2b02fa9ce98dc6f81bf40b03a301f5e03fbc6a3054c"
+        },
+        {
+          "symbol": "subscribeToControlTopics",
+          "startLine": 148,
+          "endLine": 173,
+          "text": "\n\n  protected void subscribeToControlTopics() {\n    if (client == null) {\n      return;\n    }\n\n    try {\n      if (!client.isConnected()) {\n        return;\n      }\n      List<String> topics = getSubscribedTopics();\n      synchronized (this) {\n        subscribedTopics.clear();\n      }\n      for (String topic : topics) {\n        client.subscribe(topic, 1);\n        synchronized (this) {\n          subscribedTopics.add(topic);\n        }\n        Log.d(TAG, \"MQTT subscribed to \" + topic);\n      }\n    } catch (MqttException error) {\n      Log.w(TAG, \"MQTT subscribe failed\", error);\n    }\n  }",
+          "sha256": "d96204fd76d4fdfc0b9d6b159496602602026438e43179b2519c8a3e0f9d546e"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "bound",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": " Venue-Test ",
+        "connected": true
+      },
+      "http": [],
+      "notApplicable": [
+        "HTTP",
+        "files",
+        "player"
+      ],
+      "expected": {
+        "orderedEffects": [
+          {
+            "subscribe": "infini/tv/control/venue-test",
+            "qos": 1
+          },
+          {
+            "subscribe": "infini/tv/session/venue-test",
+            "qos": 1
+          }
+        ],
+        "counts": {
+          "subscribe": 2,
+          "publish": 0,
+          "http": 0,
+          "playerStart": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "forbiddenSubscriptions": [
+          "#",
+          "+",
+          "infini/tv/#",
+          "infini/tv/pairing"
+        ]
+      }
+    },
+    {
+      "id": "unbound",
+      "input": {
+        "accountBound": false,
+        "accountNamespace": "",
+        "connected": true
+      },
+      "http": [],
+      "notApplicable": [
+        "HTTP",
+        "files",
+        "player"
+      ],
+      "expected": {
+        "orderedEffects": [
+          {
+            "subscribe": "infini/tv/control/__unbound__",
+            "qos": 1
+          },
+          {
+            "subscribe": "infini/tv/session/__unbound__",
+            "qos": 1
+          }
+        ],
+        "counts": {
+          "subscribe": 2,
+          "publish": 0,
+          "http": 0,
+          "playerStart": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "forbiddenSubscriptions": [
+          "#",
+          "+",
+          "infini/tv/#",
+          "infini/tv/pairing"
+        ]
+      }
+    }
+  ],
+  "pendingEvidence": [],
+  "comparison": {
+    "orderedEffects": "exact order at stated boundary; internal UI calls are outside boundary",
+    "normalizationWhitelist": [],
+    "unspecifiedFields": "not permission to ignore a captured business field"
+  }
+}

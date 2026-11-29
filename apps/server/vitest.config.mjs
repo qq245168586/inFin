@@ -8,7 +8,7 @@ const reporters =
 
 export default defineConfig({
   test: {
-    include: ["tests/*.test.ts"],
+    include: ["tests/*.test.ts", "tests/contracts/**/*.test.ts"],
     reporters,
     coverage: {
       provider: "v8",

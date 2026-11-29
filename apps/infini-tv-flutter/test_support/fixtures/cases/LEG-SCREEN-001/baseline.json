@@ -1,0 +1,44 @@
+{
+  "caseId": "LEG-SCREEN-001",
+  "method": "constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/EffectivePodScreenTest.java",
+    "snapshot": "test_support/source-snapshots/EffectivePodScreenTest.java.json",
+    "startLine": 13,
+    "endLine": 31,
+    "fileSha256": "606119b250e6c9bd82c940840f427f29ef9034995dc464d1ff5ddf6657ee92eb",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void constructor_filtersBlankCardsSoNoActionScreensRemainEmpty() {\n    CourseScript.VideoGroupScreen sourceScreen =\n        new CourseScript.VideoGroupScreen(\n            1,\n            \"Empty\",\n            Collections.emptyList(),\n            Arrays.asList(CourseScriptFixtures.blankCard(), null));\n    CourseScript.PodScreen rule =\n        new CourseScript.PodScreen(\n            1,\n            1,\n            0,\n            Collections.singletonList(new CourseScript.PodSetConfig(20, 0)));\n\n    EffectivePodScreen effectiveScreen = new EffectivePodScreen(1, rule, sourceScreen, false);\n\n    assertTrue(effectiveScreen.videoCards.isEmpty());\n  }",
+  "methodSha256": "1eac2fa59d7adec3d086a15da0308f13962dc91c20844ed86e84755f4fbe6fb2",
+  "inputSource": "@Test\n  public void constructor_filtersBlankCardsSoNoActionScreensRemainEmpty() {\n    CourseScript.VideoGroupScreen sourceScreen =\n        new CourseScript.VideoGroupScreen(\n            1,\n            \"Empty\",\n            Collections.emptyList(),\n            Arrays.asList(CourseScriptFixtures.blankCard(), null));\n    CourseScript.PodScreen rule =\n        new CourseScript.PodScreen(\n            1,\n            1,\n            0,\n            Collections.singletonList(new CourseScript.PodSetConfig(20, 0)));\n\n    EffectivePodScreen effectiveScreen = new EffectivePodScreen(1, rule, sourceScreen, false);\n\n    assertTrue(effectiveScreen.videoCards.isEmpty());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(effectiveScreen.videoCards.isEmpty())",
+      "argumentsSource": [
+        "effectiveScreen.videoCards.isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "effectiveScreen.videoCards.isEmpty()"
+      },
+      "line": 30
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/EffectivePodScreenTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

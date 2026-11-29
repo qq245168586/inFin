@@ -1,0 +1,45 @@
+{
+  "caseId": "LEG-PROGRESS-006",
+  "method": "buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json",
+    "startLine": 72,
+    "endLine": 83,
+    "fileSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest() {\n    CourseScript course = CourseScriptFixtures.switchPairCourse();\n    List<TrainingProgressCalculator.WorkTiming> timings =\n        TrainingProgressCalculator.buildHorizontalWorkTimings(course);\n\n    List<Integer> realStarts = Arrays.asList(\n        timings.get(0).realStartSeconds,\n        timings.get(1).realStartSeconds);\n\n    assertEquals(Arrays.asList(0, 34), realStarts);\n  }",
+  "methodSha256": "3795e078f387a35f17c7867fad033e86c16e31f3746a05e398aa5f43cbe3de97",
+  "inputSource": "@Test\n  public void buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest() {\n    CourseScript course = CourseScriptFixtures.switchPairCourse();\n    List<TrainingProgressCalculator.WorkTiming> timings =\n        TrainingProgressCalculator.buildHorizontalWorkTimings(course);\n\n    List<Integer> realStarts = Arrays.asList(\n        timings.get(0).realStartSeconds,\n        timings.get(1).realStartSeconds);\n\n    assertEquals(Arrays.asList(0, 34), realStarts);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(Arrays.asList(0, 34), realStarts)",
+      "argumentsSource": [
+        "Arrays.asList(0, 34)",
+        "realStarts"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(0, 34)",
+        "actualSource": "realStarts"
+      },
+      "line": 82
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

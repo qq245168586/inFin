@@ -1,0 +1,41 @@
+{
+  "caseId": "LEG-LAYOUT-002",
+  "method": "normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json",
+    "startLine": 18,
+    "endLine": 23,
+    "fileSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed() {\n    assertEquals(\n        Arrays.asList(2, 1, 2),\n        TrainingLayoutCalculator.normalizeRowLayouts(Arrays.asList(2, 0, 2), 5));\n  }",
+  "methodSha256": "57756b6637298d7dcd4a36ad7d1c9cf00073bef3bd19a8cade2b9d4a99ff0b0f",
+  "inputSource": "@Test\n  public void normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed() {\n    assertEquals(\n        Arrays.asList(2, 1, 2),\n        TrainingLayoutCalculator.normalizeRowLayouts(Arrays.asList(2, 0, 2), 5));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(2, 1, 2),\n        TrainingLayoutCalculator.normalizeRowLayouts(Arrays.asList(2, 0, 2), 5))",
+      "argumentsSource": [
+        "Arrays.asList(2, 1, 2)",
+        "TrainingLayoutCalculator.normalizeRowLayouts(Arrays.asList(2, 0, 2), 5)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(2, 1, 2)",
+        "actualSource": "TrainingLayoutCalculator.normalizeRowLayouts(Arrays.asList(2, 0, 2), 5)"
+      },
+      "line": 20
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

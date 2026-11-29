@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { listPackageRecords } from "../../domain/app-packages.js";
 import {
   ACCESS_TOKEN_TTL_SECONDS,
   CONSOLE_ACCOUNT_PRESETS,
@@ -300,11 +301,7 @@ export function registerUploadedAppPackage(payload = {}) {
  * 读取 app packages 列表，并按业务规则过滤或排序。
  */
 export function listAppPackages(platform = "") {
-  const safePlatform = trimText(platform).toLowerCase();
-  return sortByNewest(
-    syncAppPackageState().filter((item) => !safePlatform || item.platform === normalizeAppPlatform(safePlatform)),
-    "updateTime"
-  ).map(serializeAppPackage);
+  return listPackageRecords(syncAppPackageState(), platform);
 }
 
 /**

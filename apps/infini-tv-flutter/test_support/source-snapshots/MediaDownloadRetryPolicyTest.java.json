@@ -1,0 +1,8 @@
+{
+  "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRetryPolicyTest.java",
+  "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+  "sha256": "1e47a3b6463e5d319f48cc0f33f7f8ccd9a15cba4d2fc28a1f0f7aabdc9cc3d9",
+  "content": "package com.infini.tv.repository;\n\nimport static org.junit.Assert.assertEquals;\nimport static org.junit.Assert.assertFalse;\nimport static org.junit.Assert.assertTrue;\n\nimport org.junit.Test;\n\npublic class MediaDownloadRetryPolicyTest {\n  @Test\n  public void isRetryableStatus_onlyAllowsTemporaryFailures() {\n    assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(429));\n    assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(503));\n    assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(404));\n    assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(401));\n  }\n\n  @Test\n  public void delayMs_prefersRetryAfterAndBoundsExponentialDelay() {\n    assertEquals(5_000L, MediaDownloadRetryPolicy.delayMs(1, \"5\"));\n    assertEquals(1_000L, MediaDownloadRetryPolicy.delayMs(1, \"\"));\n    assertEquals(2_000L, MediaDownloadRetryPolicy.delayMs(2, \"invalid\"));\n    assertEquals(30_000L, MediaDownloadRetryPolicy.delayMs(8, \"120\"));\n  }\n}\n",
+  "role": "read-only evidence; never imported as production code",
+  "credentialNotice": "Test credential strings are deliberately fictitious redaction/normalization inputs, not usable account secrets. No production ServerConfig.java is captured."
+}

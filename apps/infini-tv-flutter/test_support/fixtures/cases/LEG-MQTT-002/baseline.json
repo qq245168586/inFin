@@ -1,0 +1,119 @@
+{
+  "caseId": "LEG-MQTT-002",
+  "method": "handleMessage_deliversPairingAndUpdateCommandsWithoutAccountScope",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 29,
+    "endLine": 50,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void handleMessage_deliversPairingAndUpdateCommandsWithoutAccountScope() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"\", false, listener);\n\n    manager.receive(\n        ServerConfig.buildControlTopic(\"\"),\n        \"{\\\"type\\\":\\\"assign_screen\\\",\\\"deviceId\\\":\\\"tv-1\\\",\\\"screenNumber\\\":2,\\\"venueId\\\":\\\"venue-a\\\"}\");\n    manager.receive(\n        ServerConfig.buildControlTopic(\"\"),\n        \"{\\\"type\\\":\\\"install_app_update\\\",\\\"deviceId\\\":\\\"tv-1\\\",\\\"screenNumber\\\":2,\"\n            + \"\\\"packageId\\\":\\\"pkg-1\\\",\\\"version\\\":\\\"1.0.64\\\",\\\"downloadUrl\\\":\\\"https://cdn/app.apk\\\",\"\n            + \"\\\"checksum\\\":\\\"abc\\\"}\");\n\n    assertEquals(\"tv-1\", listener.assignedDeviceId);\n    assertEquals(2, listener.assignedScreenNumber);\n    assertEquals(\"venue-a\", listener.assignedNamespace);\n    assertEquals(\"pkg-1\", listener.packageId);\n    assertEquals(\"1.0.64\", listener.packageVersion);\n    assertEquals(\"https://cdn/app.apk\", listener.downloadUrl);\n    assertEquals(\"abc\", listener.checksum);\n  }",
+  "methodSha256": "5ed863b0c3495a769a8340e345a5e0ea7e448836a8c97e80c777985afd26e2e1",
+  "inputSource": "@Test\n  public void handleMessage_deliversPairingAndUpdateCommandsWithoutAccountScope() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"\", false, listener);\n\n    manager.receive(\n        ServerConfig.buildControlTopic(\"\"),\n        \"{\\\"type\\\":\\\"assign_screen\\\",\\\"deviceId\\\":\\\"tv-1\\\",\\\"screenNumber\\\":2,\\\"venueId\\\":\\\"venue-a\\\"}\");\n    manager.receive(\n        ServerConfig.buildControlTopic(\"\"),\n        \"{\\\"type\\\":\\\"install_app_update\\\",\\\"deviceId\\\":\\\"tv-1\\\",\\\"screenNumber\\\":2,\"\n            + \"\\\"packageId\\\":\\\"pkg-1\\\",\\\"version\\\":\\\"1.0.64\\\",\\\"downloadUrl\\\":\\\"https://cdn/app.apk\\\",\"\n            + \"\\\"checksum\\\":\\\"abc\\\"}\");\n\n    assertEquals(\"tv-1\", listener.assignedDeviceId);\n    assertEquals(2, listener.assignedScreenNumber);\n    assertEquals(\"venue-a\", listener.assignedNamespace);\n    assertEquals(\"pkg-1\", listener.packageId);\n    assertEquals(\"1.0.64\", listener.packageVersion);\n    assertEquals(\"https://cdn/app.apk\", listener.downloadUrl);\n    assertEquals(\"abc\", listener.checksum);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"tv-1\", listener.assignedDeviceId)",
+      "argumentsSource": [
+        "\"tv-1\"",
+        "listener.assignedDeviceId"
+      ],
+      "semantics": {
+        "expectedSource": "\"tv-1\"",
+        "actualSource": "listener.assignedDeviceId"
+      },
+      "line": 43
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2, listener.assignedScreenNumber)",
+      "argumentsSource": [
+        "2",
+        "listener.assignedScreenNumber"
+      ],
+      "semantics": {
+        "expectedSource": "2",
+        "actualSource": "listener.assignedScreenNumber"
+      },
+      "line": 44
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"venue-a\", listener.assignedNamespace)",
+      "argumentsSource": [
+        "\"venue-a\"",
+        "listener.assignedNamespace"
+      ],
+      "semantics": {
+        "expectedSource": "\"venue-a\"",
+        "actualSource": "listener.assignedNamespace"
+      },
+      "line": 45
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"pkg-1\", listener.packageId)",
+      "argumentsSource": [
+        "\"pkg-1\"",
+        "listener.packageId"
+      ],
+      "semantics": {
+        "expectedSource": "\"pkg-1\"",
+        "actualSource": "listener.packageId"
+      },
+      "line": 46
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"1.0.64\", listener.packageVersion)",
+      "argumentsSource": [
+        "\"1.0.64\"",
+        "listener.packageVersion"
+      ],
+      "semantics": {
+        "expectedSource": "\"1.0.64\"",
+        "actualSource": "listener.packageVersion"
+      },
+      "line": 47
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"https://cdn/app.apk\", listener.downloadUrl)",
+      "argumentsSource": [
+        "\"https://cdn/app.apk\"",
+        "listener.downloadUrl"
+      ],
+      "semantics": {
+        "expectedSource": "\"https://cdn/app.apk\"",
+        "actualSource": "listener.downloadUrl"
+      },
+      "line": 48
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"abc\", listener.checksum)",
+      "argumentsSource": [
+        "\"abc\"",
+        "listener.checksum"
+      ],
+      "semantics": {
+        "expectedSource": "\"abc\"",
+        "actualSource": "listener.checksum"
+      },
+      "line": 49
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

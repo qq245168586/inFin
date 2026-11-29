@@ -1,0 +1,77 @@
+{
+  "caseId": "LEG-DIAGQUEUE-009",
+  "method": "rebindDiscardsOldVenueLogAndLimitsUploadsPerTick",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 135,
+    "endLine": 144,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void rebindDiscardsOldVenueLogAndLimitsUploadsPerTick() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get);\n    queue.save(event().put(\"accountNamespace\", \"other-venue\"));\n    for (int i = 0; i < 8; i++) { now.incrementAndGet(); queue.save(event()); }\n    AtomicInteger calls = new AtomicInteger();\n    DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> { calls.incrementAndGet(); return 200; },\n        this::identity, () -> \"credential\", () -> 0);\n    pump.tick(); assertTrue(calls.get() <= 4); assertTrue(queue.pending().size() >= 4);\n    pump.tick(); pump.tick(); assertTrue(queue.pending().isEmpty()); assertEquals(8, calls.get());\n  }",
+  "methodSha256": "86c06060f7b5e8bc79229033c88b39e69047f6d29865228c143561beb41e5842",
+  "inputSource": "@Test public void rebindDiscardsOldVenueLogAndLimitsUploadsPerTick() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get);\n    queue.save(event().put(\"accountNamespace\", \"other-venue\"));\n    for (int i = 0; i < 8; i++) { now.incrementAndGet(); queue.save(event()); }\n    AtomicInteger calls = new AtomicInteger();\n    DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> { calls.incrementAndGet(); return 200; },\n        this::identity, () -> \"credential\", () -> 0);\n    pump.tick(); assertTrue(calls.get() <= 4); assertTrue(queue.pending().size() >= 4);\n    pump.tick(); pump.tick(); assertTrue(queue.pending().isEmpty()); assertEquals(8, calls.get());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(calls.get() <= 4)",
+      "argumentsSource": [
+        "calls.get() <= 4"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "calls.get() <= 4"
+      },
+      "line": 142
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().size() >= 4)",
+      "argumentsSource": [
+        "queue.pending().size() >= 4"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().size() >= 4"
+      },
+      "line": 142
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().isEmpty())",
+      "argumentsSource": [
+        "queue.pending().isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().isEmpty()"
+      },
+      "line": 143
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(8, calls.get())",
+      "argumentsSource": [
+        "8",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "8",
+        "actualSource": "calls.get()"
+      },
+      "line": 143
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

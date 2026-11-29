@@ -1,0 +1,76 @@
+{
+  "caseId": "LEG-RETRY-001",
+  "method": "isRetryableStatus_onlyAllowsTemporaryFailures",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRetryPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/MediaDownloadRetryPolicyTest.java.json",
+    "startLine": 10,
+    "endLine": 16,
+    "fileSha256": "1e47a3b6463e5d319f48cc0f33f7f8ccd9a15cba4d2fc28a1f0f7aabdc9cc3d9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void isRetryableStatus_onlyAllowsTemporaryFailures() {\n    assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(429));\n    assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(503));\n    assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(404));\n    assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(401));\n  }",
+  "methodSha256": "c056dd4f1548b988bc2ba532165e6ee24e665b203a962b1648af053130125333",
+  "inputSource": "@Test\n  public void isRetryableStatus_onlyAllowsTemporaryFailures() {\n    assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(429));\n    assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(503));\n    assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(404));\n    assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(401));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(429))",
+      "argumentsSource": [
+        "MediaDownloadRetryPolicy.isRetryableStatus(429)"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "MediaDownloadRetryPolicy.isRetryableStatus(429)"
+      },
+      "line": 12
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(MediaDownloadRetryPolicy.isRetryableStatus(503))",
+      "argumentsSource": [
+        "MediaDownloadRetryPolicy.isRetryableStatus(503)"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "MediaDownloadRetryPolicy.isRetryableStatus(503)"
+      },
+      "line": 13
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(404))",
+      "argumentsSource": [
+        "MediaDownloadRetryPolicy.isRetryableStatus(404)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "MediaDownloadRetryPolicy.isRetryableStatus(404)"
+      },
+      "line": 14
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(MediaDownloadRetryPolicy.isRetryableStatus(401))",
+      "argumentsSource": [
+        "MediaDownloadRetryPolicy.isRetryableStatus(401)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "MediaDownloadRetryPolicy.isRetryableStatus(401)"
+      },
+      "line": 15
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/MediaDownloadRetryPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

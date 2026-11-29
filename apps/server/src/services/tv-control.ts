@@ -2,15 +2,14 @@ import mqtt from "mqtt";
 import { recordOutboundMqtt } from "./mqtt-ops-log.js";
 import { createJsonHttpClient } from "../utils/http-client.js";
 import { publicResourceReplacer } from "../utils/public-resource-url.js";
+import { configuredSecret, mqttConnectionCredentials } from "../config/runtime-secrets.js";
 
-const MQTT_USERNAME = process.env.MQTT_USERNAME || "tv1";
-const MQTT_PASSWORD = process.env.MQTT_PASSWORD || "REDACTED_CONFIGURE_LOCALLY";
 const MQTT_WSS_URL = process.env.MQTT_WSS_URL || "wss://114.215.185.184/infini/mqtt";
 const MQTT_URL = process.env.MQTT_URL || MQTT_WSS_URL;
 const MQTT_CONTROL_TOPIC = process.env.MQTT_TOPIC_CONTROL || "infini/tv/control";
 const MQTT_SESSION_TOPIC = process.env.MQTT_TOPIC_SESSION || "infini/tv/session";
 const MQTT_CLIENT_HTTP_URL = String(process.env.MQTT_CLIENT_HTTP_URL || process.env.MQTT_GATEWAY_URL || "").trim();
-const MQTT_CLIENT_HTTP_TOKEN = String(process.env.MQTT_CLIENT_HTTP_TOKEN || "").trim();
+const MQTT_CLIENT_HTTP_TOKEN = configuredSecret("MQTT_CLIENT_HTTP_TOKEN");
 const MQTT_CLIENT_HTTP_TIMEOUT_MS = Number(process.env.MQTT_CLIENT_HTTP_TIMEOUT_MS || 8000);
 const MQTT_CLIENT_FALLBACK_DIRECT = String(process.env.MQTT_CLIENT_FALLBACK_DIRECT || "1") !== "0";
 const mqttGatewayClient = createJsonHttpClient({
@@ -25,10 +24,10 @@ let clientPromise = null;
  * 创建 client promise，并补齐运行时需要的默认配置。
  */
 function createClientPromise() {
+  const credentials = mqttConnectionCredentials(MQTT_URL);
   return new Promise((resolve, reject) => {
     const client = mqtt.connect(MQTT_URL, {
-      username: MQTT_USERNAME,
-      password: MQTT_PASSWORD,
+      ...credentials,
       clean: true,
       reconnectPeriod: 1000,
       connectTimeout: 8000,
@@ -120,6 +119,7 @@ async function publishDirect(topic, payloadObject, { qos = 0, retain = false } =
  * 发布 via gateway，优先走网关并在允许时回退直连。
  */
 async function publishViaGateway(pathname, body) {
+  if (!MQTT_CLIENT_HTTP_TOKEN) throw new Error("MQTT_CLIENT_HTTP_TOKEN must be explicitly configured.");
   if (!mqttGatewayClient) {
     return null;
   }

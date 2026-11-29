@@ -1,0 +1,515 @@
+{
+  "schemaVersion": 1,
+  "scope": "Candidate boundaries only; no paired legacy/device completion claim",
+  "cases": [
+    {
+      "id": "DTO-01",
+      "candidateTest": "DTO-01 defaults reference generated declarations and invalid policies reject",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "CLOCK-ADAPTER",
+      "candidateTest": "CLOCK-ADAPTER pure Dart stopwatch and cancellable Timer scheduler",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "DTO-02",
+      "candidateTest": "DTO-02 identity and binding validation, scope equality, screen policy",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "DTO-03",
+      "candidateTest": "DTO-03 payload freezes nested JSON and rejects opaque mutable objects",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "TIME-01",
+      "candidateTest": "TIME-01 RTT midpoint correction capped at 750ms including zero origin",
+      "catalogIds": [
+        "TIME-01"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "TIME-02",
+      "candidateTest": "TIME-02 only monotonic advance affects clock; invalid samples ignored",
+      "catalogIds": [
+        "TIME-02"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-01",
+      "candidateTest": "BOUNDARY-01 identity load failure is redacted and can retry start",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "TIME-03",
+      "candidateTest": "TIME-03 reset never reuses previous process anchor",
+      "catalogIds": [
+        "TIME-03"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-02",
+      "candidateTest": "BOUNDARY-02 offline read errors and mismatched scope never become playback",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "TIME-04",
+      "candidateTest": "TIME-04 pause resume terminal preview and millisecond boundaries",
+      "catalogIds": [
+        "TIME-04"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-03",
+      "candidateTest": "BOUNDARY-03 failed identity save visible, repeated binding is no-op, unbind stops jobs",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-04",
+      "candidateTest": "BOUNDARY-04 heartbeat errors recover and authoritative unbind uses rebind",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-05",
+      "candidateTest": "BOUNDARY-05 checksum error empty checksum and sync error preserve valid offline bundle",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-06",
+      "candidateTest": "BOUNDARY-06 unverified media and wrong checksum cannot publish sync bundle",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-07",
+      "candidateTest": "BOUNDARY-07 course null mismatched unavailable and thrown results never start",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-08",
+      "candidateTest": "BOUNDARY-08 cached course without validated media resolves through port",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-09",
+      "candidateTest": "BOUNDARY-09 offline write failure is visible but does not erase live verified bundle",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-10",
+      "candidateTest": "BOUNDARY-10 paused and resumed state derives elapsed without wall clock",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-01",
+      "candidateTest": "SESSION-01 cached RUNNING catches up and duplicate avoids course load",
+      "catalogIds": [
+        "SESSION-01"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-11",
+      "candidateTest": "BOUNDARY-11 timers invoke one heartbeat/checksum each and dispose closes subscribers",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-12",
+      "candidateTest": "BOUNDARY-12 terminal wildcard fence and a different fresh session",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-13",
+      "candidateTest": "BOUNDARY-13 invalid identity/session fields rejected without loading courses",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "BOUNDARY-14",
+      "candidateTest": "BOUNDARY-14 same-version field conflicts and newer PREVIEW cannot regress RUNNING",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-02",
+      "candidateTest": "SESSION-02 missing bundle sync rechecks current, never replays old PREVIEW",
+      "catalogIds": [
+        "SESSION-02"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-03",
+      "candidateTest": "SESSION-03 terminal hint fences a late course load and sync",
+      "catalogIds": [
+        "SESSION-03"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-04",
+      "candidateTest": "SESSION-04 terminal hint invalidates in-flight RUNNING response",
+      "catalogIds": [
+        "SESSION-04"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-05",
+      "candidateTest": "SESSION-05 heartbeat outdated routes through single current pipeline",
+      "catalogIds": [
+        "SESSION-05"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-06",
+      "candidateTest": "SESSION-06 same-version PREVIEW repairs local dismissal",
+      "catalogIds": [
+        "SESSION-06"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-07",
+      "candidateTest": "SESSION-07 coalescing and monotonic error backoff",
+      "catalogIds": [
+        "SESSION-07"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-08",
+      "candidateTest": "SESSION-08 rebind discards stale current and old finally cannot clear new lock",
+      "catalogIds": [
+        "SESSION-08"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "SESSION-09",
+      "candidateTest": "SESSION-09 null ENDED and TERMINATED have separate projections",
+      "catalogIds": [
+        "SESSION-09"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RUNTIME-UNKNOWN",
+      "candidateTest": "RUNTIME-UNKNOWN unknown session state fails closed",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RUNTIME-VERSION",
+      "candidateTest": "RUNTIME-VERSION lower versions and same-version state conflict cannot regress",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "CACHE-01",
+      "candidateTest": "CACHE-01 checksum unchanged reuses ready bundle",
+      "catalogIds": [
+        "CACHE-01"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RUNTIME-SYNC",
+      "candidateTest": "RUNTIME-SYNC stale checksum cannot commit across rebind",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RUNTIME-MEDIA",
+      "candidateTest": "RUNTIME-MEDIA screens 2 and 4 request metadata-only",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "LIFE-01",
+      "candidateTest": "LIFE-01 subscriptions and repeated start share runtime and schedules",
+      "catalogIds": [
+        "LIFE-01"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "LIFE-02",
+      "candidateTest": "LIFE-02 offline restart restores bundle without old session or clock",
+      "catalogIds": [
+        "LIFE-02"
+      ],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RUNTIME-STOP",
+      "candidateTest": "RUNTIME-STOP stop during identity load cannot restart work",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-13",
+      "candidateTest": "RACE-13 old named terminal hint cannot dismiss a different active session",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-14",
+      "candidateTest": "RACE-14 completed heartbeat and refresh contexts retire publication leases",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-01",
+      "candidateTest": "RACE-01 restart with changed persisted identity cannot reuse old bundle",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-02",
+      "candidateTest": "RACE-02 no request can escape while restart identity is loading",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-03",
+      "candidateTest": "RACE-03 terminal hint during offline course load prevents late start",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-04",
+      "candidateTest": "RACE-04 unknown current invalidates a prior pending course load",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-05",
+      "candidateTest": "RACE-05 sync supersedes current response and late course result",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-06",
+      "candidateTest": "RACE-06 terminal during download remains terminal after sync and old current",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-07",
+      "candidateTest": "RACE-07 current null invalidates late course with no cache write",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-08",
+      "candidateTest": "RACE-08 new session invalidates old course and applies only latest",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-09",
+      "candidateTest": "RACE-09 rebind writes serialized and old restore cannot start new requests",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-10",
+      "candidateTest": "RACE-10 stop ignores late failures and stale heartbeat binding change",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-11",
+      "candidateTest": "RACE-11 repeated refresh merges force into exactly one follow-up",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    },
+    {
+      "id": "RACE-12",
+      "candidateTest": "RACE-12 stale offline read after rebind cannot cross scopes",
+      "catalogIds": [],
+      "kind": "runtime-boundary",
+      "result": "SUCCESS",
+      "pairedLegacy": false,
+      "deviceSmoke": "not-run"
+    }
+  ]
+}

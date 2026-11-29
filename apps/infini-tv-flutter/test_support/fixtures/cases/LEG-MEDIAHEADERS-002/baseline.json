@@ -1,0 +1,82 @@
+{
+  "caseId": "LEG-MEDIAHEADERS-002",
+  "method": "create_omitsUnknownOptionalIdentity",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRequestHeadersTest.java",
+    "snapshot": "test_support/source-snapshots/MediaDownloadRequestHeadersTest.java.json",
+    "startLine": 22,
+    "endLine": 30,
+    "fileSha256": "5eef100079757a746209934bf8835661a26ffa808c95a9f2101a9faf0035d349",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void create_omitsUnknownOptionalIdentity() {\n    Map<String, String> headers = MediaDownloadRequestHeaders.create(\"\", 0, \"\", \"1.0.69\");\n\n    assertEquals(\"cache\", headers.get(MediaDownloadRequestHeaders.HEADER_INTENT));\n    assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_DEVICE_ID));\n    assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER));\n    assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_CHECKSUM));\n  }",
+  "methodSha256": "10cdfa5e562ff438487ead1b606a356eabff69f939c2cb5881d3b2b3b392e2bd",
+  "inputSource": "@Test\n  public void create_omitsUnknownOptionalIdentity() {\n    Map<String, String> headers = MediaDownloadRequestHeaders.create(\"\", 0, \"\", \"1.0.69\");\n\n    assertEquals(\"cache\", headers.get(MediaDownloadRequestHeaders.HEADER_INTENT));\n    assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_DEVICE_ID));\n    assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER));\n    assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_CHECKSUM));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"cache\", headers.get(MediaDownloadRequestHeaders.HEADER_INTENT))",
+      "argumentsSource": [
+        "\"cache\"",
+        "headers.get(MediaDownloadRequestHeaders.HEADER_INTENT)"
+      ],
+      "semantics": {
+        "expectedSource": "\"cache\"",
+        "actualSource": "headers.get(MediaDownloadRequestHeaders.HEADER_INTENT)"
+      },
+      "line": 26
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_DEVICE_ID))",
+      "argumentsSource": [
+        "headers.containsKey(MediaDownloadRequestHeaders.HEADER_DEVICE_ID)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "headers.containsKey(MediaDownloadRequestHeaders.HEADER_DEVICE_ID)"
+      },
+      "line": 27
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER))",
+      "argumentsSource": [
+        "headers.containsKey(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "headers.containsKey(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER)"
+      },
+      "line": 28
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(headers.containsKey(MediaDownloadRequestHeaders.HEADER_CHECKSUM))",
+      "argumentsSource": [
+        "headers.containsKey(MediaDownloadRequestHeaders.HEADER_CHECKSUM)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "headers.containsKey(MediaDownloadRequestHeaders.HEADER_CHECKSUM)"
+      },
+      "line": 29
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/MediaDownloadRequestHeadersTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "MediaDownloadRequestHeaders.HEADER_INTENT",
+    "MediaDownloadRequestHeaders.HEADER_DEVICE_ID",
+    "MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER",
+    "MediaDownloadRequestHeaders.HEADER_CHECKSUM"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

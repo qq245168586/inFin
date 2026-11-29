@@ -1,0 +1,67 @@
+{
+  "caseId": "LEG-FALLBACK-003",
+  "method": "resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/ConnectionFallbackPolicyTest.java.json",
+    "startLine": 31,
+    "endLine": 47,
+    "fileSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback() {\n    assertEquals(\n        Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true));\n\n    assertEquals(\n        Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            BASE + \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true));\n\n    assertEquals(\n        Arrays.asList(API + \"/bundle.json\", BACKUP_API + \"/bundle.json\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, true));\n  }",
+  "methodSha256": "bbb4780621a0308d085e3453f1b0e91869de7cad817171ee8a3f53cedfbc2ca1",
+  "inputSource": "@Test\n  public void resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback() {\n    assertEquals(\n        Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true));\n\n    assertEquals(\n        Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            BASE + \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true));\n\n    assertEquals(\n        Arrays.asList(API + \"/bundle.json\", BACKUP_API + \"/bundle.json\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, true));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true))",
+      "argumentsSource": [
+        "Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\")",
+        "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\")",
+        "actualSource": "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true)"
+      },
+      "line": 33
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            BASE + \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true))",
+      "argumentsSource": [
+        "Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\")",
+        "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            BASE + \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(BASE + \"/media/a.mp4\", BACKUP + \"/media/a.mp4\")",
+        "actualSource": "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            BASE + \"/media/a.mp4\", BASE, API, BACKUP, BACKUP_API, true)"
+      },
+      "line": 38
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(API + \"/bundle.json\", BACKUP_API + \"/bundle.json\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, true))",
+      "argumentsSource": [
+        "Arrays.asList(API + \"/bundle.json\", BACKUP_API + \"/bundle.json\")",
+        "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, true)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(API + \"/bundle.json\", BACKUP_API + \"/bundle.json\")",
+        "actualSource": "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, true)"
+      },
+      "line": 43
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ConnectionFallbackPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

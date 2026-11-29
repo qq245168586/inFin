@@ -1,0 +1,58 @@
+{
+  "caseId": "LEG-SCREEN-002",
+  "method": "constructor_keepsPlayableCardsWithActionTextOrMedia",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/EffectivePodScreenTest.java",
+    "snapshot": "test_support/source-snapshots/EffectivePodScreenTest.java.json",
+    "startLine": 33,
+    "endLine": 52,
+    "fileSha256": "606119b250e6c9bd82c940840f427f29ef9034995dc464d1ff5ddf6657ee92eb",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void constructor_keepsPlayableCardsWithActionTextOrMedia() {\n    CourseScript.VideoGroupScreen sourceScreen =\n        new CourseScript.VideoGroupScreen(\n            1,\n            \"Mixed\",\n            Collections.emptyList(),\n            Arrays.asList(CourseScriptFixtures.blankCard(), CourseScriptFixtures.card(\"row\", \"Row\", \"2\")));\n    CourseScript.PodScreen rule =\n        new CourseScript.PodScreen(\n            1,\n            1,\n            0,\n            Collections.singletonList(new CourseScript.PodSetConfig(20, 0)));\n\n    EffectivePodScreen effectiveScreen = new EffectivePodScreen(1, rule, sourceScreen, false);\n\n    assertEquals(1, effectiveScreen.videoCards.size());\n    assertEquals(\"Row\", effectiveScreen.videoCards.get(0).actionName);\n  }",
+  "methodSha256": "3af15ff1dfbcd339a93ccd5ab040cee6e0c2752a994ff8a229df910449336cbf",
+  "inputSource": "@Test\n  public void constructor_keepsPlayableCardsWithActionTextOrMedia() {\n    CourseScript.VideoGroupScreen sourceScreen =\n        new CourseScript.VideoGroupScreen(\n            1,\n            \"Mixed\",\n            Collections.emptyList(),\n            Arrays.asList(CourseScriptFixtures.blankCard(), CourseScriptFixtures.card(\"row\", \"Row\", \"2\")));\n    CourseScript.PodScreen rule =\n        new CourseScript.PodScreen(\n            1,\n            1,\n            0,\n            Collections.singletonList(new CourseScript.PodSetConfig(20, 0)));\n\n    EffectivePodScreen effectiveScreen = new EffectivePodScreen(1, rule, sourceScreen, false);\n\n    assertEquals(1, effectiveScreen.videoCards.size());\n    assertEquals(\"Row\", effectiveScreen.videoCards.get(0).actionName);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, effectiveScreen.videoCards.size())",
+      "argumentsSource": [
+        "1",
+        "effectiveScreen.videoCards.size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "effectiveScreen.videoCards.size()"
+      },
+      "line": 50
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"Row\", effectiveScreen.videoCards.get(0).actionName)",
+      "argumentsSource": [
+        "\"Row\"",
+        "effectiveScreen.videoCards.get(0).actionName"
+      ],
+      "semantics": {
+        "expectedSource": "\"Row\"",
+        "actualSource": "effectiveScreen.videoCards.get(0).actionName"
+      },
+      "line": 51
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/EffectivePodScreenTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

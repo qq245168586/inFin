@@ -1,0 +1,45 @@
+{
+  "caseId": "LEG-TIMELINE-001",
+  "method": "build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+    "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json",
+    "startLine": 14,
+    "endLine": 29,
+    "fileSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void build_singleScreenCourseMaterializesWorkForAllThreeScreens() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    List<PlaybackStep> steps = new TimelinePlanner().build(course);\n\n    List<Integer> firstBurpeeScreens = new ArrayList<>();\n    for (PlaybackStep step : steps) {\n      if (\"POD_WORK\".equals(step.stage)\n          && \"Burpee\".equals(step.actionName)\n          && step.startOffsetSeconds == 10) {\n        firstBurpeeScreens.add(step.screenIndex);\n      }\n    }\n    assertEquals(Arrays.asList(1, 2, 3), firstBurpeeScreens);\n  }",
+  "methodSha256": "33786b82d0cefed8594a6c60a3a4b03cb6dbefdf8aac41569e80ed16ee4e1b92",
+  "inputSource": "@Test\n  public void build_singleScreenCourseMaterializesWorkForAllThreeScreens() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    List<PlaybackStep> steps = new TimelinePlanner().build(course);\n\n    List<Integer> firstBurpeeScreens = new ArrayList<>();\n    for (PlaybackStep step : steps) {\n      if (\"POD_WORK\".equals(step.stage)\n          && \"Burpee\".equals(step.actionName)\n          && step.startOffsetSeconds == 10) {\n        firstBurpeeScreens.add(step.screenIndex);\n      }\n    }\n    assertEquals(Arrays.asList(1, 2, 3), firstBurpeeScreens);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(Arrays.asList(1, 2, 3), firstBurpeeScreens)",
+      "argumentsSource": [
+        "Arrays.asList(1, 2, 3)",
+        "firstBurpeeScreens"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(1, 2, 3)",
+        "actualSource": "firstBurpeeScreens"
+      },
+      "line": 28
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

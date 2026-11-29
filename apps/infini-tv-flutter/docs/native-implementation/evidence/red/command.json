@@ -1,0 +1,151 @@
+{
+  "command": [
+    "/Users/chenruixin/Documents/project/infini-tv-flutter/android/gradlew",
+    ":tv-core:cleanTest",
+    ":tv-core:test",
+    ":tv-core:jacocoTestReport"
+  ],
+  "cwd": "/Users/chenruixin/Documents/project/infini-tv-flutter/android",
+  "exitCode": 1,
+  "stdout": "> Task :gradle:checkKotlinGradlePluginConfigurationErrors\n> Task :gradle:compileKotlin UP-TO-DATE\n> Task :gradle:compileJava NO-SOURCE\n> Task :gradle:compileGroovy UP-TO-DATE\n> Task :gradle:pluginDescriptors UP-TO-DATE\n> Task :gradle:processResources UP-TO-DATE\n> Task :gradle:classes UP-TO-DATE\n> Task :gradle:jar UP-TO-DATE\n> Task :tv-core:cleanTest UP-TO-DATE\n> Task :tv-core:compileJava\n> Task :tv-core:processResources NO-SOURCE\n> Task :tv-core:classes\n> Task :tv-core:compileTestJava\n> Task :tv-core:processTestResources NO-SOURCE\n> Task :tv-core:testClasses\n\n> Task :tv-core:test\n\nEffectivePodScreenTest > constructor_keepsPlayableCardsWithActionTextOrMedia FAILED\n    java.lang.AssertionError: expected:<1> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.course.screen.EffectivePodScreenTest.constructor_keepsPlayableCardsWithActionTextOrMedia(EffectivePodScreenTest.java:54)\n\nConnectionFallbackPolicyTest > shouldUseBackup_respectsFailureThresholdBoundary FAILED\n    java.lang.AssertionError\n        at org.junit.Assert.fail(Assert.java:87)\n        at org.junit.Assert.assertTrue(Assert.java:42)\n        at org.junit.Assert.assertTrue(Assert.java:53)\n        at com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest.shouldUseBackup_respectsFailureThresholdBoundary(ConnectionFallbackPolicyTest.java:23)\n\nConnectionFallbackPolicyTest > resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback FAILED\n    java.lang.AssertionError: expected:<[https://primary.example.test/api/bundle.json]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest.resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback(ConnectionFallbackPolicyTest.java:29)\n\nConnectionFallbackPolicyTest > resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback FAILED\n    java.lang.AssertionError: expected:<[https://primary.example.test/media/a.mp4, https://backup.example.test/media/a.mp4]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest.resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback(ConnectionFallbackPolicyTest.java:38)\n\nConnectionFallbackPolicyTest > brokerUris_addsMqttBackupOnlyWhenRequested FAILED\n    array lengths differed, expected.length=1 actual.length=0; arrays first differed at element [0]; expected:<wss://primary.example.test/mqtt> but was:<end of array>\n        at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:89)\n        at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:28)\n        at org.junit.Assert.internalArrayEquals(Assert.java:534)\n        at org.junit.Assert.assertArrayEquals(Assert.java:285)\n        at org.junit.Assert.assertArrayEquals(Assert.java:300)\n        at com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest.brokerUris_addsMqttBackupOnlyWhenRequested(ConnectionFallbackPolicyTest.java:57)\n\n        Caused by:\n        java.lang.AssertionError: expected:<wss://primary.example.test/mqtt> but was:<end of array>\n            at org.junit.Assert.fail(Assert.java:89)\n            at org.junit.Assert.failNotEquals(Assert.java:835)\n            at org.junit.Assert.assertEquals(Assert.java:120)\n            at org.junit.Assert.assertEquals(Assert.java:146)\n            at org.junit.internal.ComparisonCriteria.arrayEquals(ComparisonCriteria.java:87)\n            ... 5 more\n\nTimeDisplayFormatterTest > formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact FAILED\n    org.junit.ComparisonFailure: expected:<[0]> but was:<[]>\n        at org.junit.Assert.assertEquals(Assert.java:117)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.playback.format.TimeDisplayFormatterTest.formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact(TimeDisplayFormatterTest.java:13)\n\nTimeDisplayFormatterTest > formatCountdownSeconds_formatsMinuteBoundaries FAILED\n    org.junit.ComparisonFailure: expected:<[1:00]> but was:<[]>\n        at org.junit.Assert.assertEquals(Assert.java:117)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.playback.format.TimeDisplayFormatterTest.formatCountdownSeconds_formatsMinuteBoundaries(TimeDisplayFormatterTest.java:21)\n\nTimeDisplayFormatterTest > formatClockCountdown_usesStableMinuteSecondWidth FAILED\n    org.junit.ComparisonFailure: expected:<[00:00]> but was:<[]>\n        at org.junit.Assert.assertEquals(Assert.java:117)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.playback.format.TimeDisplayFormatterTest.formatClockCountdown_usesStableMinuteSecondWidth(TimeDisplayFormatterTest.java:29)\n\nTrainingLayoutCalculatorTest > calculateRowGap_compactsDenseLayouts FAILED\n    java.lang.AssertionError: expected:<6> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest.calculateRowGap_compactsDenseLayouts(TrainingLayoutCalculatorTest.java:57)\n\nTrainingLayoutCalculatorTest > normalizeRowLayouts_usesLegacySingleColumnForThreeCards FAILED\n    java.lang.AssertionError: expected:<[1, 1, 1]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest.normalizeRowLayouts_usesLegacySingleColumnForThreeCards(TrainingLayoutCalculatorTest.java:16)\n\nTrainingLayoutCalculatorTest > calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows FAILED\n    java.lang.AssertionError: expected:<180> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest.calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows(TrainingLayoutCalculatorTest.java:32)\n\nTrainingLayoutCalculatorTest > normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed FAILED\n    java.lang.AssertionError: expected:<[2, 1, 2]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest.normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed(TrainingLayoutCalculatorTest.java:24)\n\nTrainingLayoutCalculatorTest > calculateRowHeights_scalesMixedRowsToFitViewport FAILED\n    java.lang.AssertionError: expected:<[169, 102, 169]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest.calculateRowHeights_scalesMixedRowsToFitViewport(TrainingLayoutCalculatorTest.java:51)\n\nTvReducerTest > reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber FAILED\n    java.lang.AssertionError: expected:<3> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.presentation.TvReducerTest.reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber(TvReducerTest.java:36)\n\nTvReducerTest > reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface FAILED\n    org.junit.ComparisonFailure: expected:<[FINISH]> but was:<[SELECTOR]>\n        at org.junit.Assert.assertEquals(Assert.java:117)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.presentation.TvReducerTest.reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface(TvReducerTest.java:51)\n\nMediaDownloadRequestHeadersTest > create_includesStableTvMediaIdentity FAILED\n    java.lang.AssertionError: expected:<cache> but was:<null>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest.create_includesStableTvMediaIdentity(MediaDownloadRequestHeadersTest.java:18)\n\nMediaDownloadRequestHeadersTest > create_omitsUnknownOptionalIdentity FAILED\n    java.lang.AssertionError: expected:<cache> but was:<null>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest.create_omitsUnknownOptionalIdentity(MediaDownloadRequestHeadersTest.java:30)\n\nLocalVideoPlaybackPolicyTest > acceptsReadableLocalMedia FAILED\n    java.lang.AssertionError\n        at org.junit.Assert.fail(Assert.java:87)\n        at org.junit.Assert.assertTrue(Assert.java:42)\n        at org.junit.Assert.assertFalse(Assert.java:65)\n        at org.junit.Assert.assertFalse(Assert.java:75)\n        at com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest.acceptsReadableLocalMedia(LocalVideoPlaybackPolicyTest.java:30)\n\nMediaDownloadRetryPolicyTest > isRetryableStatus_onlyAllowsTemporaryFailures FAILED\n    java.lang.AssertionError\n        at org.junit.Assert.fail(Assert.java:87)\n        at org.junit.Assert.assertTrue(Assert.java:42)\n        at org.junit.Assert.assertTrue(Assert.java:53)\n        at com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest.isRetryableStatus_onlyAllowsTemporaryFailures(MediaDownloadRetryPolicyTest.java:15)\n\nMediaDownloadRetryPolicyTest > delayMs_prefersRetryAfterAndBoundsExponentialDelay FAILED\n    java.lang.AssertionError: expected:<5000> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest.delayMs_prefersRetryAfterAndBoundsExponentialDelay(MediaDownloadRetryPolicyTest.java:24)\n\nScreenMediaResourcePolicyTest > infoScreensUseMetadataOnly FAILED\n    org.junit.ComparisonFailure: expected:<[METADATA_ONLY]> but was:<[CACHE_REQUIRED]>\n        at org.junit.Assert.assertEquals(Assert.java:117)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest.infoScreensUseMetadataOnly(ScreenMediaResourcePolicyTest.java:16)\n\nTimelinePlannerTest > build_fallsBackToCourseDefaultForLegacyPod FAILED\n    java.lang.NullPointerException: Cannot read field \"durationSeconds\" because \"hydrate\" is null\n        at com.infini.tv.core.timeline.TimelinePlannerTest.build_fallsBackToCourseDefaultForLegacyPod(TimelinePlannerTest.java:80)\n\nTimelinePlannerTest > build_placesHydrateAfterLongestMaterializedTrainingScreen FAILED\n    java.lang.NullPointerException: Cannot read field \"startOffsetSeconds\" because \"hydrate\" is null\n        at com.infini.tv.core.timeline.TimelinePlannerTest.build_placesHydrateAfterLongestMaterializedTrainingScreen(TimelinePlannerTest.java:47)\n\nTimelinePlannerTest > build_switchRoundsRotatePairsAndMoveStationBetweenRounds FAILED\n    java.lang.AssertionError: expected:<[Ski Erg, Sled Push, Row, Burpee, Ski Erg, Sled Push, Row, Burpee]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.timeline.TimelinePlannerTest.build_switchRoundsRotatePairsAndMoveStationBetweenRounds(TimelinePlannerTest.java:99)\n\nTimelinePlannerTest > build_usesPodEndingSecondsInsteadOfCourseDefault FAILED\n    java.lang.NullPointerException: Cannot read field \"durationSeconds\" because \"hydrate\" is null\n        at com.infini.tv.core.timeline.TimelinePlannerTest.build_usesPodEndingSecondsInsteadOfCourseDefault(TimelinePlannerTest.java:64)\n\nTimelinePlannerTest > build_switchPodDisplaysSetRestAsSwitch FAILED\n    java.lang.AssertionError: expected:<[SWITCH, SWITCH, SWITCH]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.timeline.TimelinePlannerTest.build_switchPodDisplaysSetRestAsSwitch(TimelinePlannerTest.java:119)\n\nTimelinePlannerTest > build_singleScreenCourseMaterializesWorkForAllThreeScreens FAILED\n    java.lang.AssertionError: expected:<[1, 2, 3]> but was:<[]>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:120)\n        at org.junit.Assert.assertEquals(Assert.java:146)\n        at com.infini.tv.core.timeline.TimelinePlannerTest.build_singleScreenCourseMaterializesWorkForAllThreeScreens(TimelinePlannerTest.java:31)\n\nTrainingProgressCalculatorTest > buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak FAILED\n    java.lang.AssertionError: expected:<8> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak(TrainingProgressCalculatorTest.java:24)\n\nTrainingProgressCalculatorTest > buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount FAILED\n    java.lang.AssertionError: expected:<8> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount(TrainingProgressCalculatorTest.java:100)\n\nTrainingProgressCalculatorTest > buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest FAILED\n    java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0\n        at java.base/jdk.internal.util.Preconditions.outOfBounds(Unknown Source)\n        at java.base/jdk.internal.util.Preconditions.outOfBoundsCheckIndex(Unknown Source)\n        at java.base/jdk.internal.util.Preconditions.checkIndex(Unknown Source)\n        at java.base/java.util.Objects.checkIndex(Unknown Source)\n        at java.base/java.util.ArrayList.get(Unknown Source)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest(TrainingProgressCalculatorTest.java:87)\n\nTrainingProgressCalculatorTest > buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress FAILED\n    java.lang.AssertionError: expected:<2> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress(TrainingProgressCalculatorTest.java:71)\n\nTrainingProgressCalculatorTest > resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak FAILED\n    java.lang.AssertionError: expected:<200> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak(TrainingProgressCalculatorTest.java:46)\n\nTrainingProgressCalculatorTest > getFormalTrainingTotalSeconds_excludesHydrateBreaks FAILED\n    java.lang.AssertionError: expected:<201> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.getFormalTrainingTotalSeconds_excludesHydrateBreaks(TrainingProgressCalculatorTest.java:37)\n\nTrainingProgressCalculatorTest > resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd FAILED\n    java.lang.AssertionError: expected:<20> but was:<0>\n        at org.junit.Assert.fail(Assert.java:89)\n        at org.junit.Assert.failNotEquals(Assert.java:835)\n        at org.junit.Assert.assertEquals(Assert.java:647)\n        at org.junit.Assert.assertEquals(Assert.java:633)\n        at com.infini.tv.core.timeline.TrainingProgressCalculatorTest.resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd(TrainingProgressCalculatorTest.java:57)\n\n> Task :tv-core:test FAILED\n\nDeprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.\n\nYou can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.\n\nFor more on this, please refer to https://docs.gradle.org/8.10.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.\n10 actionable tasks: 4 executed, 6 up-to-date\n",
+  "stderr": "\n38 tests completed, 34 failed\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nExecution failed for task ':tv-core:test'.\n> There were failing tests. See the report at: file:///Users/chenruixin/Documents/project/infini-tv-flutter/build/tv-core/reports/tests/test/index.html\n\n* Try:\n> Run with --scan to get full insights.\n\nBUILD FAILED in 7s\n",
+  "startedAt": "2026-11-19T05:15:07.948Z",
+  "completedAt": "2026-11-19T05:15:15.825Z",
+  "javaHome": "/Applications/Android Studio.app/Contents/jbr/Contents/Home",
+  "sources": [
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/course/model/CourseScript.java",
+      "sha256": "295340c84f87b5cba161b78bf825815d31691f2871dfd1a9f7704d0f1e9349e6"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/course/model/TvScheduleItem.java",
+      "sha256": "ee17b6f701570962722b48dc50c051ba6486d1d5998f004216e9abc93ec0077f"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/course/screen/EffectivePodScreen.java",
+      "sha256": "4d2d3c54e019559cc170c8c7b386bf8b718780af18fedb7ade5d92b054bcd200"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicy.java",
+      "sha256": "b086bbdec241389fc724c2fcb41a8eaaffc7f4e24dc9c8d4396270192e9fa0a5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/playback/format/TimeDisplayFormatter.java",
+      "sha256": "bab1dd9d797b893f21c66c71237a70b321a8b45bee02b9ad28af0649602b1d53"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculator.java",
+      "sha256": "b337d434301b91b174843442d38ccf288fc3155762cc4bc3628284a4817f99a5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/presentation/TvIntent.java",
+      "sha256": "14d41ef24297380fdfaa4d376846bb0db6632f2761baa35221147ff42d7db14c"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/presentation/TvReducer.java",
+      "sha256": "e9257bf37ec10b2dea4ed63a8e1bfc77e6459e769b034102d6d7076bb17d480d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/presentation/TvViewState.java",
+      "sha256": "68f44c1edfd754c685c680fe7d471523960fec6e3c9275815ad81a7fc2fdc5a7"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/http/MediaDownloadRequestHeaders.java",
+      "sha256": "8f2cb4a7dd6aa5bbb10ee52f4616b978123b59799f52bd2d6d4ba2c105342fd6"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/policy/LocalVideoPlaybackPolicy.java",
+      "sha256": "a894e81b7ed818faf71e7eeb4c933720674b8f249b87683a0d9c824a426aa7c9"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/policy/MediaDownloadRetryPolicy.java",
+      "sha256": "df98ec95a0f26522ad04eb6b27cb6f5eedebd1b0efe878cf8761644e0d9da044"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/policy/ScreenMediaResourcePolicy.java",
+      "sha256": "87462ea905b7d920918335c7eb7b4feb1ac4175b45b29811cee7bf16922424b1"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/LegacyTimelineText.java",
+      "sha256": "85a856896053301a70d174b4476e1db815b06f2cd65767264f8dabf1e5b1101c"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/SwitchPodSequence.java",
+      "sha256": "a49c5fd13ea0cd591a86589c51c26764b3a7178efd01925a8e79e63619448ec2"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/TimelinePlanner.java",
+      "sha256": "50fd8f8f1de7f36287dbac7f20f59c3a93cd59cac30df140c75776b959b5134e"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/TrainingProgressCalculator.java",
+      "sha256": "963fb4fa5e283b9677147266e45a81f4b51960b155a8f4d36912d9117aa0d2fd"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/model/PlaybackStep.java",
+      "sha256": "2462b7e91f598bc68816df4d9c7fdf80460632583a42f6b87db4527c1578b58d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/screen/EffectivePodScreenTest.java",
+      "sha256": "ed12cd8783c670488157a3c32c70eb41b41191e8e9f5162de42bd507f2a8be80"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicyTest.java",
+      "sha256": "7006eae01a23ef8f4b108406e8d9cc4eba77c987267358d09d5233af7990de7a"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/format/TimeDisplayFormatterTest.java",
+      "sha256": "a4ab675a63df414357b565288a39ca1cd971871e2d37a7fe67bf2459ecaf2312"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+      "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/presentation/TvReducerTest.java",
+      "sha256": "920a3d32d34487de1e230016a0a4060ac763629308613114546ff1508b906965"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/http/MediaDownloadRequestHeadersTest.java",
+      "sha256": "527f82adf7c2415b94133abd21dfd9a27e723c42fd2d9d92db51c5d7c38639b0"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/LocalVideoPlaybackPolicyTest.java",
+      "sha256": "b3d8a4c57e24994f40f99b0c5b0369659f8f6838ee5bb04d004b804bb3031c9d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/MediaDownloadRetryPolicyTest.java",
+      "sha256": "9ac038a58573fb028fa0e7be82aa5da0f434fe1ff504507c2efd98d3e288d327"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/ScreenMediaResourcePolicyTest.java",
+      "sha256": "418050773e36ea5b110c16d89c30aa5279f348679b707f7468269d657684dae5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/testutil/CourseScriptFixtures.java",
+      "sha256": "30adc4fd2413c8a29266baa0374c50e0a6c63ade159c080af01da0a4fb8564d0"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/testutil/LegacyCase.java",
+      "sha256": "6cd72fa6b92e2ddba06f5ae232ce710d757e4d0dd77c31d38e43ab1c3d285c38"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+      "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+      "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+    }
+  ],
+  "generated": [
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/contracts/generated/java/com/infini/tv/contracts/ApiDeclarations.java",
+      "sha256": "4b2e541b6c31569d0c44a510cabf2e9f307b0cc7aab2a657e7a3909c284dbb11"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/contracts/generated/java/com/infini/tv/contracts/TvDefine.java",
+      "sha256": "f5c18591abb8982b1eb81b5c758dc25e10d5e57411e5bf834d11d44c16e93ae0"
+    }
+  ]
+}

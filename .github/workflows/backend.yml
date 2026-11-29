@@ -1,0 +1,222 @@
+name: Backend contracts and MySQL rehearsal
+
+"on":
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'codex/**']
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: Package only, or request approval for a separate manual JSON release
+        type: choice
+        required: true
+        default: package-only
+        options:
+          - package-only
+          - request-release-approval
+      expected_sha:
+        description: Full 40-character final commit SHA at main when dispatching
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    name: Backend verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          # Disposable CI database only. Never use this password in production.
+          MYSQL_ROOT_PASSWORD: ephemeral-ci-only
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping --silent"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      CI: 'true'
+      INFINI_MYSQL_HOST: 127.0.0.1
+      INFINI_MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+      INFINI_MYSQL_USER: root
+      INFINI_MYSQL_PASSWORD: ephemeral-ci-only
+    outputs:
+      verified_sha: ${{ steps.package.outputs.verified_sha }}
+      archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
+      artifact_url: ${{ steps.upload.outputs.artifact-url }}
+    steps:
+      - name: Initialize diagnostic directory
+        run: mkdir -p "$RUNNER_TEMP/infini-backend-reports"
+
+      - name: Restrict manual requests to the exact main commit
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+          OPERATION: ${{ inputs.operation }}
+          APPROVAL_READY: ${{ vars.INFINI_RELEASE_APPROVAL_READY }}
+        run: |
+          [[ "$GITHUB_REPOSITORY" == qq245168586/inFin ]] || exit 1
+          [[ "$GITHUB_REF" == refs/heads/main ]] || exit 1
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          [[ "$EXPECTED_SHA" == "$GITHUB_SHA" ]] || exit 1
+          case "$OPERATION" in
+            package-only) ;;
+            request-release-approval)
+              if [[ "$APPROVAL_READY" != true ]]; then
+                echo 'Configure the protected environment first; see tools/migration/github-actions.md.' >&2
+                exit 1
+              fi
+              ;;
+            *) exit 1 ;;
+          esac
+
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ github.sha }}
+          submodules: false
+          persist-credentials: false
+
+      - name: Require code in this repository, not legacy submodules
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          if git ls-files --stage | awk '$1 == "160000" { found=1 } END { exit !found }'; then
+            echo 'Gitlinks found: integrate monorepo source before enabling this workflow.' >&2
+            exit 1
+          fi
+          for path in apps/server/package.json apps/server/pnpm-lock.yaml \
+            apps/mqtt-client/package.json apps/mqtt-client/pnpm-lock.yaml \
+            packages/shared/package.json apps/websimulator/src \
+            tools/migration/verify-backend.sh tools/migration/workbench-deploy-server.sh; do
+            test -e "$path"
+          done
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+
+      - name: Install pinned package manager and locked dependencies
+        id: install
+        run: |
+          npm install --global pnpm@10.11.0 2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/install.log"
+          [[ "$(pnpm --version)" == 10.11.0 ]]
+          pnpm --dir apps/server install --frozen-lockfile 2>&1 | tee -a "$RUNNER_TEMP/infini-backend-reports/install.log"
+          pnpm --dir apps/mqtt-client install --frozen-lockfile 2>&1 | tee -a "$RUNNER_TEMP/infini-backend-reports/install.log"
+
+      - name: Verify contracts, build, MQTT and isolated MySQL rehearsal
+        id: tests
+        run: |
+          bash tools/migration/verify-backend.sh 2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/verify.log"
+
+      - name: Build JSON-compatible package without contacting production
+        id: package
+        if: >-
+          github.repository == 'qq245168586/inFin' &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: |
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          git diff --exit-code
+          git diff --cached --exit-code
+          out="$RUNNER_TEMP/infini-json-package"
+          mkdir "$out"
+          # This existing option rebuilds and reruns verification in an empty directory.
+          bash tools/migration/workbench-deploy-server.sh --package-only "$out/runtime.tgz" \
+            2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/package.log"
+          git diff --exit-code
+          git diff --cached --exit-code
+          cd "$out"
+          sha256sum runtime.tgz > SHA256SUMS
+          printf 'repository=%s\ncommit=%s\nrun_id=%s\nrun_attempt=%s\nruntime=JSON-compatible\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > provenance.txt
+          printf 'verified_sha=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          printf 'archive_sha256=%s\n' "$(sha256sum runtime.tgz | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        id: upload
+        if: steps.package.outcome == 'success'
+        with:
+          name: infini-json-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/infini-json-package/runtime.tgz
+            ${{ runner.temp }}/infini-json-package/SHA256SUMS
+            ${{ runner.temp }}/infini-json-package/provenance.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Preserve test summary on success or failure
+        id: summary
+        if: always()
+        env:
+          INSTALL_RESULT: ${{ steps.install.outcome }}
+          TEST_RESULT: ${{ steps.tests.outcome }}
+          PACKAGE_RESULT: ${{ steps.package.outcome }}
+          ARTIFACT_RESULT: ${{ steps.upload.outcome }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/infini-backend-reports"
+          {
+            printf '## Backend verification summary\n\n'
+            printf 'Commit: `%s`; run: `%s`; attempt: `%s`\n\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf '| Stage | Outcome |\n| --- | --- |\n'
+            printf '| Dependency installation | %s |\n' "$INSTALL_RESULT"
+            printf '| Backend verification script | %s |\n' "$TEST_RESULT"
+            printf '| Clean JSON package rebuild and verification | %s |\n' "$PACKAGE_RESULT"
+            printf '| Runtime artifact upload | %s |\n\n' "$ARTIFACT_RESULT"
+            printf 'See verify.log for test counts, failed assertions and replay statistics; package.log contains the clean rebuild rerun.\n\n'
+            printf 'A 112/112 method/path hit count is request-path reachability, NOT complete business, authorization, transaction or edge-case coverage.\n\n'
+            printf 'Skipped or interrupted stages are not passes. MySQL checks are isolated rehearsals, not a production cutover.\n'
+          } | tee "$RUNNER_TEMP/infini-backend-reports/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload diagnostics even when verification fails
+        if: always() && steps.summary.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: backend-reports-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/infini-backend-reports/
+          if-no-files-found: error
+          retention-days: 7
+
+  manual-release-approval:
+    name: Approve manual JSON release (no deployment)
+    needs: verify
+    if: >-
+      github.repository == 'qq245168586/inFin' &&
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.operation == 'request-release-approval' &&
+      vars.INFINI_RELEASE_APPROVAL_READY == 'true' &&
+      needs.verify.outputs.verified_sha == github.sha &&
+      inputs.expected_sha == github.sha
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    environment:
+      name: infini-json-release-approval
+    concurrency:
+      group: infini-json-manual-release-approval
+      cancel-in-progress: false
+    steps:
+      # No checkout, artifact execution, production secrets or Workbench on this runner.
+      - name: Record approval evidence only
+        env:
+          VERIFIED_SHA: ${{ needs.verify.outputs.verified_sha }}
+          ARCHIVE_SHA256: ${{ needs.verify.outputs.archive_sha256 }}
+          ARTIFACT_URL: ${{ needs.verify.outputs.artifact_url }}
+        run: |
+          {
+            printf '## Manual JSON release approval only\n\n'
+            printf 'Commit: `%s`\n\nArchive SHA-256: `%s`\n\n' "$VERIFIED_SHA" "$ARCHIVE_SHA256"
+            printf 'Artifact: %s\n\n' "$ARTIFACT_URL"
+            printf 'No deployment ran. Follow tools/migration/backend-delivery.md before Workbench.\n'
+            printf 'MySQL was exercised in isolation only; production remains JSON.\n'
+            printf '112/112 method/path hits, if reported, do not establish complete business coverage.\n'
+          } >> "$GITHUB_STEP_SUMMARY"

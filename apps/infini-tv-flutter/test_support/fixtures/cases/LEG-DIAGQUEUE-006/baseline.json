@@ -1,0 +1,67 @@
+{
+  "caseId": "LEG-DIAGQUEUE-006",
+  "method": "timeoutAuthAndOldServerFailuresRemainQueuedWithCappedBackoff",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 98,
+    "endLine": 115,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void timeoutAuthAndOldServerFailuresRemainQueuedWithCappedBackoff() throws Exception {\n    for (int status : new int[] {403, 404, 429, 500}) {\n      DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n      AtomicLong elapsed = new AtomicLong(1); AtomicInteger calls = new AtomicInteger();\n      DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> { calls.incrementAndGet(); return status; },\n          this::identity, () -> \"credential\", elapsed::get);\n      for (long delay : new long[] {30_000, 60_000, 120_000, 240_000, 480_000, 600_000, 600_000}) {\n        pump.tick(); int count = calls.get();\n        elapsed.addAndGet(delay - 1); pump.tick(); assertEquals(count, calls.get());\n        elapsed.incrementAndGet();\n      }\n      assertEquals(1, queue.pending().size());\n    }\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    new DiagnosticUploadPump(queue, (file, record, token) -> { throw new IOException(\"offline\"); },\n        this::identity, () -> \"credential\", () -> 0).tick();\n    assertEquals(1, queue.pending().size());\n  }",
+  "methodSha256": "fd7ddf28f93fbea54700854e48954020302e12097ef3d6b914641b80754c77a5",
+  "inputSource": "@Test public void timeoutAuthAndOldServerFailuresRemainQueuedWithCappedBackoff() throws Exception {\n    for (int status : new int[] {403, 404, 429, 500}) {\n      DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n      AtomicLong elapsed = new AtomicLong(1); AtomicInteger calls = new AtomicInteger();\n      DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> { calls.incrementAndGet(); return status; },\n          this::identity, () -> \"credential\", elapsed::get);\n      for (long delay : new long[] {30_000, 60_000, 120_000, 240_000, 480_000, 600_000, 600_000}) {\n        pump.tick(); int count = calls.get();\n        elapsed.addAndGet(delay - 1); pump.tick(); assertEquals(count, calls.get());\n        elapsed.incrementAndGet();\n      }\n      assertEquals(1, queue.pending().size());\n    }\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    new DiagnosticUploadPump(queue, (file, record, token) -> { throw new IOException(\"offline\"); },\n        this::identity, () -> \"credential\", () -> 0).tick();\n    assertEquals(1, queue.pending().size());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(count, calls.get())",
+      "argumentsSource": [
+        "count",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "count",
+        "actualSource": "calls.get()"
+      },
+      "line": 106
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, queue.pending().size())",
+      "argumentsSource": [
+        "1",
+        "queue.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "queue.pending().size()"
+      },
+      "line": 109
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, queue.pending().size())",
+      "argumentsSource": [
+        "1",
+        "queue.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "queue.pending().size()"
+      },
+      "line": 114
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

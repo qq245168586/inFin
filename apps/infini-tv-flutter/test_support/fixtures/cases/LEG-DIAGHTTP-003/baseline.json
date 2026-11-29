@@ -1,0 +1,32 @@
+{
+  "caseId": "LEG-DIAGHTTP-003",
+  "method": "brokenReporterCannotBreakRequests",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticHttpEventsTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticHttpEventsTest.java.json",
+    "startLine": 51,
+    "endLine": 54,
+    "fileSha256": "5a80346d3f5f8dd78e3a908b3759b77afe14799d7e30a28a3c1c92f87138854b",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void brokenReporterCannotBreakRequests() {\n    DiagnosticHttpEvents observer = new DiagnosticHttpEvents((type, code, message, error, context) -> { throw new IllegalStateException(); });\n    observer.callFailed(call(\"/api/tv/current\"), new IOException());\n  }",
+  "methodSha256": "f1a807e240d8d9ac5814abea430880f8b2dffe69df749f0f92339e86f4b25618",
+  "inputSource": "@Test public void brokenReporterCannotBreakRequests() {\n    DiagnosticHttpEvents observer = new DiagnosticHttpEvents((type, code, message, error, context) -> { throw new IllegalStateException(); });\n    observer.callFailed(call(\"/api/tv/current\"), new IOException());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [],
+  "implicitAssertions": [
+    {
+      "kind": "returns-without-throwing",
+      "source": "@Test public void brokenReporterCannotBreakRequests() {\n    DiagnosticHttpEvents observer = new DiagnosticHttpEvents((type, code, message, error, context) -> { throw new IllegalStateException(); });\n    observer.callFailed(call(\"/api/tv/current\"), new IOException());\n  }"
+    }
+  ],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticHttpEventsTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

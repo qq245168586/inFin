@@ -1,0 +1,15 @@
+name: tv_infrastructure
+description: IO transports, validated local cache, persistence and diagnostics for TV.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.7.2
+dependencies:
+  dio: 5.11.1
+  mqtt_client: 10.8.0
+  crypto: 3.0.8
+  tv_contracts:
+    path: ../../contracts
+dev_dependencies:
+  test: ^1.25.15
+  coverage: ^1.11.1

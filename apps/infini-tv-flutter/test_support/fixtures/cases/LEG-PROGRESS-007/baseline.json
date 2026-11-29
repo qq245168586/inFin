@@ -1,0 +1,84 @@
+{
+  "caseId": "LEG-PROGRESS-007",
+  "method": "buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json",
+    "startLine": 85,
+    "endLine": 106,
+    "fileSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount() {\n    CourseScript course = CourseScriptFixtures.switchRotationCourse();\n    List<TrainingProgressCalculator.WorkTiming> timings =\n        TrainingProgressCalculator.buildHorizontalWorkTimings(course);\n\n    assertEquals(8, timings.size());\n    assertEquals(\n        Arrays.asList(0, 34, 68, 102, 136, 170, 204, 238),\n        Arrays.asList(\n            timings.get(0).realStartSeconds,\n            timings.get(1).realStartSeconds,\n            timings.get(2).realStartSeconds,\n            timings.get(3).realStartSeconds,\n            timings.get(4).realStartSeconds,\n            timings.get(5).realStartSeconds,\n            timings.get(6).realStartSeconds,\n            timings.get(7).realStartSeconds));\n    assertEquals(240, TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course)));\n    assertEquals(268, TrainingProgressCalculator.getTrainingTotalSeconds(course));\n  }",
+  "methodSha256": "1a0cfdfd48c454e5dc9ad878a1c67406970db3dcee7c30365fb15e021daa2f70",
+  "inputSource": "@Test\n  public void buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount() {\n    CourseScript course = CourseScriptFixtures.switchRotationCourse();\n    List<TrainingProgressCalculator.WorkTiming> timings =\n        TrainingProgressCalculator.buildHorizontalWorkTimings(course);\n\n    assertEquals(8, timings.size());\n    assertEquals(\n        Arrays.asList(0, 34, 68, 102, 136, 170, 204, 238),\n        Arrays.asList(\n            timings.get(0).realStartSeconds,\n            timings.get(1).realStartSeconds,\n            timings.get(2).realStartSeconds,\n            timings.get(3).realStartSeconds,\n            timings.get(4).realStartSeconds,\n            timings.get(5).realStartSeconds,\n            timings.get(6).realStartSeconds,\n            timings.get(7).realStartSeconds));\n    assertEquals(240, TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course)));\n    assertEquals(268, TrainingProgressCalculator.getTrainingTotalSeconds(course));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(8, timings.size())",
+      "argumentsSource": [
+        "8",
+        "timings.size()"
+      ],
+      "semantics": {
+        "expectedSource": "8",
+        "actualSource": "timings.size()"
+      },
+      "line": 91
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(0, 34, 68, 102, 136, 170, 204, 238),\n        Arrays.asList(\n            timings.get(0).realStartSeconds,\n            timings.get(1).realStartSeconds,\n            timings.get(2).realStartSeconds,\n            timings.get(3).realStartSeconds,\n            timings.get(4).realStartSeconds,\n            timings.get(5).realStartSeconds,\n            timings.get(6).realStartSeconds,\n            timings.get(7).realStartSeconds))",
+      "argumentsSource": [
+        "Arrays.asList(0, 34, 68, 102, 136, 170, 204, 238)",
+        "Arrays.asList(\n            timings.get(0).realStartSeconds,\n            timings.get(1).realStartSeconds,\n            timings.get(2).realStartSeconds,\n            timings.get(3).realStartSeconds,\n            timings.get(4).realStartSeconds,\n            timings.get(5).realStartSeconds,\n            timings.get(6).realStartSeconds,\n            timings.get(7).realStartSeconds)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(0, 34, 68, 102, 136, 170, 204, 238)",
+        "actualSource": "Arrays.asList(\n            timings.get(0).realStartSeconds,\n            timings.get(1).realStartSeconds,\n            timings.get(2).realStartSeconds,\n            timings.get(3).realStartSeconds,\n            timings.get(4).realStartSeconds,\n            timings.get(5).realStartSeconds,\n            timings.get(6).realStartSeconds,\n            timings.get(7).realStartSeconds)"
+      },
+      "line": 92
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(240, TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course)))",
+      "argumentsSource": [
+        "240",
+        "TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course))"
+      ],
+      "semantics": {
+        "expectedSource": "240",
+        "actualSource": "TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course))"
+      },
+      "line": 103
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(268, TrainingProgressCalculator.getTrainingTotalSeconds(course))",
+      "argumentsSource": [
+        "268",
+        "TrainingProgressCalculator.getTrainingTotalSeconds(course)"
+      ],
+      "semantics": {
+        "expectedSource": "268",
+        "actualSource": "TrainingProgressCalculator.getTrainingTotalSeconds(course)"
+      },
+      "line": 105
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

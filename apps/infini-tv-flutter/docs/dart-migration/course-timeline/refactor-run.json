@@ -1,0 +1,5 @@
+{
+  "command": "dart run coverage:test_with_coverage --branch-coverage --out=../../docs/dart-migration/course-timeline/coverage-final -- test/course test/timeline --reporter=expanded --concurrency=1",
+  "exitCode": 0,
+  "timestamp": "2026-11-19T08:52:00.819Z"
+}

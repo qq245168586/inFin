@@ -1,0 +1,53 @@
+{
+  "caseId": "LEG-LOCALVIDEO-002",
+  "method": "acceptsReadableLocalMedia",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/LocalVideoPlaybackPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/LocalVideoPlaybackPolicyTest.java.json",
+    "startLine": 18,
+    "endLine": 29,
+    "fileSha256": "efa708d67c8ba0ce8be1b88479b09b7d7f5890857b5ec44250e5d2f54a90f772",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void acceptsReadableLocalMedia() throws Exception {\n    File mediaFile = File.createTempFile(\"infini-local-video\", \".mp4\");\n    try (FileOutputStream output = new FileOutputStream(mediaFile)) {\n      output.write(new byte[] {1, 2, 3});\n    }\n\n    String resolved = LocalVideoPlaybackPolicy.resolvePlayablePath(mediaFile.getAbsolutePath());\n    assertFalse(resolved.isEmpty());\n    assertEquals(mediaFile.getAbsolutePath(), resolved);\n    mediaFile.delete();\n  }",
+  "methodSha256": "3949fde42338107d1f97fba9b035e861ecfb101d8b4f5c7b7cceba84144c2eb5",
+  "inputSource": "@Test\n  public void acceptsReadableLocalMedia() throws Exception {\n    File mediaFile = File.createTempFile(\"infini-local-video\", \".mp4\");\n    try (FileOutputStream output = new FileOutputStream(mediaFile)) {\n      output.write(new byte[] {1, 2, 3});\n    }\n\n    String resolved = LocalVideoPlaybackPolicy.resolvePlayablePath(mediaFile.getAbsolutePath());\n    assertFalse(resolved.isEmpty());\n    assertEquals(mediaFile.getAbsolutePath(), resolved);\n    mediaFile.delete();\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(resolved.isEmpty())",
+      "argumentsSource": [
+        "resolved.isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "resolved.isEmpty()"
+      },
+      "line": 26
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(mediaFile.getAbsolutePath(), resolved)",
+      "argumentsSource": [
+        "mediaFile.getAbsolutePath()",
+        "resolved"
+      ],
+      "semantics": {
+        "expectedSource": "mediaFile.getAbsolutePath()",
+        "actualSource": "resolved"
+      },
+      "line": 27
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/LocalVideoPlaybackPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

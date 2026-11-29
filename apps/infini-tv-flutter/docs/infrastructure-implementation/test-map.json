@@ -1,0 +1,816 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-13 all inbound commands require independent typed fields",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-ENVELOPE wrong types namespace conflicts and unbound restrictions",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK threshold and old wire close precede explicit backup connect",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-BOUNDED each caller attempt is primary first after both endpoints fail",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-SCOPE latest binding survives switch and active backup reconnect",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-SUBSCRIBE successful primary subscription failure never selects backup",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-LIFECYCLE reconnect restores scope even after failed unsubscribe",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-CLOSE close during failover prevents new connection",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-SUBFAIL subscription failure must not create a second connection",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-CLOSE-ERROR cannot open a second wire when old close fails",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FAIL closed pending connection and failures are safe",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-CONFIG rejects plaintext bad port and ambiguous injection before constructing",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-FALLBACK-DUPLICATE same endpoint never creates redundant candidates",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-LIBRARY real binding configured and driven by fake mqtt_client",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-REDIRECT-IO redirect never reaches a second local origin",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-VALIDATION secure URI and prefix traversal matrix",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-01 prefix-safe joining and centralized headers",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-FAILURE all Dio categories have safe terminal outcomes",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-03 GET bounded retry, POST one, auth explicit",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-HOOK terminal failure reporting excludes diagnostics and recursion",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-SEC rejects redirects and cross-origin media credentials",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-HOOK-PRIVACY failure observer exposes only category status and operation",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-HOOK-DIAGNOSTICS invalid diagnostic acknowledgements never recurse",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-HOOK-JSON invalid JSON also reports a safe terminal failure",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-LOCAL real Dio IO adapter loopback allowance is test-only",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [],
+      "candidateTest": "INF-STORE-01 atomic serialized JSON snapshots and hashed keys",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "candidateTest": "INF-HTTP-MEDIA trusted headers, redirect disposal and stream failure",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [
+        "CACHE-01",
+        "CACHE-02",
+        "CACHE-03",
+        "CACHE-04",
+        "CACHE-05"
+      ],
+      "candidateTest": "INF-CACHE-01 dedupe verified existing files and bounded queue",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [
+        "CACHE-01",
+        "CACHE-02",
+        "CACHE-03",
+        "CACHE-04",
+        "CACHE-05"
+      ],
+      "candidateTest": "INF-CACHE-04 corrupt data never becomes a local playable file",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-03 decoder rejects conflicting/device/unknown/malformed envelopes",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-01/02/06 one connection, rescope, pairing publication",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-DIAGNOSTICS",
+      "catalogCases": [],
+      "candidateTest": "INF-DIAG-REDACT bounds collections depth strings and sensitive values",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-DIAGNOSTICS",
+      "catalogCases": [],
+      "candidateTest": "INF-DIAG-01 redaction, acknowledgement, retention, no recursion",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [],
+      "candidateTest": "INF-STORE-ERROR corrupt snapshots and failed writes preserve prior state",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [
+        "CACHE-01",
+        "CACHE-02",
+        "CACHE-03",
+        "CACHE-04",
+        "CACHE-05"
+      ],
+      "candidateTest": "INF-CACHE-VALIDATE descriptor validation and successful update bytes",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-CONNECTED initial and auto resubscribe notify once and only after subscriptions",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-CONNECTED-FAIL failures never notify and successful guarded retries do",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-CONNECTED-OBSERVER async parent work may reenter serializer and failures are isolated",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-CONNECTED-CLOSE no success notification when close wins in-flight connect",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [
+        "CACHE-01",
+        "CACHE-02",
+        "CACHE-03",
+        "CACHE-04",
+        "CACHE-05"
+      ],
+      "candidateTest": "INF-CACHE-REPAIR corruption, missing metadata and changed content repair",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-PENDING close waits for handshake and rejects late success",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-CACHE",
+      "catalogCases": [
+        "CACHE-01",
+        "CACHE-02",
+        "CACHE-03",
+        "CACHE-04",
+        "CACHE-05"
+      ],
+      "candidateTest": "INF-CACHE-STREAM bounded retry cleans partials; disk and integrity errors do not retry",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-CACHE staged partial primary is discarded before verified backup retry",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-ACCUMULATED threshold crosses calls and status never falls through after arming",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-BACKUP redirect is rejected and backup attempts remain bounded",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-GET threshold prefix query explicit credentials and primary recovery",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-TLS only secure failures cross origin within one bounded budget",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-NO-REPLAY POST and diagnostics never retry or alter GET threshold",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-STATUS auth 404 transient statuses redirects malformed data cancellation stay primary",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-CONFIG requires explicit secure base and deduplicates identical base",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-MEDIA before bytes only with bounded primary-first candidates",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-MEDIA-PARTIAL emitted primary bytes are never concatenated with backup",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-HTTP",
+      "catalogCases": [
+        "HTTP-01",
+        "HTTP-03",
+        "HTTP-04",
+        "HTTP-05"
+      ],
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected origins, counts and local bytes; fake Dio transports; temporary local filesystem",
+      "candidateTest": "INF-FALLBACK-MEDIA-EMPTY early stream error can switch but foreign and prefix-collision URLs cannot",
+      "result": "SUCCESS"
+    },
+    {
+      "featureId": "FEAT-TV-DIAGNOSTICS",
+      "catalogCases": [],
+      "candidateTest": "INF-DIAG-BOUNDS max file and bytes bounds retain only complete NDJSON",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-DIAGNOSTICS",
+      "catalogCases": [],
+      "candidateTest": "INF-DIAG-UPLOAD failure retains original and drops recursive appends",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-DIAGNOSTICS",
+      "catalogCases": [],
+      "candidateTest": "INF-DIAG-CORRUPT malformed or mismatched envelope is never uploaded",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-DIAGNOSTICS",
+      "catalogCases": [],
+      "candidateTest": "INF-DIAG-HTTP matching acknowledgement and centralized binding headers",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-TIMEOUT unresolved handshake blocks retry and bounded close",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    },
+    {
+      "featureId": "FEAT-TV-MQTT",
+      "catalogCases": [
+        "MQTT-01",
+        "MQTT-02",
+        "MQTT-03",
+        "MQTT-04",
+        "MQTT-05",
+        "MQTT-06",
+        "MQTT-08"
+      ],
+      "candidateTest": "INF-MQTT-PENDING-ERROR late handshake error is consumed during close",
+      "result": "SUCCESS",
+      "mappingKind": "new-isolated-boundary-not-paired-legacy",
+      "oracle": "literal expected results, fake adapters, local temporary IO in package test sources"
+    }
+  ],
+  "unverified": [
+    "real broker and TLS handshake",
+    "root gate and build",
+    "runtime session reconciliation",
+    "screen skip integration",
+    "native installer isolation/signatures",
+    "device playback",
+    "Windows filesystem behavior",
+    "media leases and eviction"
+  ]
+}

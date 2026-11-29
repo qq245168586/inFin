@@ -1,0 +1,52 @@
+{
+  "caseId": "LEG-FALLBACK-001",
+  "method": "shouldUseBackup_respectsFailureThresholdBoundary",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/ConnectionFallbackPolicyTest.java.json",
+    "startLine": 17,
+    "endLine": 21,
+    "fileSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void shouldUseBackup_respectsFailureThresholdBoundary() {\n    assertFalse(ConnectionFallbackPolicy.shouldUseBackup(1, 2));\n    assertTrue(ConnectionFallbackPolicy.shouldUseBackup(2, 2));\n  }",
+  "methodSha256": "042b6d2742c329c5ea69d857cb2da4c510d8fa7280df498312c30753dd13820f",
+  "inputSource": "@Test\n  public void shouldUseBackup_respectsFailureThresholdBoundary() {\n    assertFalse(ConnectionFallbackPolicy.shouldUseBackup(1, 2));\n    assertTrue(ConnectionFallbackPolicy.shouldUseBackup(2, 2));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(ConnectionFallbackPolicy.shouldUseBackup(1, 2))",
+      "argumentsSource": [
+        "ConnectionFallbackPolicy.shouldUseBackup(1, 2)"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "ConnectionFallbackPolicy.shouldUseBackup(1, 2)"
+      },
+      "line": 19
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(ConnectionFallbackPolicy.shouldUseBackup(2, 2))",
+      "argumentsSource": [
+        "ConnectionFallbackPolicy.shouldUseBackup(2, 2)"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "ConnectionFallbackPolicy.shouldUseBackup(2, 2)"
+      },
+      "line": 20
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ConnectionFallbackPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

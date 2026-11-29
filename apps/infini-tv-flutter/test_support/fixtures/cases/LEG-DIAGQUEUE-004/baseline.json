@@ -1,0 +1,80 @@
+{
+  "caseId": "LEG-DIAGQUEUE-004",
+  "method": "outboxCapsTotalBytesAndRejectsOversizeOrTraversal",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 73,
+    "endLine": 82,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void outboxCapsTotalBytesAndRejectsOversizeOrTraversal() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get);\n    for (int i = 0; i < 60; i++) {\n      now.incrementAndGet(); queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(45_000, \"x\"))));\n    }\n    assertTrue(queue.pending().stream().mapToLong(File::length).sum() <= DiagnosticOutbox.MAX_BYTES);\n    assertTrue(queue.pending().size() < 60);\n    assertThrows(IOException.class, () -> queue.save(event().put(\"id\", \"../../db.json\")));\n    assertThrows(IOException.class, () -> queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(50_000, \"x\")))));\n  }",
+  "methodSha256": "1d04adf632a8f28c9cdd6db305f8e5429e8cfe4a5d544a245a692f010331bde3",
+  "inputSource": "@Test public void outboxCapsTotalBytesAndRejectsOversizeOrTraversal() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get);\n    for (int i = 0; i < 60; i++) {\n      now.incrementAndGet(); queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(45_000, \"x\"))));\n    }\n    assertTrue(queue.pending().stream().mapToLong(File::length).sum() <= DiagnosticOutbox.MAX_BYTES);\n    assertTrue(queue.pending().size() < 60);\n    assertThrows(IOException.class, () -> queue.save(event().put(\"id\", \"../../db.json\")));\n    assertThrows(IOException.class, () -> queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(50_000, \"x\")))));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().stream().mapToLong(File::length).sum() <= DiagnosticOutbox.MAX_BYTES)",
+      "argumentsSource": [
+        "queue.pending().stream().mapToLong(File::length).sum() <= DiagnosticOutbox.MAX_BYTES"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().stream().mapToLong(File::length).sum() <= DiagnosticOutbox.MAX_BYTES"
+      },
+      "line": 78
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().size() < 60)",
+      "argumentsSource": [
+        "queue.pending().size() < 60"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().size() < 60"
+      },
+      "line": 79
+    },
+    {
+      "kind": "assertThrows",
+      "source": "assertThrows(IOException.class, () -> queue.save(event().put(\"id\", \"../../db.json\")))",
+      "argumentsSource": [
+        "IOException.class",
+        "() -> queue.save(event().put(\"id\", \"../../db.json\"))"
+      ],
+      "semantics": {
+        "expectedExceptionSource": "IOException.class",
+        "invocationSource": "() -> queue.save(event().put(\"id\", \"../../db.json\"))"
+      },
+      "line": 80
+    },
+    {
+      "kind": "assertThrows",
+      "source": "assertThrows(IOException.class, () -> queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(50_000, \"x\")))))",
+      "argumentsSource": [
+        "IOException.class",
+        "() -> queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(50_000, \"x\"))))"
+      ],
+      "semantics": {
+        "expectedExceptionSource": "IOException.class",
+        "invocationSource": "() -> queue.save(event().put(\"message\", String.join(\"\", Collections.nCopies(50_000, \"x\"))))"
+      },
+      "line": 81
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "DiagnosticOutbox.MAX_BYTES"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

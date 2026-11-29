@@ -1,0 +1,541 @@
+{
+  "schemaVersion": 1,
+  "caseId": "CACHE-05",
+  "status": "specified-not-run",
+  "oracle": "authored-literal-specification",
+  "reviewer": null,
+  "boundary": "ensureResourcesCached -> raw download HTTP -> temp file -> validate; one URL candidate",
+  "sources": [
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryMediaCache.java",
+      "symbols": [
+        "parseResources",
+        "ensureResourcesCached",
+        "isCachedResourceValid",
+        "downloadToFile"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "ea0bfc5910280bf5cafe3ba0c6a7f2a24d01c0637a7c48a74170a46dc975fe3a",
+      "excerpts": [
+        {
+          "symbol": "parseResources",
+          "startLine": 282,
+          "endLine": 320,
+          "text": "\n\n  protected List<CachedResource> parseResources(JSONArray resourcesArray) {\n    List<CachedResource> resources = new ArrayList<>();\n    if (resourcesArray == null) {\n      return resources;\n    }\n\n    for (int index = 0; index < resourcesArray.length(); index += 1) {\n      JSONObject resourceObject = resourcesArray.optJSONObject(index);\n      if (resourceObject == null) {\n        continue;\n      }\n\n      String url = resourceObject.optString(\"url\");\n      if (url == null || url.trim().isEmpty()) {\n        continue;\n      }\n\n      String extension = resourceObject.optString(\"extension\");\n      if (extension == null || extension.trim().isEmpty()) {\n        extension = \".mp4\";\n      } else if (!extension.startsWith(\".\")) {\n        extension = \".\" + extension;\n      }\n\n      resources.add(\n          new CachedResource(\n              resourceObject.optString(\"key\"),\n              url,\n              resourceObject.optString(\"filename\"),\n              extension,\n              resourceObject.optString(\"actionName\"),\n              resourceObject.optString(\"checksum\"),\n              resourceObject.optLong(\"sizeBytes\", 0L)));\n    }\n\n    return resources;\n  }",
+          "sha256": "31daed42d22f116a91522da9f93a317e8eb441b694ef94c7879d5906e0421566"
+        },
+        {
+          "symbol": "ensureResourcesCached",
+          "startLine": 59,
+          "endLine": 120,
+          "text": "\n\n  protected synchronized Map<String, String> ensureResourcesCached(\n      List<CachedResource> resources, SyncProgressListener listener) throws IOException {\n    Map<String, String> localMediaMap = new HashMap<>();\n    int total = resources.size();\n\n    if (listener != null) {\n      listener.onStatus(total == 0 ? \"今天没有课程资源需要下载。\" : \"正在校验今日课程资源...\", 0, total);\n    }\n\n    for (int index = 0; index < resources.size(); index += 1) {\n      CachedResource resource = resources.get(index);\n      File targetFile = resolveCacheFile(resource);\n      if (targetFile.exists() && isCachedResourceValid(resource, targetFile)) {\n        localMediaMap.put(resource.url, targetFile.getAbsolutePath());\n        if (listener != null) {\n          listener.onStatus(\n              \"已就绪 \" + (index + 1) + \"/\" + total + \" · \" + resource.displayName(),\n              index + 1,\n              total);\n        }\n        continue;\n      }\n      if (targetFile.exists()) {\n        targetFile.delete();\n      }\n\n      if (listener != null) {\n        listener.onStatus(\n            \"正在下载 \" + (index + 1) + \"/\" + total + \" · \" + resource.displayName(),\n            index,\n            total);\n      }\n\n      String failureCode = \"DOWNLOAD_FAILED\";\n      try {\n        downloadToFile(resource, targetFile);\n        failureCode = \"CHECKSUM_MISMATCH\";\n        if (!isCachedResourceValid(resource, targetFile)) {\n          targetFile.delete();\n          throw new IOException(\"课程资源校验失败，请重新同步课程资源。\");\n        }\n      } catch (IOException error) {\n        com.infini.tv.diagnostics.TvDiagnostics.report(\n            com.infini.tv.diagnostics.DiagnosticEvent.Type.DOWNLOAD_ERROR,\n            failureCode, \"Course media cache failed\", error,\n            java.util.Collections.singletonMap(\"mediaFile\", targetFile.getName()));\n        throw error;\n      }\n      localMediaMap.put(resource.url, targetFile.getAbsolutePath());\n\n      if (listener != null) {\n        listener.onStatus(\n            \"已缓存 \" + (index + 1) + \"/\" + total + \" · \" + resource.displayName(),\n            index + 1,\n            total);\n      }\n    }\n\n    return localMediaMap;\n  }",
+          "sha256": "c75a027426a3286b8727d825e81512db99b0b653a8fd64c6809259d9b465b2ef"
+        },
+        {
+          "symbol": "isCachedResourceValid",
+          "startLine": 120,
+          "endLine": 138,
+          "text": "\n\n  protected boolean isCachedResourceValid(CachedResource resource, File targetFile) {\n    if (resource == null || targetFile == null || !targetFile.exists() || targetFile.length() <= 0L) {\n      return false;\n    }\n    if (resource.sizeBytes > 0L && targetFile.length() != resource.sizeBytes) {\n      return false;\n    }\n    if (resource.checksum != null && !resource.checksum.trim().isEmpty()) {\n      try {\n        return resource.checksum.equalsIgnoreCase(calculateSha256(targetFile));\n      } catch (IOException error) {\n        Log.w(TAG, \"Unable to verify cached media checksum \" + resource.displayName(), error);\n        return false;\n      }\n    }\n    return true;\n  }",
+          "sha256": "fde5271cd0c7e3260967bd5267ac2f9b6d5d8c6592df07017d4b369dc5877bfa"
+        },
+        {
+          "symbol": "downloadToFile",
+          "startLine": 154,
+          "endLine": 249,
+          "text": "\n\n  protected void downloadToFile(CachedResource resource, File targetFile) throws IOException {\n    if (targetFile.getParentFile() != null && !targetFile.getParentFile().exists()) {\n      targetFile.getParentFile().mkdirs();\n    }\n\n    File tempFile = new File(targetFile.getAbsolutePath() + \".download\");\n    IOException lastError = null;\n    SharedPreferences preferences = context.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE);\n    Map<String, String> requestHeaders =\n        MediaDownloadRequestHeaders.create(\n            preferences.getString(PREF_DEVICE_ID, \"\"),\n            Math.max(preferences.getInt(PREF_SCREEN_NUMBER, 0), 0),\n            resource.checksum,\n            BuildConfig.VERSION_NAME);\n\n    for (String candidateUrl : resolveMediaUrlCandidates(resource.url)) {\n      for (int attempt = 1; attempt <= MediaDownloadRetryPolicy.MAX_ATTEMPTS_PER_URL; attempt += 1) {\n        if (tempFile.exists()) {\n          tempFile.delete();\n        }\n        Request.Builder requestBuilder = new Request.Builder().url(candidateUrl).get();\n        for (Map.Entry<String, String> header : requestHeaders.entrySet()) {\n          requestBuilder.header(header.getKey(), header.getValue());\n        }\n\n        try (Response response = DOWNLOAD_HTTP_CLIENT.newCall(requestBuilder.build()).execute()) {\n          if (!response.isSuccessful()) {\n            boolean retryableStatus = MediaDownloadRetryPolicy.isRetryableStatus(response.code());\n            IOException statusError =\n                new MediaDownloadHttpStatusException(\n                    \"下载视频资源失败，状态码 \" + response.code(), retryableStatus);\n            if (\n                retryableStatus\n                    && attempt < MediaDownloadRetryPolicy.MAX_ATTEMPTS_PER_URL) {\n              lastError = statusError;\n              waitBeforeMediaRetry(\n                  candidateUrl,\n                  attempt,\n                  MediaDownloadRetryPolicy.delayMs(attempt, response.header(\"Retry-After\")),\n                  statusError);\n              continue;\n            }\n            throw statusError;\n          }\n\n          ResponseBody responseBody = response.body();\n          if (responseBody == null) {\n            throw new IOException(\"下载视频资源失败，响应体为空。\");\n          }\n\n          try (InputStream inputStream = new BufferedInputStream(responseBody.byteStream());\n              FileOutputStream outputStream = new FileOutputStream(tempFile)) {\n            byte[] buffer = new byte[16 * 1024];\n            int read;\n            while ((read = inputStream.read(buffer)) != -1) {\n              outputStream.write(buffer, 0, read);\n            }\n            outputStream.flush();\n          }\n          lastError = null;\n          break;\n        } catch (IOException error) {\n          lastError = error;\n          boolean retryable =\n              !(error instanceof MediaDownloadHttpStatusException)\n                  || ((MediaDownloadHttpStatusException) error).retryable;\n          if (retryable && attempt < MediaDownloadRetryPolicy.MAX_ATTEMPTS_PER_URL) {\n            waitBeforeMediaRetry(\n                candidateUrl,\n                attempt,\n                MediaDownloadRetryPolicy.delayMs(attempt, \"\"),\n                error);\n            continue;\n          }\n          Log.w(TAG, \"Media download failed via \" + candidateUrl, error);\n          break;\n        }\n      }\n      if (lastError == null) {\n        break;\n      }\n    }\n\n    if (lastError != null) {\n      throw lastError;\n    }\n\n    if (targetFile.exists()) {\n      targetFile.delete();\n    }\n    if (!tempFile.renameTo(targetFile)) {\n      throw new IOException(\"课程资源写入本地缓存失败。\");\n    }\n  }",
+          "sha256": "53bb44ba87e63ae28c289e6a12c899e19604c8af819ea42b6cf7067abbb1732c"
+        }
+      ]
+    },
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/repository/MediaDownloadRetryPolicy.java",
+      "symbols": [
+        "isRetryableStatus",
+        "delayMs"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "3ccf3a75ffb39bbf94bd9249cf2b572064f5dca96b792f8db3613974b12d88ae",
+      "excerpts": [
+        {
+          "symbol": "isRetryableStatus",
+          "startLine": 8,
+          "endLine": 18,
+          "text": "\n\n  static boolean isRetryableStatus(int statusCode) {\n    return statusCode == 408\n        || statusCode == 425\n        || statusCode == 429\n        || statusCode == 500\n        || statusCode == 502\n        || statusCode == 503\n        || statusCode == 504;\n  }",
+          "sha256": "1538f2f953afb572b38d67883cd05d662e53a4858b863187571058230a9b9459"
+        },
+        {
+          "symbol": "delayMs",
+          "startLine": 18,
+          "endLine": 27,
+          "text": "\n\n  static long delayMs(int failedAttempt, String retryAfterHeader) {\n    long retryAfterMs = parseRetryAfterSeconds(retryAfterHeader);\n    if (retryAfterMs > 0L) {\n      return Math.min(retryAfterMs, MAX_DELAY_MS);\n    }\n    int exponent = Math.max(0, Math.min(failedAttempt - 1, 4));\n    return Math.min(1_000L << exponent, MAX_DELAY_MS);\n  }",
+          "sha256": "f5f2cee2dd31da3232a8bc281463a0b73b4ad7ce66429999c2c437b92a5b5f11"
+        }
+      ]
+    },
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/repository/MediaDownloadRequestHeaders.java",
+      "symbols": [
+        "create"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "cb78d5b07f4df0e47f6937acfce8c9e7595ef19648eb060c58eec2966ca8c9f6",
+      "excerpts": [
+        {
+          "symbol": "create",
+          "startLine": 14,
+          "endLine": 27,
+          "text": "\n\n  static Map<String, String> create(\n      String deviceId, int screenNumber, String checksum, String appVersion) {\n    Map<String, String> headers = new LinkedHashMap<>();\n    headers.put(HEADER_INTENT, \"cache\");\n    putIfPresent(headers, HEADER_DEVICE_ID, deviceId);\n    if (screenNumber > 0) {\n      headers.put(HEADER_SCREEN_NUMBER, String.valueOf(screenNumber));\n    }\n    putIfPresent(headers, HEADER_CHECKSUM, checksum);\n    putIfPresent(headers, HEADER_APP_VERSION, appVersion);\n    return headers;\n  }",
+          "sha256": "793c3537fbfbb9d3644aa7a7c8c7dd1dcb93df6af5965e901d1fad2fbc2124b2"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "429-503-success",
+      "input": {
+        "resources": [
+          {
+            "key": "media-a",
+            "url": "https://fixture.invalid/media/a.mp4",
+            "filename": "a.mp4",
+            "extension": "mp4",
+            "actionName": "Fixture action",
+            "checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "sizeBytes": 3
+          }
+        ],
+        "identity": {
+          "accountNamespace": "venue-test",
+          "deviceId": "TV-TEST-1",
+          "screenNumber": 1
+        },
+        "appVersion": "fixture-1",
+        "listener": null,
+        "candidateUrls": [
+          "https://fixture.invalid/media/a.mp4"
+        ],
+        "clock": "recording sleeper; no real delay"
+      },
+      "files": [
+        {
+          "path": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4",
+          "exists": false
+        },
+        {
+          "path": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4.download",
+          "exists": false
+        }
+      ],
+      "http": [
+        {
+          "id": "get-1",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 429,
+            "headers": {
+              "Content-Type": "application/json",
+              "Retry-After": "5"
+            },
+            "bodyText": "",
+            "raw": "HTTP/1.1 429 Fixture\r\nContent-Type: application/json\r\nRetry-After: 5\r\n\r\n"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        },
+        {
+          "id": "get-2",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 503,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "",
+            "raw": "HTTP/1.1 503 Fixture\r\nContent-Type: application/json\r\n\r\n"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        },
+        {
+          "id": "get-3",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "video/mp4"
+            },
+            "bodyText": "abc",
+            "raw": "HTTP/1.1 200 Fixture\r\nContent-Type: video/mp4\r\n\r\nabc"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        }
+      ],
+      "expected": {
+        "orderedEffects": [
+          "HTTP get-1",
+          "SLEEP 5000ms",
+          "HTTP get-2",
+          "SLEEP 2000ms",
+          "HTTP get-3",
+          "WRITE /fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4.download bytes=3",
+          "RENAME /fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4.download -> /fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4",
+          "VALIDATE size=3 and SHA256",
+          "RETURN localMediaMap"
+        ],
+        "counts": {
+          "http": 3,
+          "sleeps": 2,
+          "writes": 1,
+          "renames": 1,
+          "diagnosticReports": 0,
+          "playerStart": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "sleepMs": [
+          5000,
+          2000
+        ],
+        "localMediaMap": {
+          "https://fixture.invalid/media/a.mp4": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4"
+        }
+      }
+    },
+    {
+      "id": "permanent-404",
+      "input": {
+        "resources": [
+          {
+            "key": "media-a",
+            "url": "https://fixture.invalid/media/a.mp4",
+            "filename": "a.mp4",
+            "extension": "mp4",
+            "actionName": "Fixture action",
+            "checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "sizeBytes": 3
+          }
+        ],
+        "identity": {
+          "accountNamespace": "venue-test",
+          "deviceId": "TV-TEST-1",
+          "screenNumber": 1
+        },
+        "appVersion": "fixture-1",
+        "listener": null,
+        "candidateUrls": [
+          "https://fixture.invalid/media/a.mp4"
+        ]
+      },
+      "files": [
+        {
+          "path": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4",
+          "exists": false
+        }
+      ],
+      "http": [
+        {
+          "id": "get-1",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 404,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "",
+            "raw": "HTTP/1.1 404 Fixture\r\nContent-Type: application/json\r\n\r\n"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        }
+      ],
+      "expected": {
+        "orderedEffects": [
+          "HTTP get-1",
+          "REPORT DOWNLOAD_ERROR code=DOWNLOAD_FAILED",
+          "THROW IOException"
+        ],
+        "counts": {
+          "http": 1,
+          "sleeps": 0,
+          "writes": 0,
+          "renames": 0,
+          "diagnosticReports": 1,
+          "playerStart": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "finalFileExists": false
+      }
+    },
+    {
+      "id": "retry-exhausted-503",
+      "input": {
+        "resources": [
+          {
+            "key": "media-a",
+            "url": "https://fixture.invalid/media/a.mp4",
+            "filename": "a.mp4",
+            "extension": "mp4",
+            "actionName": "Fixture action",
+            "checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "sizeBytes": 3
+          }
+        ],
+        "identity": {
+          "accountNamespace": "venue-test",
+          "deviceId": "TV-TEST-1",
+          "screenNumber": 1
+        },
+        "appVersion": "fixture-1",
+        "listener": null,
+        "candidateUrls": [
+          "https://fixture.invalid/media/a.mp4"
+        ]
+      },
+      "files": [
+        {
+          "path": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4",
+          "exists": false
+        }
+      ],
+      "http": [
+        {
+          "id": "get-1",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 503,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "",
+            "raw": "HTTP/1.1 503 Fixture\r\nContent-Type: application/json\r\n\r\n"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        },
+        {
+          "id": "get-2",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 503,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "",
+            "raw": "HTTP/1.1 503 Fixture\r\nContent-Type: application/json\r\n\r\n"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        },
+        {
+          "id": "get-3",
+          "request": {
+            "method": "GET",
+            "target": "/media/a.mp4",
+            "headers": {
+              "Host": "fixture.invalid",
+              "X-Infini-App-Version": "fixture-1",
+              "X-Infini-Media-Intent": "cache",
+              "X-Infini-Device-Id": "TV-TEST-1",
+              "X-Infini-Screen-Number": "1",
+              "X-Infini-Media-Checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+            },
+            "bodyText": "",
+            "raw": "GET /media/a.mp4 HTTP/1.1\r\nHost: fixture.invalid\r\nX-Infini-App-Version: fixture-1\r\nX-Infini-Media-Intent: cache\r\nX-Infini-Device-Id: TV-TEST-1\r\nX-Infini-Screen-Number: 1\r\nX-Infini-Media-Checksum: ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad\r\n\r\n"
+          },
+          "response": {
+            "status": 503,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "",
+            "raw": "HTTP/1.1 503 Fixture\r\nContent-Type: application/json\r\n\r\n"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        }
+      ],
+      "expected": {
+        "orderedEffects": [
+          "HTTP get-1",
+          "SLEEP 1000ms",
+          "HTTP get-2",
+          "SLEEP 2000ms",
+          "HTTP get-3",
+          "REPORT DOWNLOAD_ERROR code=DOWNLOAD_FAILED",
+          "THROW IOException"
+        ],
+        "counts": {
+          "http": 3,
+          "sleeps": 2,
+          "writes": 0,
+          "renames": 0,
+          "diagnosticReports": 1,
+          "playerStart": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "sleepMs": [
+          1000,
+          2000
+        ],
+        "finalFileExists": false
+      }
+    }
+  ],
+  "pendingEvidence": [
+    "Disk-full/cancel/partial-read temporary-file cleanup not proven; old implementation can retain .download after final IOException",
+    "Legacy validates checksum AFTER rename; requirement to validate before exposing playable target needs approved deviation and race tests",
+    "HTTP library internal retry behavior requires real OkHttp smoke, not this raw-response schedule"
+  ],
+  "comparison": {
+    "orderedEffects": "exact order at stated boundary; internal UI calls are outside boundary",
+    "normalizationWhitelist": [],
+    "unspecifiedFields": "not permission to ignore a captured business field"
+  }
+}

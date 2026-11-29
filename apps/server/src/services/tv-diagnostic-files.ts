@@ -7,7 +7,7 @@ import {
   parseDiagnosticEvents, validateDiagnosticLogId, type DiagnosticIdentity
 } from "./tv-diagnostic-schema.js";
 
-const GENERATED_FILE = /^\d{8}T\d{9}_(?:screen-[1-5]|websimulator)_[A-Za-z0-9_-]+_v[A-Za-z0-9._-]+_[a-f0-9-]{36}\.jsonl$/;
+const GENERATED_FILE = /^\d{8}T\d{9}_(?:screen-[1-5]|websimulator)_[A-Za-z0-9_-]+_v[A-Za-z0-9._-]+_(?:[a-f0-9-]{36}|[a-f0-9]{64})\.jsonl$/;
 const TEMP_FILE = /^\.[a-f0-9-]{36}\.tmp$/;
 const MAX_QUERY_FILES = 2048;
 const MAX_QUERY_BYTES = 64 * 1024 * 1024;
@@ -67,8 +67,8 @@ export class TvDiagnosticFiles {
 
   /** Publishes a complete file atomically and acknowledges retries only after durable storage. */
   receive(identity: DiagnosticIdentity, logId: string, buffer: Buffer) {
-    logId = validateDiagnosticLogId(logId);
-    const events = parseDiagnosticEvents(buffer);
+    logId = validateDiagnosticLogId(logId, identity.source);
+    const events = parseDiagnosticEvents(buffer, logId);
     const checksum = createHash("sha256").update(JSON.stringify(events)).digest("hex");
     return this.serialize(async () => {
       const now = this.now();

@@ -1,0 +1,170 @@
+{
+  "caseId": "LEG-UPLOAD-002",
+  "method": "sendsNdjsonFileWithBindingHeadersAndRequiresMatchingAcknowledgement",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/DiagnosticUploadClientTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json",
+    "startLine": 53,
+    "endLine": 70,
+    "fileSha256": "0ceed3c8decce90bddb2f3bc007be09172be89cf781b382fb90b34722eb5f99e",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void sendsNdjsonFileWithBindingHeadersAndRequiresMatchingAcknowledgement() throws Exception {\n    JSONObject record = event(); File file = file(record); AtomicInteger calls = new AtomicInteger();\n    DiagnosticUploadClient uploader = new DiagnosticUploadClient(client(chain -> {\n      calls.incrementAndGet();\n      assertEquals(\"POST\", chain.request().method());\n      assertEquals(\"/infini/api/tv/diagnostics\", chain.request().url().encodedPath());\n      assertEquals(\"TV-TEST\", chain.request().header(\"X-Infini-Device-Id\"));\n      assertEquals(\"venue-test\", chain.request().header(\"X-Infini-Namespace\"));\n      assertEquals(\"CREDENTIAL\", chain.request().header(\"X-Infini-Pair-Token\"));\n      assertEquals(\"1.0.72\", chain.request().header(\"X-Infini-App-Version\"));\n      assertEquals(\"application/x-ndjson\", chain.request().body().contentType().type() + \"/\" + chain.request().body().contentType().subtype());\n      Buffer buffer = new Buffer(); chain.request().body().writeTo(buffer);\n      assertEquals(record.toString() + \"\\n\", buffer.readUtf8());\n      return response(chain, 201, \"{\\\"data\\\":{\\\"logId\\\":\\\"\" + record.optString(\"id\") + \"\\\"}}\");\n    }));\n    assertEquals(200, uploader.upload(file, record, \" credential \"));\n    assertEquals(1, calls.get()); assertTrue(file.exists());\n  }",
+  "methodSha256": "271ccee43d72178cb792feb48369aa702909f185713d3d4b51907900d8588d13",
+  "inputSource": "@Test public void sendsNdjsonFileWithBindingHeadersAndRequiresMatchingAcknowledgement() throws Exception {\n    JSONObject record = event(); File file = file(record); AtomicInteger calls = new AtomicInteger();\n    DiagnosticUploadClient uploader = new DiagnosticUploadClient(client(chain -> {\n      calls.incrementAndGet();\n      assertEquals(\"POST\", chain.request().method());\n      assertEquals(\"/infini/api/tv/diagnostics\", chain.request().url().encodedPath());\n      assertEquals(\"TV-TEST\", chain.request().header(\"X-Infini-Device-Id\"));\n      assertEquals(\"venue-test\", chain.request().header(\"X-Infini-Namespace\"));\n      assertEquals(\"CREDENTIAL\", chain.request().header(\"X-Infini-Pair-Token\"));\n      assertEquals(\"1.0.72\", chain.request().header(\"X-Infini-App-Version\"));\n      assertEquals(\"application/x-ndjson\", chain.request().body().contentType().type() + \"/\" + chain.request().body().contentType().subtype());\n      Buffer buffer = new Buffer(); chain.request().body().writeTo(buffer);\n      assertEquals(record.toString() + \"\\n\", buffer.readUtf8());\n      return response(chain, 201, \"{\\\"data\\\":{\\\"logId\\\":\\\"\" + record.optString(\"id\") + \"\\\"}}\");\n    }));\n    assertEquals(200, uploader.upload(file, record, \" credential \"));\n    assertEquals(1, calls.get()); assertTrue(file.exists());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"POST\", chain.request().method())",
+      "argumentsSource": [
+        "\"POST\"",
+        "chain.request().method()"
+      ],
+      "semantics": {
+        "expectedSource": "\"POST\"",
+        "actualSource": "chain.request().method()"
+      },
+      "line": 57
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"/infini/api/tv/diagnostics\", chain.request().url().encodedPath())",
+      "argumentsSource": [
+        "\"/infini/api/tv/diagnostics\"",
+        "chain.request().url().encodedPath()"
+      ],
+      "semantics": {
+        "expectedSource": "\"/infini/api/tv/diagnostics\"",
+        "actualSource": "chain.request().url().encodedPath()"
+      },
+      "line": 58
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"TV-TEST\", chain.request().header(\"X-Infini-Device-Id\"))",
+      "argumentsSource": [
+        "\"TV-TEST\"",
+        "chain.request().header(\"X-Infini-Device-Id\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"TV-TEST\"",
+        "actualSource": "chain.request().header(\"X-Infini-Device-Id\")"
+      },
+      "line": 59
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"venue-test\", chain.request().header(\"X-Infini-Namespace\"))",
+      "argumentsSource": [
+        "\"venue-test\"",
+        "chain.request().header(\"X-Infini-Namespace\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"venue-test\"",
+        "actualSource": "chain.request().header(\"X-Infini-Namespace\")"
+      },
+      "line": 60
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"CREDENTIAL\", chain.request().header(\"X-Infini-Pair-Token\"))",
+      "argumentsSource": [
+        "\"CREDENTIAL\"",
+        "chain.request().header(\"X-Infini-Pair-Token\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"CREDENTIAL\"",
+        "actualSource": "chain.request().header(\"X-Infini-Pair-Token\")"
+      },
+      "line": 61
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"1.0.72\", chain.request().header(\"X-Infini-App-Version\"))",
+      "argumentsSource": [
+        "\"1.0.72\"",
+        "chain.request().header(\"X-Infini-App-Version\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"1.0.72\"",
+        "actualSource": "chain.request().header(\"X-Infini-App-Version\")"
+      },
+      "line": 62
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"application/x-ndjson\", chain.request().body().contentType().type() + \"/\" + chain.request().body().contentType().subtype())",
+      "argumentsSource": [
+        "\"application/x-ndjson\"",
+        "chain.request().body().contentType().type() + \"/\" + chain.request().body().contentType().subtype()"
+      ],
+      "semantics": {
+        "expectedSource": "\"application/x-ndjson\"",
+        "actualSource": "chain.request().body().contentType().type() + \"/\" + chain.request().body().contentType().subtype()"
+      },
+      "line": 63
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(record.toString() + \"\\n\", buffer.readUtf8())",
+      "argumentsSource": [
+        "record.toString() + \"\\n\"",
+        "buffer.readUtf8()"
+      ],
+      "semantics": {
+        "expectedSource": "record.toString() + \"\\n\"",
+        "actualSource": "buffer.readUtf8()"
+      },
+      "line": 65
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(200, uploader.upload(file, record, \" credential \"))",
+      "argumentsSource": [
+        "200",
+        "uploader.upload(file, record, \" credential \")"
+      ],
+      "semantics": {
+        "expectedSource": "200",
+        "actualSource": "uploader.upload(file, record, \" credential \")"
+      },
+      "line": 68
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, calls.get())",
+      "argumentsSource": [
+        "1",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "calls.get()"
+      },
+      "line": 69
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(file.exists())",
+      "argumentsSource": [
+        "file.exists()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "file.exists()"
+      },
+      "line": 69
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

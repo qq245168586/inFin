@@ -25,13 +25,23 @@ const workspaceRoot = path.resolve(reportDir, "../../..");
 
 const coverageHints = rows.map((row) => {
   const log = fs.existsSync(row.logFile) ? fs.readFileSync(row.logFile, "utf8") : "";
+  if (row.name === "tv-flutter") {
+    const flutter = readFlutterSummary(log, workspaceRoot);
+    return {
+      ...row,
+      status: row.status === "PASS" ? flutter.status : row.status,
+      coverageLine: readApplicationCoverage(log),
+      testLine: flutter.testLine
+    };
+  }
   const coverageLine = row.name === "tv-android" ? readJacocoCoverage(workspaceRoot) : readNodeCoverage(log);
-  const testLine = row.name === "tv-android" ? readJUnitSummary(workspaceRoot) : readNodeTestSummary(log);
+  const testLine = row.name === "tv-android" ? readJUnitSummary(workspaceRoot)
+    : row.name === "coach-ios" ? readIosTestSummary(log) : readNodeTestSummary(log);
   return { ...row, coverageLine, testLine };
 });
 
-const passCount = rows.filter((row) => row.status === "PASS").length;
-const completion = rows.length === 0 ? 0 : Math.round((passCount / rows.length) * 100);
+const passCount = coverageHints.filter((row) => row.status === "PASS").length;
+const suitePassRate = rows.length === 0 ? 0 : Math.round((passCount / rows.length) * 100);
 const generatedAt = new Date().toISOString();
 
 const lines = [
@@ -40,7 +50,8 @@ const lines = [
   `- Generated at: ${generatedAt}`,
   `- Mode: ${mode}`,
   `- Suites passed: ${passCount}/${rows.length}`,
-  `- Test completion: ${completion}%`,
+  `- Executed suite pass rate: ${suitePassRate}%`,
+  "- This is the pass rate of recorded suite executions, not functional coverage or feature completion.",
   "",
   "## Suite Results",
   "",
@@ -58,6 +69,8 @@ const lines = [
   "- Unit tests intentionally target business logic, data transforms, validation, scheduling, playback planning, and fallback behavior.",
   "- UI component rendering tests are intentionally out of scope for this pass.",
   "- TV Android JaCoCo reports only business-testable packages; Activity/View/lifecycle/media UI code is excluded from the denominator.",
+  "- Flutter checks, paired unit cases, application line coverage, and hardware acceptance are separate signals; passing checks do not certify device acceptance.",
+  "- A missing or invalid Flutter manifest is INCOMPLETE and is not counted as a passing suite.",
   "- Reports are generated from each app's native test output; detailed logs live beside this file.",
   "",
 ];
@@ -66,6 +79,55 @@ fs.writeFileSync(path.join(reportDir, "test-report.md"), lines.join("\n"));
 
 function escapeCell(value) {
   return String(value).replaceAll("|", "\\|");
+}
+
+function readFlutterSummary(log, root) {
+  const unavailable = (reason) => ({
+    status: "INCOMPLETE",
+    testLine: `Flutter manifest ${reason}; checks unverified; paired units unavailable; hardware unknown`
+  });
+  const reportLine = log.split("\n").reverse().map((line) => line.trim())
+    .find((line) => /^Report:\s+.+index\.html$/.test(line));
+  if (!reportLine) return unavailable("unavailable");
+  const reportPath = reportLine.replace(/^Report:\s+/, "");
+  const indexPath = path.resolve(root, "apps/infini-tv-flutter", reportPath);
+  const manifestPath = path.join(path.dirname(indexPath), "manifest.json");
+  if (!fs.existsSync(manifestPath)) return unavailable("unavailable");
+
+  let manifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+  } catch {
+    return unavailable("invalid");
+  }
+  if (!manifest || typeof manifest.passed !== "boolean"
+    || !Number.isSafeInteger(manifest.passedChecks) || manifest.passedChecks < 0
+    || !Number.isSafeInteger(manifest.requiredChecks) || manifest.requiredChecks <= 0
+    || manifest.passedChecks > manifest.requiredChecks) return unavailable("invalid");
+
+  const progress = manifest.caseProgress;
+  const paired = Number.isSafeInteger(progress?.pairedUnitPassed) && progress.pairedUnitPassed >= 0
+    && Number.isSafeInteger(progress?.total) && progress.total >= progress.pairedUnitPassed
+    ? `${progress.pairedUnitPassed}/${progress.total}` : "unavailable";
+  const hardware = typeof manifest.hardwareAcceptance === "string" && manifest.hardwareAcceptance.trim()
+    ? manifest.hardwareAcceptance.trim() : "unknown";
+  return {
+    status: manifest.passed && manifest.passedChecks === manifest.requiredChecks ? "PASS" : "FAIL",
+    testLine: `${manifest.passedChecks}/${manifest.requiredChecks} checks passed; paired units ${paired}; hardware ${hardware}`
+  };
+}
+
+function readApplicationCoverage(log) {
+  const match = [...log.matchAll(/^\s*Application lines\s+([\d.]+)%;.*$/gm)].at(-1);
+  return match ? `Application lines ${match[1]}%` : "See log";
+}
+
+function readIosTestSummary(log) {
+  const match = [...log.matchAll(/Executed\s+(\d+)\s+tests?,\s+with\s+(\d+)\s+failures?\b/g)].at(-1);
+  if (!match) return "See log";
+  const total = Number(match[1]);
+  const failed = Number(match[2]);
+  return `${total - failed}/${total} passed, ${failed} failed`;
 }
 
 function readNodeCoverage(log) {

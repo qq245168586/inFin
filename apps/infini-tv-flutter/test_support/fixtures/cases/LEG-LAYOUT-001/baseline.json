@@ -1,0 +1,41 @@
+{
+  "caseId": "LEG-LAYOUT-001",
+  "method": "normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json",
+    "startLine": 11,
+    "endLine": 16,
+    "fileSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void normalizeRowLayouts_usesLegacySingleColumnForThreeCards() {\n    assertEquals(\n        Arrays.asList(1, 1, 1),\n        TrainingLayoutCalculator.normalizeRowLayouts(Collections.emptyList(), 3));\n  }",
+  "methodSha256": "423a0a6f16f6dd3d42de9fafb23c8c1241730ab356467f31d5c1576eeb3510a4",
+  "inputSource": "@Test\n  public void normalizeRowLayouts_usesLegacySingleColumnForThreeCards() {\n    assertEquals(\n        Arrays.asList(1, 1, 1),\n        TrainingLayoutCalculator.normalizeRowLayouts(Collections.emptyList(), 3));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(1, 1, 1),\n        TrainingLayoutCalculator.normalizeRowLayouts(Collections.emptyList(), 3))",
+      "argumentsSource": [
+        "Arrays.asList(1, 1, 1)",
+        "TrainingLayoutCalculator.normalizeRowLayouts(Collections.emptyList(), 3)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(1, 1, 1)",
+        "actualSource": "TrainingLayoutCalculator.normalizeRowLayouts(Collections.emptyList(), 3)"
+      },
+      "line": 13
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

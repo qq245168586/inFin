@@ -8,6 +8,11 @@
 
 | ID | Title | Status | Apps | Owner Notes |
 | --- | --- | --- | --- | --- |
+| [REQ-20261129-backend-microservices-mysql](REQ-20261129-backend-microservices-mysql.md) | 后端微服务与 MySQL 迁移 | In Progress / 离线阶段 | `server`, `mqtt-client`, `shared`, 各客户端契约, CI | Server 263/263、MQTT 21/21、MySQL 1/1、影子 4/4、policy 3/3、发布阻断 2/2 通过；112 路径 hit 非完整业务覆盖。root coverage 9/9 通过；四项发布门禁未满足，业务 MySQL/切库未完成，见[阶段验收](../architecture/backend-migration-acceptance-20261129.md)。 |
+| [REQ-20261119-tv-flutter-application-integration](REQ-20261119-tv-flutter-application-integration.md) | Flutter TV 应用集成 | In Progress | `infini-tv-flutter` | 独立应用，不替换原生 TV；20/20 检查通过，本轮真机 not-run。 |
+| [REQ-20261119-tv-flutter-contract-feature-catalog](REQ-20261119-tv-flutter-contract-feature-catalog.md) | TV 协议与功能测试台账 | In Progress | `infini-tv-flutter` | 131 Case，38/131 paired units；不代表全功能验收。 |
+| [REQ-20261119-tv-flutter-dart-shared-core](REQ-20261119-tv-flutter-dart-shared-core.md) | 纯 Dart 共享业务核心 | In Progress | `infini-tv-flutter` | Dart 唯一业务状态所有者，原生执行播放与系统能力。 |
+| [REQ-20261119-tv-flutter-native-rebuild](REQ-20261119-tv-flutter-native-rebuild.md) | 独立跨平台 TV 重构规范 | In Progress | `infini-tv-flutter` | 初始规范中的 Java 业务方案已由 Dart 修订替代。 |
 | [REQ-20261111-coach-ios-mvp](REQ-20261111-coach-ios-mvp.md) | SwiftUI 原生 Coach 学习版 MVP | Ready for QA | `coach-ios` | Workspace + SPM；最终签名版 23 项测试通过，SE 小屏回归 22 项通过，已安装模拟器；未改线上服务，真实账号与视频播放待手工验收。 |
 | [REQ-20261111-browser-sessions](REQ-20261111-browser-sessions.md) | 分端 Cookie 会话与可靠续期 | Shipped | `server`, `course-web`, `admin-web`, `coach-web`, `ops-web`, `websimulator`, `shared` | 2026-11-11 已发布并通过线上冒烟；163 项回归、11 项本地真实浏览器检查通过；会话模块行覆盖率 95.39%；首次升级需各端重新登录一次。 |
 | [REQ-20261108-simulator-diagnostics](REQ-20261108-simulator-diagnostics.md) | 模拟器错误日志上传与 Ops 来源分类 | Shipped | `websimulator`, `server`, `ops-web` | 错误文件回传及 Ops 来源分类已发布，保留 10 天；OSS 视频代理已修复，76 项测试通过，不改 DB。 |

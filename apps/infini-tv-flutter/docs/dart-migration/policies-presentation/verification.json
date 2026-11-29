@@ -1,0 +1,249 @@
+{
+  "generatedAt": "2026-11-19T09:01:44.396Z",
+  "results": [
+    {
+      "name": "define-lint",
+      "executable": "/opt/homebrew/Cellar/node/23.11.0/bin/node",
+      "args": [
+        "tools/define/lint.mjs"
+      ],
+      "cwd": "/Users/chenruixin/Documents/project/infini-tv-flutter",
+      "exitCode": 0
+    },
+    {
+      "name": "analyze",
+      "executable": "/Users/chenruixin/flutter/bin/dart",
+      "args": [
+        "analyze",
+        "--fatal-infos",
+        "lib/src/playback",
+        "lib/src/sync",
+        "lib/src/http",
+        "lib/src/presentation",
+        "test/playback",
+        "test/sync",
+        "test/http",
+        "test/presentation"
+      ],
+      "cwd": "/Users/chenruixin/Documents/project/infini-tv-flutter/packages/tv_core",
+      "exitCode": 0
+    },
+    {
+      "name": "root-flutter-analyze",
+      "executable": "/Users/chenruixin/flutter/bin/flutter",
+      "args": [
+        "analyze",
+        "--no-pub"
+      ],
+      "cwd": "/Users/chenruixin/Documents/project/infini-tv-flutter",
+      "exitCode": 0
+    },
+    {
+      "name": "coverage",
+      "executable": "/Users/chenruixin/flutter/bin/dart",
+      "args": [
+        "run",
+        "coverage:test_with_coverage",
+        "--branch-coverage",
+        "--out",
+        "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/dart-migration/policies-presentation/coverage",
+        "--",
+        "--reporter=expanded",
+        "test/playback",
+        "test/sync",
+        "test/http",
+        "test/presentation"
+      ],
+      "cwd": "/Users/chenruixin/Documents/project/infini-tv-flutter/packages/tv_core",
+      "exitCode": 0
+    }
+  ],
+  "coverage": [
+    {
+      "file": "packages/tv_core/lib/src/playback/layout/training_layout_calculator.dart",
+      "lines": {
+        "hit": 59,
+        "total": 59,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 21,
+        "total": 21,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/http/media_download_request_headers.dart",
+      "lines": {
+        "hit": 11,
+        "total": 11,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 4,
+        "total": 4,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/playback/format/time_display_formatter.dart",
+      "lines": {
+        "hit": 14,
+        "total": 14,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 4,
+        "total": 4,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/policy/local_video_playback_policy.dart",
+      "lines": {
+        "hit": 23,
+        "total": 23,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 12,
+        "total": 12,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/policy/media_download_retry_policy.dart",
+      "lines": {
+        "hit": 20,
+        "total": 20,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 5,
+        "total": 5,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/policy/screen_media_resource_policy.dart",
+      "lines": {
+        "hit": 2,
+        "total": 2,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 1,
+        "total": 1,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/http/policy/connection_fallback_policy.dart",
+      "lines": {
+        "hit": 30,
+        "total": 30,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 15,
+        "total": 15,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/presentation/tv_intent.dart",
+      "lines": {
+        "hit": 7,
+        "total": 7,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 7,
+        "total": 7,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/presentation/tv_reducer.dart",
+      "lines": {
+        "hit": 23,
+        "total": 23,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 8,
+        "total": 8,
+        "percent": 100
+      },
+      "passed": true
+    },
+    {
+      "file": "packages/tv_core/lib/src/presentation/tv_view_state.dart",
+      "lines": {
+        "hit": 28,
+        "total": 28,
+        "percent": 100
+      },
+      "branches": {
+        "hit": 6,
+        "total": 6,
+        "percent": 100
+      },
+      "passed": true
+    }
+  ],
+  "missing": [],
+  "forbidden": [],
+  "businessExclusions": [],
+  "snapshot": [
+    {
+      "file": "packages/tv_core/lib/src/playback/format/time_display_formatter.dart",
+      "sha256": "7ae202202bbe6d7c74f42a5be715ff9ad3ddfe7d64500c33de782d3b640ddd5c"
+    },
+    {
+      "file": "packages/tv_core/lib/src/playback/layout/training_layout_calculator.dart",
+      "sha256": "2b357ba97f8c9258eb6321966e325333f437e9fafccd704011310fea95a313e3"
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/http/media_download_request_headers.dart",
+      "sha256": "883ab242d2ef75e4a475528a4c9d83ee96f5079f29698d4731e4794f7d3cf24a"
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/policy/local_video_playback_policy.dart",
+      "sha256": "4a82a5d46d6d5be7b417fe10ba45593574948aeb8c073ee60b421c96a317ffd9"
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/policy/media_download_retry_policy.dart",
+      "sha256": "7470dffef699c575661d97f684c5c3c359c876c57eba543b5f140747d8bd7c2c"
+    },
+    {
+      "file": "packages/tv_core/lib/src/sync/policy/screen_media_resource_policy.dart",
+      "sha256": "ee0591036b0f287136613bde533e1b4f4672852c49efe5c601b14dc06783e682"
+    },
+    {
+      "file": "packages/tv_core/lib/src/http/policy/connection_fallback_policy.dart",
+      "sha256": "d86bdaa6d0edb50efcec30062e70c24d2f18661376096d5f91b523b7a0a411f5"
+    },
+    {
+      "file": "packages/tv_core/lib/src/presentation/tv_intent.dart",
+      "sha256": "0382437196537cac398e7cd8ab04569bea5c886454c14e2fab2b3917eaa9fc42"
+    },
+    {
+      "file": "packages/tv_core/lib/src/presentation/tv_reducer.dart",
+      "sha256": "97547bca6eef4ec86e0109adad405ebfb0c26bfe447c6c2d219f95cbde6b54fe"
+    },
+    {
+      "file": "packages/tv_core/lib/src/presentation/tv_view_state.dart",
+      "sha256": "bb5b479132cf1d4811925f2b2d6d0124e7c897639901095d9397061eab9e015a"
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,14 @@
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+const phase = process.argv[2];
+if (!['red', 'green'].includes(phase)) throw Error('Use red or green');
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', 'tests/acceptance/manifest.test.mjs'], { cwd: root, encoding: 'utf8' });
+const dir = new URL('../../docs/testing/evidence/', import.meta.url);
+mkdirSync(dir, { recursive: true });
+const evidence = { phase, scope: 'acceptance-documentation-only; NOT application behavior TDD', recordedAt: new Date().toISOString(), node: process.version, command: 'node --test --test-reporter=tap tests/acceptance/manifest.test.mjs', exitCode: result.status, testSha256: createHash('sha256').update(readFileSync(new URL('manifest.test.mjs', import.meta.url))).digest('hex'), stdout: result.stdout, stderr: result.stderr };
+writeFileSync(new URL(`${phase}.json`, dir), JSON.stringify(evidence, null, 2) + '\n', { flag: 'wx' });
+process.stdout.write(result.stdout);
+process.exitCode = result.status;

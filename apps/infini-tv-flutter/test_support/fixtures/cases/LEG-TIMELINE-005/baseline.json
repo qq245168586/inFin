@@ -1,0 +1,58 @@
+{
+  "caseId": "LEG-TIMELINE-005",
+  "method": "build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+    "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json",
+    "startLine": 77,
+    "endLine": 98,
+    "fileSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void build_switchRoundsRotatePairsAndMoveStationBetweenRounds() {\n    CourseScript course = CourseScriptFixtures.switchRotationCourse();\n    List<String> workActions = new ArrayList<>();\n    List<String> transitions = new ArrayList<>();\n\n    for (PlaybackStep step : new TimelinePlanner().build(course)) {\n      if (\"POD_WORK\".equals(step.stage)) {\n        workActions.add(step.actionName);\n      }\n      if (\"POD_REST\".equals(step.stage) && step.overlayText != null && !step.overlayText.isEmpty()) {\n        transitions.add(step.overlayText);\n      }\n    }\n\n    assertEquals(\n        Arrays.asList(\"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\", \"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\"),\n        workActions);\n    assertEquals(\n        Arrays.asList(\"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\"),\n        transitions);\n  }",
+  "methodSha256": "bd6b19d9896e0851edb8bb7329667df7b6d02c0223cd8a4b22bae93cec77fa88",
+  "inputSource": "@Test\n  public void build_switchRoundsRotatePairsAndMoveStationBetweenRounds() {\n    CourseScript course = CourseScriptFixtures.switchRotationCourse();\n    List<String> workActions = new ArrayList<>();\n    List<String> transitions = new ArrayList<>();\n\n    for (PlaybackStep step : new TimelinePlanner().build(course)) {\n      if (\"POD_WORK\".equals(step.stage)) {\n        workActions.add(step.actionName);\n      }\n      if (\"POD_REST\".equals(step.stage) && step.overlayText != null && !step.overlayText.isEmpty()) {\n        transitions.add(step.overlayText);\n      }\n    }\n\n    assertEquals(\n        Arrays.asList(\"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\", \"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\"),\n        workActions);\n    assertEquals(\n        Arrays.asList(\"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\"),\n        transitions);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(\"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\", \"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\"),\n        workActions)",
+      "argumentsSource": [
+        "Arrays.asList(\"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\", \"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\")",
+        "workActions"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(\"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\", \"Ski Erg\", \"Sled Push\", \"Row\", \"Burpee\")",
+        "actualSource": "workActions"
+      },
+      "line": 92
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(\"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\"),\n        transitions)",
+      "argumentsSource": [
+        "Arrays.asList(\"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\")",
+        "transitions"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(\"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\", \"MOVE_STATION\", \"SWITCH\")",
+        "actualSource": "transitions"
+      },
+      "line": 95
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

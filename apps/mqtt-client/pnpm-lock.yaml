@@ -11,6 +11,10 @@ importers:
       mqtt:
         specifier: ^5.15.1
         version: 5.15.1
+    devDependencies:
+      mqtt-packet:
+        specifier: 9.0.2
+        version: 9.0.2
 
 packages:
 

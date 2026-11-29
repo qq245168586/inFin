@@ -1,0 +1,92 @@
+{
+  "caseId": "LEG-UPLOAD-006",
+  "method": "existingJsonRequestsKeepHeadersBodyParsingAndFallbackBehavior",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/DiagnosticUploadClientTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json",
+    "startLine": 97,
+    "endLine": 108,
+    "fileSha256": "0ceed3c8decce90bddb2f3bc007be09172be89cf781b382fb90b34722eb5f99e",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void existingJsonRequestsKeepHeadersBodyParsingAndFallbackBehavior() throws Exception {\n    ApiClient transport = client(chain -> {\n      assertEquals(\"application/json\", chain.request().header(\"Accept\"));\n      assertEquals(\"tv-android\", chain.request().header(\"X-Infini-Client\"));\n      Buffer buffer = new Buffer(); chain.request().body().writeTo(buffer);\n      assertEquals(\"{\\\"screenNumber\\\":1}\", buffer.readUtf8());\n      return response(chain, 200, \"{\\\"ok\\\":true}\");\n    });\n    assertTrue(transport.requestJson(\"/tv/screens/heartbeat\", \"POST\", new JSONObject().put(\"screenNumber\", 1)).getBoolean(\"ok\"));\n    ApiClient malformed = client(chain -> response(chain, 200, \"not json\"));\n    assertThrows(IOException.class, () -> malformed.requestJson(\"/tv/daily-bundle\", \"GET\", null));\n  }",
+  "methodSha256": "60f9d790bd55174df5ead0605615df073dd73011f2fdef0fa17833978f052984",
+  "inputSource": "@Test public void existingJsonRequestsKeepHeadersBodyParsingAndFallbackBehavior() throws Exception {\n    ApiClient transport = client(chain -> {\n      assertEquals(\"application/json\", chain.request().header(\"Accept\"));\n      assertEquals(\"tv-android\", chain.request().header(\"X-Infini-Client\"));\n      Buffer buffer = new Buffer(); chain.request().body().writeTo(buffer);\n      assertEquals(\"{\\\"screenNumber\\\":1}\", buffer.readUtf8());\n      return response(chain, 200, \"{\\\"ok\\\":true}\");\n    });\n    assertTrue(transport.requestJson(\"/tv/screens/heartbeat\", \"POST\", new JSONObject().put(\"screenNumber\", 1)).getBoolean(\"ok\"));\n    ApiClient malformed = client(chain -> response(chain, 200, \"not json\"));\n    assertThrows(IOException.class, () -> malformed.requestJson(\"/tv/daily-bundle\", \"GET\", null));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"application/json\", chain.request().header(\"Accept\"))",
+      "argumentsSource": [
+        "\"application/json\"",
+        "chain.request().header(\"Accept\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"application/json\"",
+        "actualSource": "chain.request().header(\"Accept\")"
+      },
+      "line": 99
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"tv-android\", chain.request().header(\"X-Infini-Client\"))",
+      "argumentsSource": [
+        "\"tv-android\"",
+        "chain.request().header(\"X-Infini-Client\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"tv-android\"",
+        "actualSource": "chain.request().header(\"X-Infini-Client\")"
+      },
+      "line": 100
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"{\\\"screenNumber\\\":1}\", buffer.readUtf8())",
+      "argumentsSource": [
+        "\"{\\\"screenNumber\\\":1}\"",
+        "buffer.readUtf8()"
+      ],
+      "semantics": {
+        "expectedSource": "\"{\\\"screenNumber\\\":1}\"",
+        "actualSource": "buffer.readUtf8()"
+      },
+      "line": 102
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(transport.requestJson(\"/tv/screens/heartbeat\", \"POST\", new JSONObject().put(\"screenNumber\", 1)).getBoolean(\"ok\"))",
+      "argumentsSource": [
+        "transport.requestJson(\"/tv/screens/heartbeat\", \"POST\", new JSONObject().put(\"screenNumber\", 1)).getBoolean(\"ok\")"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "transport.requestJson(\"/tv/screens/heartbeat\", \"POST\", new JSONObject().put(\"screenNumber\", 1)).getBoolean(\"ok\")"
+      },
+      "line": 105
+    },
+    {
+      "kind": "assertThrows",
+      "source": "assertThrows(IOException.class, () -> malformed.requestJson(\"/tv/daily-bundle\", \"GET\", null))",
+      "argumentsSource": [
+        "IOException.class",
+        "() -> malformed.requestJson(\"/tv/daily-bundle\", \"GET\", null)"
+      ],
+      "semantics": {
+        "expectedExceptionSource": "IOException.class",
+        "invocationSource": "() -> malformed.requestJson(\"/tv/daily-bundle\", \"GET\", null)"
+      },
+      "line": 107
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

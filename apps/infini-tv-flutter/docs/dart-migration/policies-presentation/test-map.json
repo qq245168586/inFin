@@ -1,0 +1,436 @@
+{
+  "schemaVersion": 1,
+  "count": 43,
+  "cases": [
+    {
+      "id": "LEG-FORMAT-001",
+      "candidateTest": "LEG-FORMAT-001 formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+      "candidateSource": "packages/tv_core/test/playback/format/time_display_formatter_test.dart",
+      "baselineTest": "com.infini.tv.util.TimeDisplayFormatterTest#formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+      "nativeTest": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest#formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-FORMAT-002",
+      "candidateTest": "LEG-FORMAT-002 formatCountdownSeconds_formatsMinuteBoundaries",
+      "candidateSource": "packages/tv_core/test/playback/format/time_display_formatter_test.dart",
+      "baselineTest": "com.infini.tv.util.TimeDisplayFormatterTest#formatCountdownSeconds_formatsMinuteBoundaries",
+      "nativeTest": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest#formatCountdownSeconds_formatsMinuteBoundaries",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-FORMAT-003",
+      "candidateTest": "LEG-FORMAT-003 formatClockCountdown_usesStableMinuteSecondWidth",
+      "candidateSource": "packages/tv_core/test/playback/format/time_display_formatter_test.dart",
+      "baselineTest": "com.infini.tv.util.TimeDisplayFormatterTest#formatClockCountdown_usesStableMinuteSecondWidth",
+      "nativeTest": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest#formatClockCountdown_usesStableMinuteSecondWidth",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LAYOUT-001",
+      "candidateTest": "LEG-LAYOUT-001 normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+      "nativeTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LAYOUT-002",
+      "candidateTest": "LEG-LAYOUT-002 normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+      "nativeTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LAYOUT-003",
+      "candidateTest": "LEG-LAYOUT-003 calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+      "nativeTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LAYOUT-004",
+      "candidateTest": "LEG-LAYOUT-004 calculateRowHeights_scalesMixedRowsToFitViewport",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#calculateRowHeights_scalesMixedRowsToFitViewport",
+      "nativeTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#calculateRowHeights_scalesMixedRowsToFitViewport",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LAYOUT-005",
+      "candidateTest": "LEG-LAYOUT-005 calculateRowGap_compactsDenseLayouts",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#calculateRowGap_compactsDenseLayouts",
+      "nativeTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#calculateRowGap_compactsDenseLayouts",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_LAYOUT_001",
+      "candidateTest": "G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+      "nativeTest": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_LAYOUT_002",
+      "candidateTest": "G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+      "nativeTest": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_LAYOUT_003",
+      "candidateTest": "G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "baselineTest": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+      "nativeTest": "com.infini.tv.core.playback.layout.LayoutBoundaryTest#G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-LAYOUT",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_HEADERS_002",
+      "candidateTest": "G1_HEADERS_002_nbspIdentityRemainsPresentAndUntrimmed",
+      "candidateSource": "packages/tv_core/test/sync/http/legacy_whitespace_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_HEADERS_003",
+      "candidateTest": "G1_HEADERS_003_nulIdentityEdgesAreTrimmedAndEmptyValuesOmitted",
+      "candidateSource": "packages/tv_core/test/sync/http/legacy_whitespace_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-MEDIAHEADERS-001",
+      "candidateTest": "LEG-MEDIAHEADERS-001 create_includesStableTvMediaIdentity",
+      "candidateSource": "packages/tv_core/test/sync/http/media_download_request_headers_test.dart",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRequestHeadersTest#create_includesStableTvMediaIdentity",
+      "nativeTest": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest#create_includesStableTvMediaIdentity",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-MEDIAHEADERS-002",
+      "candidateTest": "LEG-MEDIAHEADERS-002 create_omitsUnknownOptionalIdentity",
+      "candidateSource": "packages/tv_core/test/sync/http/media_download_request_headers_test.dart",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRequestHeadersTest#create_omitsUnknownOptionalIdentity",
+      "nativeTest": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest#create_omitsUnknownOptionalIdentity",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_HEADERS_001",
+      "candidateTest": "G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+      "candidateSource": "packages/tv_core/test/sync/http/media_download_request_headers_test.dart",
+      "baselineTest": "com.infini.tv.core.sync.http.HeaderBoundaryTest#G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+      "nativeTest": "com.infini.tv.core.sync.http.HeaderBoundaryTest#G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_CACHE_003",
+      "candidateTest": "G1_CACHE_003_injectedObservationsPreservePathsAndRejectUnreadableFiles",
+      "candidateSource": "packages/tv_core/test/sync/policy/dart_adapter_boundary_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_CACHE_004",
+      "candidateTest": "G1_CACHE_004_invalidFileUrisNeverReachObservation",
+      "candidateSource": "packages/tv_core/test/sync/policy/dart_adapter_boundary_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_RETRY_002",
+      "candidateTest": "G1_RETRY_002_decimalLongParsingAndOverflowRemainLegacyCompatible",
+      "candidateSource": "packages/tv_core/test/sync/policy/dart_adapter_boundary_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_CACHE_005",
+      "candidateTest": "G1_CACHE_005_nbspIsRetainedInObservedLocalPaths",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_CACHE_006",
+      "candidateTest": "G1_CACHE_006_nulEdgesAreTrimmedBeforePathEligibility",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_RETRY_003",
+      "candidateTest": "G1_RETRY_003_nbspRetryAfterDoesNotBecomeDecimalSeconds",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_RETRY_004",
+      "candidateTest": "G1_RETRY_004_nulRetryAfterEdgesAreTrimmedBeforeDecimalParsing",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LOCALVIDEO-001",
+      "candidateTest": "LEG-LOCALVIDEO-001 rejectsRemoteAndMissingMedia",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.util.LocalVideoPlaybackPolicyTest#rejectsRemoteAndMissingMedia",
+      "nativeTest": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest#rejectsRemoteAndMissingMedia",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-LOCALVIDEO-002",
+      "candidateTest": "LEG-LOCALVIDEO-002 acceptsReadableLocalMedia",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.util.LocalVideoPlaybackPolicyTest#acceptsReadableLocalMedia",
+      "nativeTest": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest#acceptsReadableLocalMedia",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-RETRY-001",
+      "candidateTest": "LEG-RETRY-001 isRetryableStatus_onlyAllowsTemporaryFailures",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRetryPolicyTest#isRetryableStatus_onlyAllowsTemporaryFailures",
+      "nativeTest": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest#isRetryableStatus_onlyAllowsTemporaryFailures",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-RETRY-002",
+      "candidateTest": "LEG-RETRY-002 delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRetryPolicyTest#delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+      "nativeTest": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest#delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-MEDIAPOLICY-001",
+      "candidateTest": "LEG-MEDIAPOLICY-001 infoScreensUseMetadataOnly",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.util.ScreenMediaResourcePolicyTest#infoScreensUseMetadataOnly",
+      "nativeTest": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest#infoScreensUseMetadataOnly",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-SCREEN",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-MEDIAPOLICY-002",
+      "candidateTest": "LEG-MEDIAPOLICY-002 videoScreensRequireCachedMedia",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.util.ScreenMediaResourcePolicyTest#videoScreensRequireCachedMedia",
+      "nativeTest": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest#videoScreensRequireCachedMedia",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-SCREEN",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_RETRY_001",
+      "candidateTest": "G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+      "nativeTest": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-CACHE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_CACHE_001",
+      "candidateTest": "G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+      "nativeTest": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-PLAYER",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_CACHE_002",
+      "candidateTest": "G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "baselineTest": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+      "nativeTest": "com.infini.tv.core.sync.policy.CacheBoundaryTest#G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-SCREEN",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-FALLBACK-001",
+      "candidateTest": "LEG-FALLBACK-001 shouldUseBackup_respectsFailureThresholdBoundary",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#shouldUseBackup_respectsFailureThresholdBoundary",
+      "nativeTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#shouldUseBackup_respectsFailureThresholdBoundary",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-HTTP",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-FALLBACK-002",
+      "candidateTest": "LEG-FALLBACK-002 resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+      "nativeTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-HTTP",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-FALLBACK-003",
+      "candidateTest": "LEG-FALLBACK-003 resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+      "nativeTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-HTTP",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-FALLBACK-004",
+      "candidateTest": "LEG-FALLBACK-004 brokerUris_addsMqttBackupOnlyWhenRequested",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#brokerUris_addsMqttBackupOnlyWhenRequested",
+      "nativeTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#brokerUris_addsMqttBackupOnlyWhenRequested",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-HTTP",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_HTTP_001",
+      "candidateTest": "G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "baselineTest": "com.infini.tv.core.http.policy.FallbackBoundaryTest#G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+      "nativeTest": "com.infini.tv.core.http.policy.FallbackBoundaryTest#G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-HTTP",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_HTTP_002",
+      "candidateTest": "G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "baselineTest": "com.infini.tv.core.http.policy.FallbackBoundaryTest#G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+      "nativeTest": "com.infini.tv.core.http.policy.FallbackBoundaryTest#G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-HTTP",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_REDUCER_002",
+      "candidateTest": "G1_REDUCER_002_runtimeConstructedIntentsAndStateCopiesRemainImmutable",
+      "candidateSource": "packages/tv_core/test/presentation/state_boundary_test.dart",
+      "baselineTest": null,
+      "nativeTest": null,
+      "classification": "additional-dart-boundary",
+      "featureId": "FEAT-TV-SESSION",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-REDUCER-001",
+      "candidateTest": "LEG-REDUCER-001 reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+      "candidateSource": "packages/tv_core/test/presentation/tv_reducer_test.dart",
+      "baselineTest": "com.infini.tv.mvi.TvReducerTest#reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+      "nativeTest": "com.infini.tv.core.presentation.TvReducerTest#reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-SESSION",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-REDUCER-002",
+      "candidateTest": "LEG-REDUCER-002 reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+      "candidateSource": "packages/tv_core/test/presentation/tv_reducer_test.dart",
+      "baselineTest": "com.infini.tv.mvi.TvReducerTest#reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+      "nativeTest": "com.infini.tv.core.presentation.TvReducerTest#reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-SESSION",
+      "featureComplete": false
+    },
+    {
+      "id": "LEG-REDUCER-003",
+      "candidateTest": "LEG-REDUCER-003 reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+      "candidateSource": "packages/tv_core/test/presentation/tv_reducer_test.dart",
+      "baselineTest": "com.infini.tv.mvi.TvReducerTest#reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+      "nativeTest": "com.infini.tv.core.presentation.TvReducerTest#reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+      "classification": "legacy-method-paired-characterization",
+      "featureId": "FEAT-TV-SESSION",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_REDUCER_001",
+      "candidateTest": "G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+      "candidateSource": "packages/tv_core/test/presentation/tv_reducer_test.dart",
+      "baselineTest": "com.infini.tv.core.presentation.ReducerBoundaryTest#G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+      "nativeTest": "com.infini.tv.core.presentation.ReducerBoundaryTest#G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+      "classification": "preserved-native-boundary",
+      "featureId": "FEAT-TV-SESSION",
+      "featureComplete": false
+    }
+  ]
+}

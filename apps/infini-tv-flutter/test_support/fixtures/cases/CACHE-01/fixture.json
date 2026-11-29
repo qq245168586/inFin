@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "caseId": "CACHE-01",
+  "status": "specified-not-run",
+  "oracle": "authored-literal-specification",
+  "reviewer": null,
+  "boundary": "parseResources + ensureResourcesCached twice; listener=null; cache only (not decoder)",
+  "sources": [
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryMediaCache.java",
+      "symbols": [
+        "parseResources",
+        "ensureResourcesCached",
+        "isCachedResourceValid",
+        "downloadToFile"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "ea0bfc5910280bf5cafe3ba0c6a7f2a24d01c0637a7c48a74170a46dc975fe3a",
+      "excerpts": [
+        {
+          "symbol": "parseResources",
+          "startLine": 282,
+          "endLine": 320,
+          "text": "\n\n  protected List<CachedResource> parseResources(JSONArray resourcesArray) {\n    List<CachedResource> resources = new ArrayList<>();\n    if (resourcesArray == null) {\n      return resources;\n    }\n\n    for (int index = 0; index < resourcesArray.length(); index += 1) {\n      JSONObject resourceObject = resourcesArray.optJSONObject(index);\n      if (resourceObject == null) {\n        continue;\n      }\n\n      String url = resourceObject.optString(\"url\");\n      if (url == null || url.trim().isEmpty()) {\n        continue;\n      }\n\n      String extension = resourceObject.optString(\"extension\");\n      if (extension == null || extension.trim().isEmpty()) {\n        extension = \".mp4\";\n      } else if (!extension.startsWith(\".\")) {\n        extension = \".\" + extension;\n      }\n\n      resources.add(\n          new CachedResource(\n              resourceObject.optString(\"key\"),\n              url,\n              resourceObject.optString(\"filename\"),\n              extension,\n              resourceObject.optString(\"actionName\"),\n              resourceObject.optString(\"checksum\"),\n              resourceObject.optLong(\"sizeBytes\", 0L)));\n    }\n\n    return resources;\n  }",
+          "sha256": "31daed42d22f116a91522da9f93a317e8eb441b694ef94c7879d5906e0421566"
+        },
+        {
+          "symbol": "ensureResourcesCached",
+          "startLine": 59,
+          "endLine": 120,
+          "text": "\n\n  protected synchronized Map<String, String> ensureResourcesCached(\n      List<CachedResource> resources, SyncProgressListener listener) throws IOException {\n    Map<String, String> localMediaMap = new HashMap<>();\n    int total = resources.size();\n\n    if (listener != null) {\n      listener.onStatus(total == 0 ? \"今天没有课程资源需要下载。\" : \"正在校验今日课程资源...\", 0, total);\n    }\n\n    for (int index = 0; index < resources.size(); index += 1) {\n      CachedResource resource = resources.get(index);\n      File targetFile = resolveCacheFile(resource);\n      if (targetFile.exists() && isCachedResourceValid(resource, targetFile)) {\n        localMediaMap.put(resource.url, targetFile.getAbsolutePath());\n        if (listener != null) {\n          listener.onStatus(\n              \"已就绪 \" + (index + 1) + \"/\" + total + \" · \" + resource.displayName(),\n              index + 1,\n              total);\n        }\n        continue;\n      }\n      if (targetFile.exists()) {\n        targetFile.delete();\n      }\n\n      if (listener != null) {\n        listener.onStatus(\n            \"正在下载 \" + (index + 1) + \"/\" + total + \" · \" + resource.displayName(),\n            index,\n            total);\n      }\n\n      String failureCode = \"DOWNLOAD_FAILED\";\n      try {\n        downloadToFile(resource, targetFile);\n        failureCode = \"CHECKSUM_MISMATCH\";\n        if (!isCachedResourceValid(resource, targetFile)) {\n          targetFile.delete();\n          throw new IOException(\"课程资源校验失败，请重新同步课程资源。\");\n        }\n      } catch (IOException error) {\n        com.infini.tv.diagnostics.TvDiagnostics.report(\n            com.infini.tv.diagnostics.DiagnosticEvent.Type.DOWNLOAD_ERROR,\n            failureCode, \"Course media cache failed\", error,\n            java.util.Collections.singletonMap(\"mediaFile\", targetFile.getName()));\n        throw error;\n      }\n      localMediaMap.put(resource.url, targetFile.getAbsolutePath());\n\n      if (listener != null) {\n        listener.onStatus(\n            \"已缓存 \" + (index + 1) + \"/\" + total + \" · \" + resource.displayName(),\n            index + 1,\n            total);\n      }\n    }\n\n    return localMediaMap;\n  }",
+          "sha256": "c75a027426a3286b8727d825e81512db99b0b653a8fd64c6809259d9b465b2ef"
+        },
+        {
+          "symbol": "isCachedResourceValid",
+          "startLine": 120,
+          "endLine": 138,
+          "text": "\n\n  protected boolean isCachedResourceValid(CachedResource resource, File targetFile) {\n    if (resource == null || targetFile == null || !targetFile.exists() || targetFile.length() <= 0L) {\n      return false;\n    }\n    if (resource.sizeBytes > 0L && targetFile.length() != resource.sizeBytes) {\n      return false;\n    }\n    if (resource.checksum != null && !resource.checksum.trim().isEmpty()) {\n      try {\n        return resource.checksum.equalsIgnoreCase(calculateSha256(targetFile));\n      } catch (IOException error) {\n        Log.w(TAG, \"Unable to verify cached media checksum \" + resource.displayName(), error);\n        return false;\n      }\n    }\n    return true;\n  }",
+          "sha256": "fde5271cd0c7e3260967bd5267ac2f9b6d5d8c6592df07017d4b369dc5877bfa"
+        },
+        {
+          "symbol": "downloadToFile",
+          "startLine": 154,
+          "endLine": 249,
+          "text": "\n\n  protected void downloadToFile(CachedResource resource, File targetFile) throws IOException {\n    if (targetFile.getParentFile() != null && !targetFile.getParentFile().exists()) {\n      targetFile.getParentFile().mkdirs();\n    }\n\n    File tempFile = new File(targetFile.getAbsolutePath() + \".download\");\n    IOException lastError = null;\n    SharedPreferences preferences = context.getSharedPreferences(APP_PREFS_NAME, Context.MODE_PRIVATE);\n    Map<String, String> requestHeaders =\n        MediaDownloadRequestHeaders.create(\n            preferences.getString(PREF_DEVICE_ID, \"\"),\n            Math.max(preferences.getInt(PREF_SCREEN_NUMBER, 0), 0),\n            resource.checksum,\n            BuildConfig.VERSION_NAME);\n\n    for (String candidateUrl : resolveMediaUrlCandidates(resource.url)) {\n      for (int attempt = 1; attempt <= MediaDownloadRetryPolicy.MAX_ATTEMPTS_PER_URL; attempt += 1) {\n        if (tempFile.exists()) {\n          tempFile.delete();\n        }\n        Request.Builder requestBuilder = new Request.Builder().url(candidateUrl).get();\n        for (Map.Entry<String, String> header : requestHeaders.entrySet()) {\n          requestBuilder.header(header.getKey(), header.getValue());\n        }\n\n        try (Response response = DOWNLOAD_HTTP_CLIENT.newCall(requestBuilder.build()).execute()) {\n          if (!response.isSuccessful()) {\n            boolean retryableStatus = MediaDownloadRetryPolicy.isRetryableStatus(response.code());\n            IOException statusError =\n                new MediaDownloadHttpStatusException(\n                    \"下载视频资源失败，状态码 \" + response.code(), retryableStatus);\n            if (\n                retryableStatus\n                    && attempt < MediaDownloadRetryPolicy.MAX_ATTEMPTS_PER_URL) {\n              lastError = statusError;\n              waitBeforeMediaRetry(\n                  candidateUrl,\n                  attempt,\n                  MediaDownloadRetryPolicy.delayMs(attempt, response.header(\"Retry-After\")),\n                  statusError);\n              continue;\n            }\n            throw statusError;\n          }\n\n          ResponseBody responseBody = response.body();\n          if (responseBody == null) {\n            throw new IOException(\"下载视频资源失败，响应体为空。\");\n          }\n\n          try (InputStream inputStream = new BufferedInputStream(responseBody.byteStream());\n              FileOutputStream outputStream = new FileOutputStream(tempFile)) {\n            byte[] buffer = new byte[16 * 1024];\n            int read;\n            while ((read = inputStream.read(buffer)) != -1) {\n              outputStream.write(buffer, 0, read);\n            }\n            outputStream.flush();\n          }\n          lastError = null;\n          break;\n        } catch (IOException error) {\n          lastError = error;\n          boolean retryable =\n              !(error instanceof MediaDownloadHttpStatusException)\n                  || ((MediaDownloadHttpStatusException) error).retryable;\n          if (retryable && attempt < MediaDownloadRetryPolicy.MAX_ATTEMPTS_PER_URL) {\n            waitBeforeMediaRetry(\n                candidateUrl,\n                attempt,\n                MediaDownloadRetryPolicy.delayMs(attempt, \"\"),\n                error);\n            continue;\n          }\n          Log.w(TAG, \"Media download failed via \" + candidateUrl, error);\n          break;\n        }\n      }\n      if (lastError == null) {\n        break;\n      }\n    }\n\n    if (lastError != null) {\n      throw lastError;\n    }\n\n    if (targetFile.exists()) {\n      targetFile.delete();\n    }\n    if (!tempFile.renameTo(targetFile)) {\n      throw new IOException(\"课程资源写入本地缓存失败。\");\n    }\n  }",
+          "sha256": "53bb44ba87e63ae28c289e6a12c899e19604c8af819ea42b6cf7067abbb1732c"
+        }
+      ]
+    },
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryTypes.java",
+      "symbols": [
+        "CachedResource.cacheKey"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "86008b13c6d161a16db591d34650c8bb231b045d3af58ec83c86318035283031",
+      "excerpts": [
+        {
+          "symbol": "CachedResource.cacheKey",
+          "startLine": 247,
+          "endLine": 254,
+          "text": "\n\n    String cacheKey() {\n      if (checksum != null && !checksum.isEmpty()) {\n        return checksum;\n      }\n      return key;\n    }",
+          "sha256": "0bff89850e639bc735d2ea42bd173a9ff015424536a3d54cff6e91172c819f40"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "valid-file-reused",
+      "input": {
+        "resources": [
+          {
+            "key": "media-a",
+            "url": "https://fixture.invalid/media/a.mp4",
+            "filename": "a.mp4",
+            "extension": "mp4",
+            "actionName": "Fixture action",
+            "checksum": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+            "sizeBytes": 3
+          }
+        ],
+        "calls": 2,
+        "listener": null
+      },
+      "files": [
+        {
+          "path": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4",
+          "contentBase64": "YWJj",
+          "sizeBytes": 3,
+          "readable": true,
+          "exists": true
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          "VALIDATE existing size and SHA256",
+          "RETURN localMediaMap",
+          "VALIDATE existing size and SHA256",
+          "RETURN localMediaMap"
+        ],
+        "counts": {
+          "http": 0,
+          "mp4Get": 0,
+          "writes": 0,
+          "deletes": 0,
+          "playerStart": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "returns": [
+          {
+            "https://fixture.invalid/media/a.mp4": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4"
+          },
+          {
+            "https://fixture.invalid/media/a.mp4": "/fixture/cache/ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad.mp4"
+          }
+        ]
+      }
+    }
+  ],
+  "pendingEvidence": [
+    "The three-byte abc file tests cache integrity only, not a playable MP4",
+    "Preview/start integration request delta and concurrent use require paired adapter/device evidence"
+  ],
+  "comparison": {
+    "orderedEffects": "exact order at stated boundary; internal UI calls are outside boundary",
+    "normalizationWhitelist": [],
+    "unspecifiedFields": "not permission to ignore a captured business field"
+  }
+}

@@ -60,6 +60,11 @@ run_vitest_step() {
 overall=0
 
 run_step "production-transports" "$ROOT_DIR" bash tools/check-production-transports.sh || overall=1
+run_step "test-report" "$ROOT_DIR" node --test tools/test-report.test.mjs || overall=1
+run_step "release-gates" "$ROOT_DIR" node --test tools/migration/release-gate.test.mjs || overall=1
+
+run_step "mqtt-client" "$ROOT_DIR/apps/mqtt-client" pnpm test || overall=1
+run_step "migration-policy" "$ROOT_DIR/apps/server" node --test scripts/migration/test/import-policy.test.mjs || overall=1
 
 if [[ "$MODE" == "coverage" ]]; then
   run_vitest_step "server" "$ROOT_DIR/apps/server" test:coverage || overall=1
@@ -75,6 +80,10 @@ fi
 
 if [[ -f "$ROOT_DIR/apps/coach-ios/InfiniCoach.xcworkspace/contents.xcworkspacedata" && "$(uname -s)" == "Darwin" ]]; then
   run_step "coach-ios" "$ROOT_DIR/apps/coach-ios" bash scripts/test.sh -only-testing:InfiniCoachTests || overall=1
+fi
+
+if [[ -f "$ROOT_DIR/apps/infini-tv-flutter/scripts/verify.mjs" ]]; then
+  run_step "tv-flutter" "$ROOT_DIR/apps/infini-tv-flutter" node scripts/verify.mjs --layer=all || overall=1
 fi
 
 if [[ "$ALLURE" -eq 1 ]]; then

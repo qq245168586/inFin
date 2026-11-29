@@ -1,0 +1,53 @@
+{
+  "caseId": "LEG-UPLOAD-003",
+  "method": "missingAcknowledgementRetainsFile",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/DiagnosticUploadClientTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json",
+    "startLine": 72,
+    "endLine": 77,
+    "fileSha256": "0ceed3c8decce90bddb2f3bc007be09172be89cf781b382fb90b34722eb5f99e",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void missingAcknowledgementRetainsFile() throws Exception {\n    JSONObject record = event(); File file = file(record);\n    DiagnosticUploadClient uploader = new DiagnosticUploadClient(client(chain -> response(chain, 200, \"{\\\"data\\\":{\\\"logId\\\":\\\"wrong\\\"}}\")));\n    assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"));\n    assertTrue(file.exists());\n  }",
+  "methodSha256": "a62519974bc1ad4d613ed59a507dbca3a51ce5ddedc52797870a353d4b76e3a1",
+  "inputSource": "@Test public void missingAcknowledgementRetainsFile() throws Exception {\n    JSONObject record = event(); File file = file(record);\n    DiagnosticUploadClient uploader = new DiagnosticUploadClient(client(chain -> response(chain, 200, \"{\\\"data\\\":{\\\"logId\\\":\\\"wrong\\\"}}\")));\n    assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"));\n    assertTrue(file.exists());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertThrows",
+      "source": "assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"))",
+      "argumentsSource": [
+        "IOException.class",
+        "() -> uploader.upload(file, record, \"credential\")"
+      ],
+      "semantics": {
+        "expectedExceptionSource": "IOException.class",
+        "invocationSource": "() -> uploader.upload(file, record, \"credential\")"
+      },
+      "line": 75
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(file.exists())",
+      "argumentsSource": [
+        "file.exists()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "file.exists()"
+      },
+      "line": 76
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

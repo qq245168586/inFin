@@ -102,9 +102,9 @@ test("cancelled downloads do not generate error files", async () => {
 test("terminal API HTTP failure is logged with sanitized endpoint", async () => {
   browser();
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response('{"message":"unavailable"}', { status: 503 })));
-  await expect(requestJson("/api/meta?courseId=41&token=private")).rejects.toThrow("unavailable");
+  await expect(requestJson("/api/meta?courseId=41&token=diagnostic-test-token-41")).rejects.toThrow("unavailable");
   expect(JSON.parse(storage.get(key)!)[0]).toMatchObject({ type: "API_ERROR", code: "HTTP_503", context: { endpoint: "/api/meta", httpStatus: 503 } });
-  expect(storage.get(key)).not.toContain("private");
+  expect(storage.get(key)).not.toContain("diagnostic-test-token-41");
 });
 
 test("production simulator proxy URL uses the isolated prefix exactly once", async () => {

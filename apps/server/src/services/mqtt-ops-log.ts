@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mqtt from "mqtt";
+import { mqttConnectionCredentials } from "../config/runtime-secrets.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultStorageRoot = path.resolve(__dirname, "../../storage");
@@ -14,8 +15,6 @@ const LOG_RETENTION_DAYS = Math.max(
   Number(process.env.MQTT_LOG_RETENTION_DAYS || DEFAULT_RETENTION_DAYS) || DEFAULT_RETENTION_DAYS
 );
 
-const MQTT_USERNAME = process.env.MQTT_USERNAME || "tv1";
-const MQTT_PASSWORD = process.env.MQTT_PASSWORD || "REDACTED_CONFIGURE_LOCALLY";
 const MQTT_WSS_URL = process.env.MQTT_WSS_URL || "wss://114.215.185.184/infini/mqtt";
 const MQTT_URL = process.env.MQTT_URL || MQTT_WSS_URL;
 
@@ -173,12 +172,18 @@ const listeners = new Set<(event: any) => void>();
  */
 export function startOpsMqttSubscriber({ topics = DEFAULT_TOPICS } = {}) {
   if (started) return;
+  let credentials;
+  try {
+    credentials = mqttConnectionCredentials(MQTT_URL);
+  } catch {
+    console.warn("MQTT subscriber disabled: valid explicit broker configuration is required.");
+    return;
+  }
   started = true;
   ensureDir(logRoot);
 
   subscriberClient = mqtt.connect(MQTT_URL, {
-    username: MQTT_USERNAME,
-    password: MQTT_PASSWORD,
+    ...credentials,
     clean: true,
     reconnectPeriod: 1000,
     connectTimeout: 8000,

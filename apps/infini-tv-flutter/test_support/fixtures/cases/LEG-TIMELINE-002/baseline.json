@@ -1,0 +1,58 @@
+{
+  "caseId": "LEG-TIMELINE-002",
+  "method": "build_placesHydrateAfterLongestMaterializedTrainingScreen",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+    "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json",
+    "startLine": 31,
+    "endLine": 45,
+    "fileSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void build_placesHydrateAfterLongestMaterializedTrainingScreen() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    PlaybackStep hydrate = null;\n    for (PlaybackStep step : new TimelinePlanner().build(course)) {\n      if (\"POD_HYDRATE\".equals(step.stage)) {\n        hydrate = step;\n        break;\n      }\n    }\n\n    assertEquals(211, hydrate.startOffsetSeconds);\n    assertEquals(8, hydrate.durationSeconds);\n  }",
+  "methodSha256": "0e3feb3daa4317abe030b611b3de7df9ddcb0f26f6ac7d2c384ee128c075d4ef",
+  "inputSource": "@Test\n  public void build_placesHydrateAfterLongestMaterializedTrainingScreen() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    PlaybackStep hydrate = null;\n    for (PlaybackStep step : new TimelinePlanner().build(course)) {\n      if (\"POD_HYDRATE\".equals(step.stage)) {\n        hydrate = step;\n        break;\n      }\n    }\n\n    assertEquals(211, hydrate.startOffsetSeconds);\n    assertEquals(8, hydrate.durationSeconds);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(211, hydrate.startOffsetSeconds)",
+      "argumentsSource": [
+        "211",
+        "hydrate.startOffsetSeconds"
+      ],
+      "semantics": {
+        "expectedSource": "211",
+        "actualSource": "hydrate.startOffsetSeconds"
+      },
+      "line": 43
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(8, hydrate.durationSeconds)",
+      "argumentsSource": [
+        "8",
+        "hydrate.durationSeconds"
+      ],
+      "semantics": {
+        "expectedSource": "8",
+        "actualSource": "hydrate.durationSeconds"
+      },
+      "line": 44
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

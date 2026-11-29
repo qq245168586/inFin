@@ -1,0 +1,41 @@
+{
+  "caseId": "LEG-MQTT-001",
+  "method": "handleMessage_deliversAccountScopedRefreshOnlyForBoundVenue",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 14,
+    "endLine": 27,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void handleMessage_deliversAccountScopedRefreshOnlyForBoundVenue() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, listener);\n\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-a\"),\n        \"{\\\"type\\\":\\\"refresh_checksum\\\",\\\"venueId\\\":\\\"venue-a\\\"}\");\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-b\"),\n        \"{\\\"type\\\":\\\"refresh_checksum\\\",\\\"venueId\\\":\\\"venue-b\\\"}\");\n\n    assertEquals(1, listener.refreshCount);\n  }",
+  "methodSha256": "6bd97fd65859f24e9c8e9b9d111378037c37b10791e55e4428b82997d10ce85e",
+  "inputSource": "@Test\n  public void handleMessage_deliversAccountScopedRefreshOnlyForBoundVenue() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, listener);\n\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-a\"),\n        \"{\\\"type\\\":\\\"refresh_checksum\\\",\\\"venueId\\\":\\\"venue-a\\\"}\");\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-b\"),\n        \"{\\\"type\\\":\\\"refresh_checksum\\\",\\\"venueId\\\":\\\"venue-b\\\"}\");\n\n    assertEquals(1, listener.refreshCount);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, listener.refreshCount)",
+      "argumentsSource": [
+        "1",
+        "listener.refreshCount"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "listener.refreshCount"
+      },
+      "line": 26
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

@@ -1,0 +1,132 @@
+{
+  "caseId": "LEG-MQTT-003",
+  "method": "handleMessage_deliversPlaybackCommandsOnlyForCurrentVenue",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 52,
+    "endLine": 75,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void handleMessage_deliversPlaybackCommandsOnlyForCurrentVenue() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, listener);\n\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-a\"),\n        \"{\\\"type\\\":\\\"start_course\\\",\\\"venueId\\\":\\\"venue-a\\\",\\\"scheduleId\\\":\\\"s-1\\\",\"\n            + \"\\\"courseId\\\":9,\\\"scheduledStartAtMs\\\":10,\\\"playbackStartAtMs\\\":20,\"\n            + \"\\\"serverNowMs\\\":30,\\\"playbackSessionId\\\":\\\"ps-1\\\",\\\"bundleChecksum\\\":\\\"sum\\\"}\");\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-b\"),\n        \"{\\\"type\\\":\\\"terminate_course\\\",\\\"venueId\\\":\\\"venue-b\\\",\\\"scheduleId\\\":\\\"s-2\\\",\"\n            + \"\\\"courseId\\\":10,\\\"playbackSessionId\\\":\\\"ps-2\\\"}\");\n\n    assertEquals(\"s-1\", listener.startedScheduleId);\n    assertEquals(9, listener.startedCourseId);\n    assertEquals(10L, listener.scheduledStartAtMs);\n    assertEquals(20L, listener.playbackStartAtMs);\n    assertEquals(30L, listener.serverNowMs);\n    assertEquals(\"ps-1\", listener.playbackSessionId);\n    assertEquals(\"sum\", listener.bundleChecksum);\n    assertEquals(\"\", listener.terminatedScheduleId);\n  }",
+  "methodSha256": "cdebef510ed8e11a07ecfa00e15af46ceb9e87a664ec13f6d701b627e1e43835",
+  "inputSource": "@Test\n  public void handleMessage_deliversPlaybackCommandsOnlyForCurrentVenue() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, listener);\n\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-a\"),\n        \"{\\\"type\\\":\\\"start_course\\\",\\\"venueId\\\":\\\"venue-a\\\",\\\"scheduleId\\\":\\\"s-1\\\",\"\n            + \"\\\"courseId\\\":9,\\\"scheduledStartAtMs\\\":10,\\\"playbackStartAtMs\\\":20,\"\n            + \"\\\"serverNowMs\\\":30,\\\"playbackSessionId\\\":\\\"ps-1\\\",\\\"bundleChecksum\\\":\\\"sum\\\"}\");\n    manager.receive(\n        ServerConfig.buildControlTopic(\"venue-b\"),\n        \"{\\\"type\\\":\\\"terminate_course\\\",\\\"venueId\\\":\\\"venue-b\\\",\\\"scheduleId\\\":\\\"s-2\\\",\"\n            + \"\\\"courseId\\\":10,\\\"playbackSessionId\\\":\\\"ps-2\\\"}\");\n\n    assertEquals(\"s-1\", listener.startedScheduleId);\n    assertEquals(9, listener.startedCourseId);\n    assertEquals(10L, listener.scheduledStartAtMs);\n    assertEquals(20L, listener.playbackStartAtMs);\n    assertEquals(30L, listener.serverNowMs);\n    assertEquals(\"ps-1\", listener.playbackSessionId);\n    assertEquals(\"sum\", listener.bundleChecksum);\n    assertEquals(\"\", listener.terminatedScheduleId);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"s-1\", listener.startedScheduleId)",
+      "argumentsSource": [
+        "\"s-1\"",
+        "listener.startedScheduleId"
+      ],
+      "semantics": {
+        "expectedSource": "\"s-1\"",
+        "actualSource": "listener.startedScheduleId"
+      },
+      "line": 67
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(9, listener.startedCourseId)",
+      "argumentsSource": [
+        "9",
+        "listener.startedCourseId"
+      ],
+      "semantics": {
+        "expectedSource": "9",
+        "actualSource": "listener.startedCourseId"
+      },
+      "line": 68
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(10L, listener.scheduledStartAtMs)",
+      "argumentsSource": [
+        "10L",
+        "listener.scheduledStartAtMs"
+      ],
+      "semantics": {
+        "expectedSource": "10L",
+        "actualSource": "listener.scheduledStartAtMs"
+      },
+      "line": 69
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(20L, listener.playbackStartAtMs)",
+      "argumentsSource": [
+        "20L",
+        "listener.playbackStartAtMs"
+      ],
+      "semantics": {
+        "expectedSource": "20L",
+        "actualSource": "listener.playbackStartAtMs"
+      },
+      "line": 70
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(30L, listener.serverNowMs)",
+      "argumentsSource": [
+        "30L",
+        "listener.serverNowMs"
+      ],
+      "semantics": {
+        "expectedSource": "30L",
+        "actualSource": "listener.serverNowMs"
+      },
+      "line": 71
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"ps-1\", listener.playbackSessionId)",
+      "argumentsSource": [
+        "\"ps-1\"",
+        "listener.playbackSessionId"
+      ],
+      "semantics": {
+        "expectedSource": "\"ps-1\"",
+        "actualSource": "listener.playbackSessionId"
+      },
+      "line": 72
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"sum\", listener.bundleChecksum)",
+      "argumentsSource": [
+        "\"sum\"",
+        "listener.bundleChecksum"
+      ],
+      "semantics": {
+        "expectedSource": "\"sum\"",
+        "actualSource": "listener.bundleChecksum"
+      },
+      "line": 73
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"\", listener.terminatedScheduleId)",
+      "argumentsSource": [
+        "\"\"",
+        "listener.terminatedScheduleId"
+      ],
+      "semantics": {
+        "expectedSource": "\"\"",
+        "actualSource": "listener.terminatedScheduleId"
+      },
+      "line": 74
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

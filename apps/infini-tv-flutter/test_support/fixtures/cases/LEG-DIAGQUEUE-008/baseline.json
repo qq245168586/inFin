@@ -1,0 +1,66 @@
+{
+  "caseId": "LEG-DIAGQUEUE-008",
+  "method": "unboundDeviceDoesNotUploadButStillCleansExpiredLogs",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 127,
+    "endLine": 133,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void unboundDeviceDoesNotUploadButStillCleansExpiredLogs() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> { fail(\"must not upload\"); return 200; },\n        this::identity, () -> \"\", () -> 0);\n    pump.tick(); assertEquals(1, queue.pending().size());\n    now.addAndGet(DiagnosticOutbox.RETENTION_MS); pump.tick(); assertTrue(queue.pending().isEmpty());\n  }",
+  "methodSha256": "1cb5098f775eee854d2143b6e6b1d001fff7861d4958c144d83283da4a0219ab",
+  "inputSource": "@Test public void unboundDeviceDoesNotUploadButStillCleansExpiredLogs() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> { fail(\"must not upload\"); return 200; },\n        this::identity, () -> \"\", () -> 0);\n    pump.tick(); assertEquals(1, queue.pending().size());\n    now.addAndGet(DiagnosticOutbox.RETENTION_MS); pump.tick(); assertTrue(queue.pending().isEmpty());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "fail",
+      "source": "fail(\"must not upload\")",
+      "argumentsSource": [
+        "\"must not upload\""
+      ],
+      "semantics": {
+        "expectedConstraint": "this-call-must-not-be-reached"
+      },
+      "line": 129
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, queue.pending().size())",
+      "argumentsSource": [
+        "1",
+        "queue.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "queue.pending().size()"
+      },
+      "line": 131
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().isEmpty())",
+      "argumentsSource": [
+        "queue.pending().isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().isEmpty()"
+      },
+      "line": 132
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "DiagnosticOutbox.RETENTION_MS"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "files": [
+    {
+      "file": "packages/tv_core/lib/resources/legacy_timeline_text.dart",
+      "sha256": "59e352ac699564008b5a883e98c2b8408184d0f6d8edab8875d1b57c1a7ec6d7"
+    },
+    {
+      "file": "packages/tv_core/lib/src/common/text_normalization.dart",
+      "sha256": "fd69ffed8668602521d2a05229492af8bd891c3baaf551e27834760252a5352a"
+    },
+    {
+      "file": "packages/tv_core/lib/src/course/model/course_script.dart",
+      "sha256": "4d52e49f86d21cb6c76331531f625cf5ca905b9a5c89b67cc078e69b129f5c82"
+    },
+    {
+      "file": "packages/tv_core/lib/src/course/model/tv_schedule_item.dart",
+      "sha256": "9c0f267a51601de286aa897b22c32f84ac3b72ca700eb965c574ae9222f3b8ed"
+    },
+    {
+      "file": "packages/tv_core/lib/src/course/screen/effective_pod_screen.dart",
+      "sha256": "0aa50e5e2db76f3f404997bde5e8f011d048b69774c2a20af091d1f5b1823e2b"
+    },
+    {
+      "file": "packages/tv_core/lib/src/timeline/model/playback_step.dart",
+      "sha256": "1a8b9e217cb824a9e8c5ce194d31b57c259d4c4555dbee21abac51f8eafb4eb3"
+    },
+    {
+      "file": "packages/tv_core/lib/src/timeline/switch_pod_sequence.dart",
+      "sha256": "744d3ae4839d8810a0347815601f246170a31d23696c158b5025b40e47170ac0"
+    },
+    {
+      "file": "packages/tv_core/lib/src/timeline/timeline_planner.dart",
+      "sha256": "9f85c41d674b22ee83ec894f47f5bf28ff1f714cd3789fa332c6f31166cc6c25"
+    },
+    {
+      "file": "packages/tv_core/lib/src/timeline/training_progress_calculator.dart",
+      "sha256": "dc93e405274aeab4db9571888ca3504529d3c17de48c7c1947e71597b043b14d"
+    },
+    {
+      "file": "packages/tv_core/test/course/effective_pod_screen_test.dart",
+      "sha256": "f6e4a6ff115e34b3e4cdfd9a237bf0041c11a2898659f6f26973a26e3f03b2c0"
+    },
+    {
+      "file": "packages/tv_core/test/course/model_boundary_test.dart",
+      "sha256": "74250ff66a3597fe92a2633b55ce861647e1e8ccdc5cb72da2ced5edcd0c827b"
+    },
+    {
+      "file": "packages/tv_core/test/course/text_normalization_test.dart",
+      "sha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "file": "packages/tv_core/test/support/boundary_courses.dart",
+      "sha256": "64d53457f05c89934f1685c0ec71c63ce85e89cffefffff21ed8f3c6f5bb6bdd"
+    },
+    {
+      "file": "packages/tv_core/test/support/course_script_fixtures.dart",
+      "sha256": "02ce0474061dc06c9e29c8659b4a4f34228c9de3748204b23cc9f8101bdaca03"
+    },
+    {
+      "file": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "sha256": "586bc063264ef6a375d7e64f609c437ec1795bdc5151003651010b358ac2f8f1"
+    },
+    {
+      "file": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "sha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "file": "packages/tv_core/test/timeline/timeline_planner_test.dart",
+      "sha256": "f36570d2d1f0f40a3772752f9f44036dad81d2763aaade924bed3842c96f4d9c"
+    },
+    {
+      "file": "packages/tv_core/test/timeline/training_progress_calculator_test.dart",
+      "sha256": "e29e9882773bcfd4624770ceedce13d95ff54d1c04d987bac63f9a82fcc9d982"
+    }
+  ]
+}

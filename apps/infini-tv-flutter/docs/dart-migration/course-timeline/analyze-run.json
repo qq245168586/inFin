@@ -1,0 +1,6 @@
+{
+  "command": "dart analyze --fatal-infos lib/src/course lib/src/timeline lib/resources/legacy_timeline_text.dart test/course test/timeline test/support",
+  "cwd": "packages/tv_core",
+  "exitCode": 0,
+  "timestamp": "2026-11-19T08:55:56.012Z"
+}

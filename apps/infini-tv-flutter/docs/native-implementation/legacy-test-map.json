@@ -1,0 +1,2590 @@
+{
+  "schemaVersion": 1,
+  "count": 38,
+  "cases": [
+    {
+      "legacyId": "LEG-SCREEN-001",
+      "baselineTest": "com.infini.tv.EffectivePodScreenTest#constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+      "candidateTest": "com.infini.tv.core.course.screen.EffectivePodScreenTest#constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/EffectivePodScreenTest.java",
+      "sourceSha256": "606119b250e6c9bd82c940840f427f29ef9034995dc464d1ff5ddf6657ee92eb",
+      "featureId": "FEAT-TV-SCREEN",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/EffectivePodScreenTest.log",
+          "sha256": "006f588605e2fd40743412f84cf2fd73e5924a97a41edfb0cb2c43e581669ca5"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+        "result": "SUCCESS",
+        "durationMs": 4,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+        "result": "SUCCESS",
+        "durationMs": 4,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/screen/EffectivePodScreenTest.java",
+        "sha256": "ed12cd8783c670488157a3c32c70eb41b41191e8e9f5162de42bd507f2a8be80"
+      }
+    },
+    {
+      "legacyId": "LEG-SCREEN-002",
+      "baselineTest": "com.infini.tv.EffectivePodScreenTest#constructor_keepsPlayableCardsWithActionTextOrMedia",
+      "candidateTest": "com.infini.tv.core.course.screen.EffectivePodScreenTest#constructor_keepsPlayableCardsWithActionTextOrMedia",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/EffectivePodScreenTest.java",
+      "sourceSha256": "606119b250e6c9bd82c940840f427f29ef9034995dc464d1ff5ddf6657ee92eb",
+      "featureId": "FEAT-TV-SCREEN",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/EffectivePodScreenTest.log",
+          "sha256": "006f588605e2fd40743412f84cf2fd73e5924a97a41edfb0cb2c43e581669ca5"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_keepsPlayableCardsWithActionTextOrMedia",
+        "result": "FAILURE",
+        "durationMs": 4,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_keepsPlayableCardsWithActionTextOrMedia",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_keepsPlayableCardsWithActionTextOrMedia",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/screen/EffectivePodScreenTest.java",
+        "sha256": "ed12cd8783c670488157a3c32c70eb41b41191e8e9f5162de42bd507f2a8be80"
+      }
+    },
+    {
+      "legacyId": "LEG-TIMELINE-001",
+      "baselineTest": "com.infini.tv.player.TimelinePlannerTest#build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+      "candidateTest": "com.infini.tv.core.timeline.TimelinePlannerTest#build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+      "sourceSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+      "featureId": "FEAT-TV-TIMELINE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimelinePlannerTest.log",
+          "sha256": "4d80bd1fa932883f96640928c434de53e44ab71e4e9590896a6f69bd66ebfda8"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+        "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+      }
+    },
+    {
+      "legacyId": "LEG-TIMELINE-002",
+      "baselineTest": "com.infini.tv.player.TimelinePlannerTest#build_placesHydrateAfterLongestMaterializedTrainingScreen",
+      "candidateTest": "com.infini.tv.core.timeline.TimelinePlannerTest#build_placesHydrateAfterLongestMaterializedTrainingScreen",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+      "sourceSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+      "featureId": "FEAT-TV-TIMELINE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimelinePlannerTest.log",
+          "sha256": "4d80bd1fa932883f96640928c434de53e44ab71e4e9590896a6f69bd66ebfda8"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_placesHydrateAfterLongestMaterializedTrainingScreen",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_placesHydrateAfterLongestMaterializedTrainingScreen",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_placesHydrateAfterLongestMaterializedTrainingScreen",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+        "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+      }
+    },
+    {
+      "legacyId": "LEG-TIMELINE-003",
+      "baselineTest": "com.infini.tv.player.TimelinePlannerTest#build_usesPodEndingSecondsInsteadOfCourseDefault",
+      "candidateTest": "com.infini.tv.core.timeline.TimelinePlannerTest#build_usesPodEndingSecondsInsteadOfCourseDefault",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+      "sourceSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+      "featureId": "FEAT-TV-TIMELINE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimelinePlannerTest.log",
+          "sha256": "4d80bd1fa932883f96640928c434de53e44ab71e4e9590896a6f69bd66ebfda8"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_usesPodEndingSecondsInsteadOfCourseDefault",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_usesPodEndingSecondsInsteadOfCourseDefault",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_usesPodEndingSecondsInsteadOfCourseDefault",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+        "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+      }
+    },
+    {
+      "legacyId": "LEG-TIMELINE-004",
+      "baselineTest": "com.infini.tv.player.TimelinePlannerTest#build_fallsBackToCourseDefaultForLegacyPod",
+      "candidateTest": "com.infini.tv.core.timeline.TimelinePlannerTest#build_fallsBackToCourseDefaultForLegacyPod",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+      "sourceSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+      "featureId": "FEAT-TV-TIMELINE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimelinePlannerTest.log",
+          "sha256": "4d80bd1fa932883f96640928c434de53e44ab71e4e9590896a6f69bd66ebfda8"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_fallsBackToCourseDefaultForLegacyPod",
+        "result": "FAILURE",
+        "durationMs": 3,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_fallsBackToCourseDefaultForLegacyPod",
+        "result": "SUCCESS",
+        "durationMs": 9,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_fallsBackToCourseDefaultForLegacyPod",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+        "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+      }
+    },
+    {
+      "legacyId": "LEG-TIMELINE-005",
+      "baselineTest": "com.infini.tv.player.TimelinePlannerTest#build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+      "candidateTest": "com.infini.tv.core.timeline.TimelinePlannerTest#build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+      "sourceSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+      "featureId": "FEAT-TV-TIMELINE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimelinePlannerTest.log",
+          "sha256": "4d80bd1fa932883f96640928c434de53e44ab71e4e9590896a6f69bd66ebfda8"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+        "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+      }
+    },
+    {
+      "legacyId": "LEG-TIMELINE-006",
+      "baselineTest": "com.infini.tv.player.TimelinePlannerTest#build_switchPodDisplaysSetRestAsSwitch",
+      "candidateTest": "com.infini.tv.core.timeline.TimelinePlannerTest#build_switchPodDisplaysSetRestAsSwitch",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+      "sourceSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+      "featureId": "FEAT-TV-TIMELINE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimelinePlannerTest.log",
+          "sha256": "4d80bd1fa932883f96640928c434de53e44ab71e4e9590896a6f69bd66ebfda8"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchPodDisplaysSetRestAsSwitch",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchPodDisplaysSetRestAsSwitch",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchPodDisplaysSetRestAsSwitch",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+        "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-001",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-002",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-003",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-004",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-005",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-006",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-PROGRESS-007",
+      "baselineTest": "com.infini.tv.util.TrainingProgressCalculatorTest#buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+      "candidateTest": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest#buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+      "sourceSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingProgressCalculatorTest.log",
+          "sha256": "28f50ff0e71a89e2014465a82c6468c42d8583301bd9e2ad9017471ee91246a4"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+        "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+      }
+    },
+    {
+      "legacyId": "LEG-LAYOUT-001",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+      "candidateTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+      "sourceSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+      "featureId": "FEAT-TV-LAYOUT",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingLayoutCalculatorTest.log",
+          "sha256": "5b07d30dfd791c72bfca3fe795f93a396e7599d508d7c42c351e2fc94dd4620e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+        "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+      }
+    },
+    {
+      "legacyId": "LEG-LAYOUT-002",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+      "candidateTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+      "sourceSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+      "featureId": "FEAT-TV-LAYOUT",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingLayoutCalculatorTest.log",
+          "sha256": "5b07d30dfd791c72bfca3fe795f93a396e7599d508d7c42c351e2fc94dd4620e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+        "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+      }
+    },
+    {
+      "legacyId": "LEG-LAYOUT-003",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+      "candidateTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+      "sourceSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+      "featureId": "FEAT-TV-LAYOUT",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingLayoutCalculatorTest.log",
+          "sha256": "5b07d30dfd791c72bfca3fe795f93a396e7599d508d7c42c351e2fc94dd4620e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+        "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+      }
+    },
+    {
+      "legacyId": "LEG-LAYOUT-004",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#calculateRowHeights_scalesMixedRowsToFitViewport",
+      "candidateTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#calculateRowHeights_scalesMixedRowsToFitViewport",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+      "sourceSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+      "featureId": "FEAT-TV-LAYOUT",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingLayoutCalculatorTest.log",
+          "sha256": "5b07d30dfd791c72bfca3fe795f93a396e7599d508d7c42c351e2fc94dd4620e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowHeights_scalesMixedRowsToFitViewport",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowHeights_scalesMixedRowsToFitViewport",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowHeights_scalesMixedRowsToFitViewport",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+        "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+      }
+    },
+    {
+      "legacyId": "LEG-LAYOUT-005",
+      "baselineTest": "com.infini.tv.util.TrainingLayoutCalculatorTest#calculateRowGap_compactsDenseLayouts",
+      "candidateTest": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest#calculateRowGap_compactsDenseLayouts",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+      "sourceSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+      "featureId": "FEAT-TV-LAYOUT",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TrainingLayoutCalculatorTest.log",
+          "sha256": "5b07d30dfd791c72bfca3fe795f93a396e7599d508d7c42c351e2fc94dd4620e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowGap_compactsDenseLayouts",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowGap_compactsDenseLayouts",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowGap_compactsDenseLayouts",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+        "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+      }
+    },
+    {
+      "legacyId": "LEG-FORMAT-001",
+      "baselineTest": "com.infini.tv.util.TimeDisplayFormatterTest#formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+      "candidateTest": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest#formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TimeDisplayFormatterTest.java",
+      "sourceSha256": "d40ecdd6251d931c484ad602b7579160749dc37345ef028bd383572e9621fc82",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimeDisplayFormatterTest.log",
+          "sha256": "0473cf8074368a16a15633cbc0453d30c2e4fb5804a6ff3ec8baab922da3f5fb"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/format/TimeDisplayFormatterTest.java",
+        "sha256": "a4ab675a63df414357b565288a39ca1cd971871e2d37a7fe67bf2459ecaf2312"
+      }
+    },
+    {
+      "legacyId": "LEG-FORMAT-002",
+      "baselineTest": "com.infini.tv.util.TimeDisplayFormatterTest#formatCountdownSeconds_formatsMinuteBoundaries",
+      "candidateTest": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest#formatCountdownSeconds_formatsMinuteBoundaries",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TimeDisplayFormatterTest.java",
+      "sourceSha256": "d40ecdd6251d931c484ad602b7579160749dc37345ef028bd383572e9621fc82",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimeDisplayFormatterTest.log",
+          "sha256": "0473cf8074368a16a15633cbc0453d30c2e4fb5804a6ff3ec8baab922da3f5fb"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_formatsMinuteBoundaries",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_formatsMinuteBoundaries",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_formatsMinuteBoundaries",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/format/TimeDisplayFormatterTest.java",
+        "sha256": "a4ab675a63df414357b565288a39ca1cd971871e2d37a7fe67bf2459ecaf2312"
+      }
+    },
+    {
+      "legacyId": "LEG-FORMAT-003",
+      "baselineTest": "com.infini.tv.util.TimeDisplayFormatterTest#formatClockCountdown_usesStableMinuteSecondWidth",
+      "candidateTest": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest#formatClockCountdown_usesStableMinuteSecondWidth",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/TimeDisplayFormatterTest.java",
+      "sourceSha256": "d40ecdd6251d931c484ad602b7579160749dc37345ef028bd383572e9621fc82",
+      "featureId": "FEAT-TV-PROGRESS",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TimeDisplayFormatterTest.log",
+          "sha256": "0473cf8074368a16a15633cbc0453d30c2e4fb5804a6ff3ec8baab922da3f5fb"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatClockCountdown_usesStableMinuteSecondWidth",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatClockCountdown_usesStableMinuteSecondWidth",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatClockCountdown_usesStableMinuteSecondWidth",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/format/TimeDisplayFormatterTest.java",
+        "sha256": "a4ab675a63df414357b565288a39ca1cd971871e2d37a7fe67bf2459ecaf2312"
+      }
+    },
+    {
+      "legacyId": "LEG-LOCALVIDEO-001",
+      "baselineTest": "com.infini.tv.util.LocalVideoPlaybackPolicyTest#rejectsRemoteAndMissingMedia",
+      "candidateTest": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest#rejectsRemoteAndMissingMedia",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/LocalVideoPlaybackPolicyTest.java",
+      "sourceSha256": "efa708d67c8ba0ce8be1b88479b09b7d7f5890857b5ec44250e5d2f54a90f772",
+      "featureId": "FEAT-TV-PLAYER",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/LocalVideoPlaybackPolicyTest.log",
+          "sha256": "20e77de89294812e22e91cd68970f9cb9e92b141f5fad76b0f7cc6d4444e368f"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "rejectsRemoteAndMissingMedia",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "rejectsRemoteAndMissingMedia",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "rejectsRemoteAndMissingMedia",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/LocalVideoPlaybackPolicyTest.java",
+        "sha256": "b3d8a4c57e24994f40f99b0c5b0369659f8f6838ee5bb04d004b804bb3031c9d"
+      }
+    },
+    {
+      "legacyId": "LEG-LOCALVIDEO-002",
+      "baselineTest": "com.infini.tv.util.LocalVideoPlaybackPolicyTest#acceptsReadableLocalMedia",
+      "candidateTest": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest#acceptsReadableLocalMedia",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/LocalVideoPlaybackPolicyTest.java",
+      "sourceSha256": "efa708d67c8ba0ce8be1b88479b09b7d7f5890857b5ec44250e5d2f54a90f772",
+      "featureId": "FEAT-TV-PLAYER",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/LocalVideoPlaybackPolicyTest.log",
+          "sha256": "20e77de89294812e22e91cd68970f9cb9e92b141f5fad76b0f7cc6d4444e368f"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "acceptsReadableLocalMedia",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "acceptsReadableLocalMedia",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "acceptsReadableLocalMedia",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/LocalVideoPlaybackPolicyTest.java",
+        "sha256": "b3d8a4c57e24994f40f99b0c5b0369659f8f6838ee5bb04d004b804bb3031c9d"
+      }
+    },
+    {
+      "legacyId": "LEG-MEDIAPOLICY-001",
+      "baselineTest": "com.infini.tv.util.ScreenMediaResourcePolicyTest#infoScreensUseMetadataOnly",
+      "candidateTest": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest#infoScreensUseMetadataOnly",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/ScreenMediaResourcePolicyTest.java",
+      "sourceSha256": "7fe54adee61b9692ff1e899b3b5c94feae82e319e9f43579ce441ac54c70a93b",
+      "featureId": "FEAT-TV-SCREEN",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/ScreenMediaResourcePolicyTest.log",
+          "sha256": "c514601fd65cc7d9f18075ab74163ace0ea70fc2e17e259f18b3db54fba9fd52"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "infoScreensUseMetadataOnly",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "infoScreensUseMetadataOnly",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "infoScreensUseMetadataOnly",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/ScreenMediaResourcePolicyTest.java",
+        "sha256": "87aa40b8ab743a319c0bba6bf8d89b8495c1796b1dc2fed6328ffe8f90cd69f5"
+      }
+    },
+    {
+      "legacyId": "LEG-MEDIAPOLICY-002",
+      "baselineTest": "com.infini.tv.util.ScreenMediaResourcePolicyTest#videoScreensRequireCachedMedia",
+      "candidateTest": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest#videoScreensRequireCachedMedia",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/util/ScreenMediaResourcePolicyTest.java",
+      "sourceSha256": "7fe54adee61b9692ff1e899b3b5c94feae82e319e9f43579ce441ac54c70a93b",
+      "featureId": "FEAT-TV-SCREEN",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/ScreenMediaResourcePolicyTest.log",
+          "sha256": "c514601fd65cc7d9f18075ab74163ace0ea70fc2e17e259f18b3db54fba9fd52"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "videoScreensRequireCachedMedia",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "videoScreensRequireCachedMedia",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "videoScreensRequireCachedMedia",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/ScreenMediaResourcePolicyTest.java",
+        "sha256": "87aa40b8ab743a319c0bba6bf8d89b8495c1796b1dc2fed6328ffe8f90cd69f5"
+      }
+    },
+    {
+      "legacyId": "LEG-REDUCER-001",
+      "baselineTest": "com.infini.tv.mvi.TvReducerTest#reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+      "candidateTest": "com.infini.tv.core.presentation.TvReducerTest#reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/mvi/TvReducerTest.java",
+      "sourceSha256": "2c5f6ab8976fa9a9118042007b488dccd0908a4ed58d6b5b57e3fc4e92331799",
+      "featureId": "FEAT-TV-SESSION",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TvReducerTest.log",
+          "sha256": "b747b4da86a819e4c9695ab7afe5ff850f92caaa61db47aa567821a7138a722e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/presentation/TvReducerTest.java",
+        "sha256": "b1319c59f86ebadf80c9a8cb28d20f7d14452f358ad307918feff8556ba5335c"
+      }
+    },
+    {
+      "legacyId": "LEG-REDUCER-002",
+      "baselineTest": "com.infini.tv.mvi.TvReducerTest#reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+      "candidateTest": "com.infini.tv.core.presentation.TvReducerTest#reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/mvi/TvReducerTest.java",
+      "sourceSha256": "2c5f6ab8976fa9a9118042007b488dccd0908a4ed58d6b5b57e3fc4e92331799",
+      "featureId": "FEAT-TV-SESSION",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TvReducerTest.log",
+          "sha256": "b747b4da86a819e4c9695ab7afe5ff850f92caaa61db47aa567821a7138a722e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/presentation/TvReducerTest.java",
+        "sha256": "b1319c59f86ebadf80c9a8cb28d20f7d14452f358ad307918feff8556ba5335c"
+      }
+    },
+    {
+      "legacyId": "LEG-REDUCER-003",
+      "baselineTest": "com.infini.tv.mvi.TvReducerTest#reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+      "candidateTest": "com.infini.tv.core.presentation.TvReducerTest#reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/mvi/TvReducerTest.java",
+      "sourceSha256": "2c5f6ab8976fa9a9118042007b488dccd0908a4ed58d6b5b57e3fc4e92331799",
+      "featureId": "FEAT-TV-SESSION",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/TvReducerTest.log",
+          "sha256": "b747b4da86a819e4c9695ab7afe5ff850f92caaa61db47aa567821a7138a722e"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/presentation/TvReducerTest.java",
+        "sha256": "b1319c59f86ebadf80c9a8cb28d20f7d14452f358ad307918feff8556ba5335c"
+      }
+    },
+    {
+      "legacyId": "LEG-FALLBACK-001",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#shouldUseBackup_respectsFailureThresholdBoundary",
+      "candidateTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#shouldUseBackup_respectsFailureThresholdBoundary",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+      "sourceSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+      "featureId": "FEAT-TV-HTTP",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/ConnectionFallbackPolicyTest.log",
+          "sha256": "0132ff66cf309bd9fc07bd21e1611e2c923027ef5b01bcb67171d9b21ffe385f"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "shouldUseBackup_respectsFailureThresholdBoundary",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "shouldUseBackup_respectsFailureThresholdBoundary",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "shouldUseBackup_respectsFailureThresholdBoundary",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicyTest.java",
+        "sha256": "7006eae01a23ef8f4b108406e8d9cc4eba77c987267358d09d5233af7990de7a"
+      }
+    },
+    {
+      "legacyId": "LEG-FALLBACK-002",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+      "candidateTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+      "sourceSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+      "featureId": "FEAT-TV-HTTP",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/ConnectionFallbackPolicyTest.log",
+          "sha256": "0132ff66cf309bd9fc07bd21e1611e2c923027ef5b01bcb67171d9b21ffe385f"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+        "result": "SUCCESS",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicyTest.java",
+        "sha256": "7006eae01a23ef8f4b108406e8d9cc4eba77c987267358d09d5233af7990de7a"
+      }
+    },
+    {
+      "legacyId": "LEG-FALLBACK-003",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+      "candidateTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+      "sourceSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+      "featureId": "FEAT-TV-HTTP",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/ConnectionFallbackPolicyTest.log",
+          "sha256": "0132ff66cf309bd9fc07bd21e1611e2c923027ef5b01bcb67171d9b21ffe385f"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicyTest.java",
+        "sha256": "7006eae01a23ef8f4b108406e8d9cc4eba77c987267358d09d5233af7990de7a"
+      }
+    },
+    {
+      "legacyId": "LEG-FALLBACK-004",
+      "baselineTest": "com.infini.tv.repository.ConnectionFallbackPolicyTest#brokerUris_addsMqttBackupOnlyWhenRequested",
+      "candidateTest": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest#brokerUris_addsMqttBackupOnlyWhenRequested",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+      "sourceSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+      "featureId": "FEAT-TV-HTTP",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/ConnectionFallbackPolicyTest.log",
+          "sha256": "0132ff66cf309bd9fc07bd21e1611e2c923027ef5b01bcb67171d9b21ffe385f"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "brokerUris_addsMqttBackupOnlyWhenRequested",
+        "result": "FAILURE",
+        "durationMs": 2,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "brokerUris_addsMqttBackupOnlyWhenRequested",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "brokerUris_addsMqttBackupOnlyWhenRequested",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicyTest.java",
+        "sha256": "7006eae01a23ef8f4b108406e8d9cc4eba77c987267358d09d5233af7990de7a"
+      }
+    },
+    {
+      "legacyId": "LEG-RETRY-001",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRetryPolicyTest#isRetryableStatus_onlyAllowsTemporaryFailures",
+      "candidateTest": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest#isRetryableStatus_onlyAllowsTemporaryFailures",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRetryPolicyTest.java",
+      "sourceSha256": "1e47a3b6463e5d319f48cc0f33f7f8ccd9a15cba4d2fc28a1f0f7aabdc9cc3d9",
+      "featureId": "FEAT-TV-CACHE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/MediaDownloadRetryPolicyTest.log",
+          "sha256": "ca940f578e8c856f161ec86579192cd4c76a450dd91ece0d927fad5a0a1c6533"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "isRetryableStatus_onlyAllowsTemporaryFailures",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "isRetryableStatus_onlyAllowsTemporaryFailures",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "isRetryableStatus_onlyAllowsTemporaryFailures",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/MediaDownloadRetryPolicyTest.java",
+        "sha256": "9ac038a58573fb028fa0e7be82aa5da0f434fe1ff504507c2efd98d3e288d327"
+      }
+    },
+    {
+      "legacyId": "LEG-RETRY-002",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRetryPolicyTest#delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+      "candidateTest": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest#delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRetryPolicyTest.java",
+      "sourceSha256": "1e47a3b6463e5d319f48cc0f33f7f8ccd9a15cba4d2fc28a1f0f7aabdc9cc3d9",
+      "featureId": "FEAT-TV-CACHE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/MediaDownloadRetryPolicyTest.log",
+          "sha256": "ca940f578e8c856f161ec86579192cd4c76a450dd91ece0d927fad5a0a1c6533"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/MediaDownloadRetryPolicyTest.java",
+        "sha256": "9ac038a58573fb028fa0e7be82aa5da0f434fe1ff504507c2efd98d3e288d327"
+      }
+    },
+    {
+      "legacyId": "LEG-MEDIAHEADERS-001",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRequestHeadersTest#create_includesStableTvMediaIdentity",
+      "candidateTest": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest#create_includesStableTvMediaIdentity",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRequestHeadersTest.java",
+      "sourceSha256": "5eef100079757a746209934bf8835661a26ffa808c95a9f2101a9faf0035d349",
+      "featureId": "FEAT-TV-CACHE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/MediaDownloadRequestHeadersTest.log",
+          "sha256": "ca940f578e8c856f161ec86579192cd4c76a450dd91ece0d927fad5a0a1c6533"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_includesStableTvMediaIdentity",
+        "result": "FAILURE",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_includesStableTvMediaIdentity",
+        "result": "SUCCESS",
+        "durationMs": 1,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_includesStableTvMediaIdentity",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/http/MediaDownloadRequestHeadersTest.java",
+        "sha256": "527f82adf7c2415b94133abd21dfd9a27e723c42fd2d9d92db51c5d7c38639b0"
+      }
+    },
+    {
+      "legacyId": "LEG-MEDIAHEADERS-002",
+      "baselineTest": "com.infini.tv.repository.MediaDownloadRequestHeadersTest#create_omitsUnknownOptionalIdentity",
+      "candidateTest": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest#create_omitsUnknownOptionalIdentity",
+      "sourcePath": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRequestHeadersTest.java",
+      "sourceSha256": "5eef100079757a746209934bf8835661a26ffa808c95a9f2101a9faf0035d349",
+      "featureId": "FEAT-TV-CACHE",
+      "classification": "legacy-method-paired-characterization",
+      "featureComplete": false,
+      "baseline": {
+        "result": "passed",
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/MediaDownloadRequestHeadersTest.log",
+          "sha256": "ca940f578e8c856f161ec86579192cd4c76a450dd91ece0d927fad5a0a1c6533"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/baseline/run.json",
+          "sha256": "e3b76a84f2587a68f1651c54f377e99b9c6d0a1051b560271bf81ec6be7a0405"
+        },
+        "observation": "Original JUnitCore class run: every enumerated method passed; no per-method duration was captured."
+      },
+      "red": {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_omitsUnknownOptionalIdentity",
+        "result": "FAILURE",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+          "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/run.json",
+          "sha256": "508af50ad5377603cb42f6733729cf13e5569d88daa18c549c33b4c66e35f847"
+        }
+      },
+      "green": {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_omitsUnknownOptionalIdentity",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/reports/verification/tests.json",
+          "sha256": "3739e8378f890b6ab64ff2f0b25947300b55dd4b6bbe7b1256a48a379000bff1"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/green/run.json",
+          "sha256": "d89ab8734b915dac3bd3e6d7772baee0c76b5f969e72681b9a1fb2befede0fcb"
+        }
+      },
+      "candidate": {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_omitsUnknownOptionalIdentity",
+        "result": "SUCCESS",
+        "durationMs": 0,
+        "report": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/reports/verification/tests.json",
+          "sha256": "b12c2c11d86cc7dae969cdb1b75331978075c63bda501393a0672bb3d068b794"
+        },
+        "run": {
+          "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/refactor-2/run.json",
+          "sha256": "fd770a5b618f171b18b223951eb6d55908f2720629b27ad22107f021162ac6aa"
+        }
+      },
+      "candidateSource": {
+        "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/http/MediaDownloadRequestHeadersTest.java",
+        "sha256": "527f82adf7c2415b94133abd21dfd9a27e723c42fd2d9d92db51c5d7c38639b0"
+      }
+    }
+  ]
+}

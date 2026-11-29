@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "count": 32,
+  "cases": [
+    {
+      "id": "DART_MODEL_001",
+      "candidateTest": "DART_MODEL_001 runtimeConstructorsPreservePayloadAndListIdentity",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-characterization",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_MODEL_002",
+      "candidateTest": "DART_MODEL_002 rotationBlankCheckRetainsJavaWhitespaceSemantics",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_MODEL_003",
+      "candidateTest": "DART_MODEL_003 cardTargetTrimsControlsButRetainsUnicodeWhitespace",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_MODEL_004",
+      "candidateTest": "DART_MODEL_004 scheduleDisplayUsesLegacyTrimForEveryField",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_SCREEN_001",
+      "candidateTest": "DART_SCREEN_001 playableTextKeepsNbspAndRejectsNulInEachIdentityField",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-SCREEN",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TEXT_001",
+      "candidateTest": "DART_TEXT_001 trimRemovesOnlyLegacyBoundaryCodeUnits",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TEXT_002",
+      "candidateTest": "DART_TEXT_002 trimRetainsUnicodeWhitespaceAndSurrogatePairs",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_001",
+      "candidateTest": "DART_TIMELINE_001 singleCardSwitchRetainsLegacyDurationMismatch",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_002",
+      "candidateTest": "DART_TIMELINE_002 waterfallSwitchKeepsPairTimingsAndWaterfallDuration",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_003",
+      "candidateTest": "DART_TIMELINE_003 plannerKeepsStableOrderForZeroDurationTies",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_004",
+      "candidateTest": "DART_TIMELINE_004 legacyTimelineDisplayResourcesRetainLiteralValues",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_005",
+      "candidateTest": "DART_TIMELINE_005 plannerSkipsNullSetsWhenThereAreNoCards",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_006",
+      "candidateTest": "DART_TIMELINE_006 plannerRejectsNullGroupIdInsteadOfMatchingOrSkipping",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_007",
+      "candidateTest": "DART_TIMELINE_007 progressUsesLegacyWhitespaceForPlayableCards",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "dart-parity-boundary",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "DART_TIMELINE_008",
+      "candidateTest": "DART_TIMELINE_008 widerIntegerTotalsDoNotReplicateJavaInt32Overflow",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "baselineTest": null,
+      "classification": "approved-migration-difference",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_MODEL_001",
+      "candidateTest": "G1_MODEL_001 metadataDefaultsOnlyMissingOrBlankRotation",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.course.model.ModelBoundaryTest#G1_MODEL_001_metadataDefaultsOnlyMissingOrBlankRotation",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_MODEL_002",
+      "candidateTest": "G1_MODEL_002 podExplicitZeroAndUnknownEndingDoNotUseFallback",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.course.model.ModelBoundaryTest#G1_MODEL_002_podExplicitZeroAndUnknownEndingDoNotUseFallback",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_MODEL_003",
+      "candidateTest": "G1_MODEL_003 scheduleDisplayNullNormalizationAndTrimming",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.course.model.ModelBoundaryTest#G1_MODEL_003_scheduleDisplayNullNormalizationAndTrimming",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_SCREEN_001",
+      "candidateTest": "G1_SCREEN_001 nullSourcesAreEmptyAndIdentityFieldsArePreserved",
+      "candidateSource": "packages/tv_core/test/course/effective_pod_screen_test.dart",
+      "baselineTest": "com.infini.tv.core.course.screen.ScreenBoundaryTest#G1_SCREEN_001_nullSourcesAreEmptyAndIdentityFieldsArePreserved",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-SCREEN",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_001",
+      "candidateTest": "G1_TIMELINE_001 nullAndEmptyCoursesHaveNoProgress",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_001_nullAndEmptyCoursesHaveNoProgress",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_002",
+      "candidateTest": "G1_TIMELINE_002 regularGridCountsLoopsNotCardsAndFreezesAtRest",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_002_regularGridCountsLoopsNotCardsAndFreezesAtRest",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_003",
+      "candidateTest": "G1_TIMELINE_003 switchMultipleSetsAndLoopsKeepIndependentPauses",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_003_switchMultipleSetsAndLoopsKeepIndependentPauses",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_004",
+      "candidateTest": "G1_TIMELINE_004 screenWithMostWorkSegmentsWinsNotLongestDuration",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_004_screenWithMostWorkSegmentsWinsNotLongestDuration",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_005",
+      "candidateTest": "G1_TIMELINE_005 missingGroupsAndScreensDoNotInventWork",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_005_missingGroupsAndScreensDoNotInventWork",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_006",
+      "candidateTest": "G1_TIMELINE_006 blankCardsAndEmptySetListsStayEmpty",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_006_blankCardsAndEmptySetListsStayEmpty",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_007",
+      "candidateTest": "G1_TIMELINE_007 zeroWorkStillPreservesRealRestAndEnding",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_007_zeroWorkStillPreservesRealRestAndEnding",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_008",
+      "candidateTest": "G1_TIMELINE_008 cardFilterAcceptsIdNameOrMediaIndependently",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_008_cardFilterAcceptsIdNameOrMediaIndependently",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-PROGRESS",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_009",
+      "candidateTest": "G1_TIMELINE_009 switchPairBoundariesAndInvalidRoundClamp",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_009_switchPairBoundariesAndInvalidRoundClamp",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-SWITCH",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_010",
+      "candidateTest": "G1_TIMELINE_010 legacyPlannerTitlesAndEndingKindsRemainDisplayText",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_010_legacyPlannerTitlesAndEndingKindsRemainDisplayText",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_011",
+      "candidateTest": "G1_TIMELINE_011 plannerSkipsMissingLinkedGroupsAndMissingPhysicalScreen",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_011_plannerSkipsMissingLinkedGroupsAndMissingPhysicalScreen",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_012",
+      "candidateTest": "G1_TIMELINE_012 plannerSameActionDoesNotEmitMoveStation",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_012_plannerSameActionDoesNotEmitMoveStation",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-TIMELINE",
+      "featureComplete": false
+    },
+    {
+      "id": "G1_TIMELINE_013",
+      "candidateTest": "G1_TIMELINE_013 zeroSwitchRestsAndFallbackLoopDoNotAddTransitions",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "baselineTest": "com.infini.tv.core.timeline.TimelineBoundaryTest#G1_TIMELINE_013_zeroSwitchRestsAndFallbackLoopDoNotAddTransitions",
+      "classification": "native-boundary-paired-characterization",
+      "featureId": "FEAT-TV-SWITCH",
+      "featureComplete": false
+    }
+  ]
+}

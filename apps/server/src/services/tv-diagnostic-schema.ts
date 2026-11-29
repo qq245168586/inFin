@@ -6,6 +6,7 @@ export const DIAGNOSTIC_TYPES = new Set([
   "PLAYBACK_ERROR", "NETWORK_ERROR", "API_ERROR", "DOWNLOAD_ERROR", "CRASH", "MQTT_ERROR"
 ]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const FLUTTER_EVENT_ID = /^[a-f0-9]{64}$/;
 const CONTEXT_FIELDS = new Set([
   "courseId", "scheduleId", "sessionId", "sessionVersion", "playbackState", "component",
   "endpoint", "method", "httpStatus", "mediaFile", "cardId", "station", "what", "extra",
@@ -78,27 +79,34 @@ export function authenticateDiagnosticDevice(
 }
 
 /** Validates a retry-stable identifier without ever trusting a client filename. */
-export function validateDiagnosticLogId(value: unknown): string {
-  if (typeof value !== "string" || !UUID.test(value)) {
-    throw new DiagnosticError(400, "INVALID_LOG_ID", "A UUID log id is required.");
+export function validateDiagnosticLogId(value: unknown, source: DiagnosticIdentity["source"] = "tv"): string {
+  if (typeof value !== "string" || !(UUID.test(value) || (source === "tv" && FLUTTER_EVENT_ID.test(value)))) {
+    throw new DiagnosticError(400, "INVALID_LOG_ID", "Invalid diagnostic log id.");
   }
   return value.toLowerCase();
 }
 
 /** Parses the small JSONL upload into a strict, sanitized event whitelist. */
-export function parseDiagnosticEvents(buffer: Buffer) {
+export function parseDiagnosticEvents(buffer: Buffer, logId = "") {
   if (!buffer.length || buffer.length > MAX_DIAGNOSTIC_BYTES) {
     throw new DiagnosticError(buffer.length ? 413 : 400, "INVALID_LOG_SIZE", "Empty or oversized log file.");
   }
   const lines = buffer.toString("utf8").trim().split(/\r?\n/);
   if (lines.length > 50) throw new DiagnosticError(413, "TOO_MANY_EVENTS", "At most 50 events per file.");
+  // Flutter writes one event per spool file, using the same digest for the event and upload.
+  const flutter = FLUTTER_EVENT_ID.test(logId);
+  if (flutter && lines.length !== 1) {
+    throw new DiagnosticError(400, "INVALID_LOG_EVENT", "Expected one Flutter event per log.");
+  }
   try {
     return lines.map((line) => {
       const event = JSON.parse(line);
-      if (!event || typeof event !== "object" || !UUID.test(event.id || "")
-          || typeof event.occurredAt !== "string"
-          || !/^\d{4}-\d\d-\d\dT.*Z$/.test(event.occurredAt)
-          || !Number.isFinite(Date.parse(event.occurredAt))
+      const occurredAt = flutter ? event?.time : event?.occurredAt;
+      if (!event || typeof event !== "object" || typeof event.id !== "string"
+          || !(flutter ? event.id === logId : UUID.test(event.id))
+          || typeof occurredAt !== "string"
+          || !/^\d{4}-\d\d-\d\dT.*Z$/.test(occurredAt)
+          || !Number.isFinite(Date.parse(occurredAt))
           || !DIAGNOSTIC_TYPES.has(event.type)
           || typeof event.code !== "string" || !/^[A-Za-z0-9_.:-]{1,80}$/.test(event.code)
           || typeof event.message !== "string" || !event.message.trim()) {
@@ -113,7 +121,7 @@ export function parseDiagnosticEvents(buffer: Buffer) {
         }
       }
       return {
-        id: event.id.toLowerCase(), occurredAt: new Date(event.occurredAt).toISOString(),
+        id: event.id.toLowerCase(), occurredAt: new Date(occurredAt).toISOString(),
         type: event.type as string, code: event.code,
         message: redactDiagnosticText(event.message, 2048),
         stackTrace: redactDiagnosticText(typeof event.stackTrace === "string" ? event.stackTrace : "", 8192),

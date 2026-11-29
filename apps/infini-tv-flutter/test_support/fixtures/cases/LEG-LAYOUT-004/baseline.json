@@ -1,0 +1,41 @@
+{
+  "caseId": "LEG-LAYOUT-004",
+  "method": "calculateRowHeights_scalesMixedRowsToFitViewport",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingLayoutCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json",
+    "startLine": 31,
+    "endLine": 46,
+    "fileSha256": "3db2cbac70078ea8122eabe938d1502bc4d75daba4ec80639e10e9da03c20bd9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void calculateRowHeights_scalesMixedRowsToFitViewport() {\n    List<Integer> heights =\n        TrainingLayoutCalculator.calculateRowHeights(\n            Arrays.asList(1, 2, 1),\n            10,\n            500,\n            300,\n            180,\n            40,\n            100,\n            80,\n            72);\n\n    assertEquals(Arrays.asList(169, 102, 169), heights);\n  }",
+  "methodSha256": "fb212bc07922e175c2c8b00ee402fbbbb24ad4632cae6725cd62eba73b319944",
+  "inputSource": "@Test\n  public void calculateRowHeights_scalesMixedRowsToFitViewport() {\n    List<Integer> heights =\n        TrainingLayoutCalculator.calculateRowHeights(\n            Arrays.asList(1, 2, 1),\n            10,\n            500,\n            300,\n            180,\n            40,\n            100,\n            80,\n            72);\n\n    assertEquals(Arrays.asList(169, 102, 169), heights);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(Arrays.asList(169, 102, 169), heights)",
+      "argumentsSource": [
+        "Arrays.asList(169, 102, 169)",
+        "heights"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(169, 102, 169)",
+        "actualSource": "heights"
+      },
+      "line": 45
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingLayoutCalculatorTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

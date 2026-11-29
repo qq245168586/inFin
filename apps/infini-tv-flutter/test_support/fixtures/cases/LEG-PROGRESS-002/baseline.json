@@ -1,0 +1,58 @@
+{
+  "caseId": "LEG-PROGRESS-002",
+  "method": "getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json",
+    "startLine": 29,
+    "endLine": 35,
+    "fileSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void getFormalTrainingTotalSeconds_excludesHydrateBreaks() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    assertEquals(201, TrainingProgressCalculator.getFormalTrainingTotalSeconds(course));\n    assertEquals(209, TrainingProgressCalculator.getTrainingTotalSeconds(course));\n  }",
+  "methodSha256": "4955890b54891bca140c1c8f181a9cd971e25aab66e75fbc72fa7a0832838092",
+  "inputSource": "@Test\n  public void getFormalTrainingTotalSeconds_excludesHydrateBreaks() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    assertEquals(201, TrainingProgressCalculator.getFormalTrainingTotalSeconds(course));\n    assertEquals(209, TrainingProgressCalculator.getTrainingTotalSeconds(course));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(201, TrainingProgressCalculator.getFormalTrainingTotalSeconds(course))",
+      "argumentsSource": [
+        "201",
+        "TrainingProgressCalculator.getFormalTrainingTotalSeconds(course)"
+      ],
+      "semantics": {
+        "expectedSource": "201",
+        "actualSource": "TrainingProgressCalculator.getFormalTrainingTotalSeconds(course)"
+      },
+      "line": 33
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(209, TrainingProgressCalculator.getTrainingTotalSeconds(course))",
+      "argumentsSource": [
+        "209",
+        "TrainingProgressCalculator.getTrainingTotalSeconds(course)"
+      ],
+      "semantics": {
+        "expectedSource": "209",
+        "actualSource": "TrainingProgressCalculator.getTrainingTotalSeconds(course)"
+      },
+      "line": 34
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

@@ -1,0 +1,41 @@
+{
+  "caseId": "LEG-FALLBACK-002",
+  "method": "resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ConnectionFallbackPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/ConnectionFallbackPolicyTest.java.json",
+    "startLine": 23,
+    "endLine": 29,
+    "fileSha256": "61fa5e0836c73ea4098170bc9ce3cea3f049391f1b5cef2ab6e11c77635be6a6",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback() {\n    assertEquals(\n        Arrays.asList(API + \"/bundle.json\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, false));\n  }",
+  "methodSha256": "6a8820d018584989dd4bc07a92cc50eb72847703c679d81509978e444f78e135",
+  "inputSource": "@Test\n  public void resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback() {\n    assertEquals(\n        Arrays.asList(API + \"/bundle.json\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, false));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(API + \"/bundle.json\"),\n        ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, false))",
+      "argumentsSource": [
+        "Arrays.asList(API + \"/bundle.json\")",
+        "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, false)"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(API + \"/bundle.json\")",
+        "actualSource": "ConnectionFallbackPolicy.resolveMediaUrlCandidates(\n            \"bundle.json\", BASE, API, BACKUP, BACKUP_API, false)"
+      },
+      "line": 25
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ConnectionFallbackPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

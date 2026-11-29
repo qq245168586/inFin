@@ -1,0 +1,67 @@
+{
+  "caseId": "LEG-DIAGQUEUE-003",
+  "method": "outboxCapsFileCountAndDeletesOldestNotForeignFiles",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 63,
+    "endLine": 71,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void outboxCapsFileCountAndDeletesOldestNotForeignFiles() throws Exception {\n    File root = temp.newFolder(); DiagnosticOutbox queue = new DiagnosticOutbox(root, now::get);\n    File foreign = new File(root, \"video.mp4\"); Files.write(foreign.toPath(), new byte[] {1});\n    JSONObject oldest = event(); queue.save(oldest);\n    for (int i = 0; i < 140; i++) { now.incrementAndGet(); queue.save(event()); }\n    assertEquals(DiagnosticOutbox.MAX_FILES, queue.pending().size());\n    assertFalse(new File(root, oldest.getString(\"id\") + \".jsonl\").exists());\n    assertTrue(foreign.exists());\n  }",
+  "methodSha256": "db5aca2be2918a43a43f69265bb643eff55dfc9a6511dd8463bc874e5d780bc4",
+  "inputSource": "@Test public void outboxCapsFileCountAndDeletesOldestNotForeignFiles() throws Exception {\n    File root = temp.newFolder(); DiagnosticOutbox queue = new DiagnosticOutbox(root, now::get);\n    File foreign = new File(root, \"video.mp4\"); Files.write(foreign.toPath(), new byte[] {1});\n    JSONObject oldest = event(); queue.save(oldest);\n    for (int i = 0; i < 140; i++) { now.incrementAndGet(); queue.save(event()); }\n    assertEquals(DiagnosticOutbox.MAX_FILES, queue.pending().size());\n    assertFalse(new File(root, oldest.getString(\"id\") + \".jsonl\").exists());\n    assertTrue(foreign.exists());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(DiagnosticOutbox.MAX_FILES, queue.pending().size())",
+      "argumentsSource": [
+        "DiagnosticOutbox.MAX_FILES",
+        "queue.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "DiagnosticOutbox.MAX_FILES",
+        "actualSource": "queue.pending().size()"
+      },
+      "line": 68
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(new File(root, oldest.getString(\"id\") + \".jsonl\").exists())",
+      "argumentsSource": [
+        "new File(root, oldest.getString(\"id\") + \".jsonl\").exists()"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "new File(root, oldest.getString(\"id\") + \".jsonl\").exists()"
+      },
+      "line": 69
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(foreign.exists())",
+      "argumentsSource": [
+        "foreign.exists()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "foreign.exists()"
+      },
+      "line": 70
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "DiagnosticOutbox.MAX_FILES"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

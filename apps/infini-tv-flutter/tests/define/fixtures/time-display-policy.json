@@ -1,0 +1,9 @@
+{
+  "symbol": "TimeDisplayPolicy.clockFieldMinDigits",
+  "value": 2,
+  "unit": "digits",
+  "source": "apps/tv-android/app/src/main/java/com/infini/tv/util/TimeDisplayFormatter.java:formatCountdownSeconds and formatClockCountdown (%02d)",
+  "rationale": "Minimum two decimal digits for padded clock fields; a formatting requirement, not a screen, pair, retry or layout count. Width is a minimum, not truncation.",
+  "paddingCases": [{"input": "0", "expected": "00"}, {"input": "7", "expected": "07"}, {"input": "61", "expected": "61"}, {"input": "100", "expected": "100"}],
+  "testIds": ["LEG-FORMAT-002", "LEG-FORMAT-003"]
+}

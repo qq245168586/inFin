@@ -1,0 +1,96 @@
+{
+  "caseId": "LEG-REDUCER-002",
+  "method": "reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mvi/TvReducerTest.java",
+    "snapshot": "test_support/source-snapshots/TvReducerTest.java.json",
+    "startLine": 23,
+    "endLine": 34,
+    "fileSha256": "2c5f6ab8976fa9a9118042007b488dccd0908a4ed58d6b5b57e3fc4e92331799",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber() {\n    TvViewState state = TvReducer.reduce(TvViewState.initial(), new TvIntent.SelectScreen(3));\n\n    TvViewState reduced = TvReducer.reduce(state, new TvIntent.StartPlayback(\"schedule-1\", 42, true));\n\n    assertEquals(3, reduced.screenNumber);\n    assertEquals(TvSurface.PLAYBACK, reduced.surface);\n    assertEquals(TvPlaybackStatus.PREVIEW, reduced.playbackStatus);\n    assertEquals(\"schedule-1\", reduced.scheduleId);\n    assertEquals(42, reduced.courseId);\n  }",
+  "methodSha256": "1f0c6bf406913e59176609908e7ce11711d4ed81b2dd51d61f22d630b08ef390",
+  "inputSource": "@Test\n  public void reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber() {\n    TvViewState state = TvReducer.reduce(TvViewState.initial(), new TvIntent.SelectScreen(3));\n\n    TvViewState reduced = TvReducer.reduce(state, new TvIntent.StartPlayback(\"schedule-1\", 42, true));\n\n    assertEquals(3, reduced.screenNumber);\n    assertEquals(TvSurface.PLAYBACK, reduced.surface);\n    assertEquals(TvPlaybackStatus.PREVIEW, reduced.playbackStatus);\n    assertEquals(\"schedule-1\", reduced.scheduleId);\n    assertEquals(42, reduced.courseId);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(3, reduced.screenNumber)",
+      "argumentsSource": [
+        "3",
+        "reduced.screenNumber"
+      ],
+      "semantics": {
+        "expectedSource": "3",
+        "actualSource": "reduced.screenNumber"
+      },
+      "line": 29
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(TvSurface.PLAYBACK, reduced.surface)",
+      "argumentsSource": [
+        "TvSurface.PLAYBACK",
+        "reduced.surface"
+      ],
+      "semantics": {
+        "expectedSource": "TvSurface.PLAYBACK",
+        "actualSource": "reduced.surface"
+      },
+      "line": 30
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(TvPlaybackStatus.PREVIEW, reduced.playbackStatus)",
+      "argumentsSource": [
+        "TvPlaybackStatus.PREVIEW",
+        "reduced.playbackStatus"
+      ],
+      "semantics": {
+        "expectedSource": "TvPlaybackStatus.PREVIEW",
+        "actualSource": "reduced.playbackStatus"
+      },
+      "line": 31
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"schedule-1\", reduced.scheduleId)",
+      "argumentsSource": [
+        "\"schedule-1\"",
+        "reduced.scheduleId"
+      ],
+      "semantics": {
+        "expectedSource": "\"schedule-1\"",
+        "actualSource": "reduced.scheduleId"
+      },
+      "line": 32
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(42, reduced.courseId)",
+      "argumentsSource": [
+        "42",
+        "reduced.courseId"
+      ],
+      "semantics": {
+        "expectedSource": "42",
+        "actualSource": "reduced.courseId"
+      },
+      "line": 33
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvReducerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "TvSurface.PLAYBACK",
+    "TvPlaybackStatus.PREVIEW"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

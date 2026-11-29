@@ -1,10 +1,33 @@
 # Infini Code Map
 
-这个文档是 workspace 级别的代码地图，用来快速判断“某个需求应该改哪个仓库”。
+这个文档是公开单仓的代码地图，用来快速判断“某个需求应该改哪个应用或模块”。
 
 公开版本中以下项目直接位于同一个仓库内，不再使用 submodule。业务边界不变；脱敏、历史分支及部署配置限制见 [PUBLIC_EXPORT.md](PUBLIC_EXPORT.md)。
 
 需求进入开发前，先在 [requirements 工作区](requirements/README.md) 建立或更新对应文档，再根据本代码地图判断影响端。
+
+## Backend Migration Status
+
+[后端迁移需求](requirements/REQ-20261129-backend-microservices-mysql.md) 当前处于契约与离线演练阶段（P0/P1 部分实现），不是全业务 MySQL 已上线。下方 System Topology 保留现有 JSON/API/MQTT 业务边界；[七服务目标设计](architecture/backend-microservices-mysql.md) 及其独立 schema、事务 outbox、唯一发布者属于尚待实施的目标，不是新增生产进程清单。
+
+| 当前模块 | 职责与限制 |
+| --- | --- |
+| [兼容请求入口](../apps/server/src/interfaces/http/compat-request-handler.ts)、[JSON store](../apps/server/src/data/json-store/) | 正式业务请求与 JSON 数据权威来源。不能因存在影子查询就标为已换 MySQL repository。 |
+| [纯 APK 目录逻辑](../apps/server/src/domain/app-packages.ts)、[记录排序](../apps/server/src/utils/record-order.ts) | 列表过滤、序列化和排序共用，不持有数据库连接或文件写权限。 |
+| [APK 文件访问](../apps/server/src/services/app-package-path.ts)、[路径回归](../apps/server/tests/app-package-path.test.ts) | 防穿越、畸形编码、符号链接替换与已验证文件描述符边界；与目录影子查询分离。 |
+| [APK 影子模块](../apps/server/src/services/asset-catalog/)、[真库测试](../apps/server/tests/rehearsal/asset-catalog.test.ts) | 演练库两表 SELECT-only；畸形 URL 拒绝，无 DML/DDL 或两表以外的读取权限。异步 match/mismatch/unavailable 观察不替代原 JSON 响应。 |
+| [离线迁移工具](../apps/server/scripts/migration/) | 快照审计、精确逐项审批 manifest、历史引用/凭据保全、隔离导入/读回；台账绑定快照与审批。固定 `productionEligible: false`，不是生产迁移器。 |
+| [运行配置安全](../apps/server/src/config/runtime-secrets.ts)、[安全回归](../apps/server/tests/config-security.test.ts) | Basic 显式配置；seed 不使用缺失/占位凭据或覆盖既有会话；MQTT 必要凭据缺失/无效时失败关闭，匿名仅限显式回环测试。 |
+| [HTTP 契约](../apps/server/tests/contracts/)、[回放统计](../apps/server/scripts/contracts/replay-coverage.mjs)、[MQTT 测试](../apps/mqtt-client/tests/) | 客户端实际请求及协议基线；112/112 method/path 命中不等于完整业务、授权或事务覆盖。 |
+| [统一门禁](../tools/migration/verify-backend.sh)、[GitHub 工作流](../.github/workflows/backend.yml) | hosted 验证与 main-only JSON 制品/人工审批，无自动 CD、生产 secrets 或 self-hosted 作业；配置及首次 hosted 实测尚未完成。 |
+
+具体代码/测试证据与四项发布阻断见[阶段验收](architecture/backend-migration-acceptance-20261129.md)。root coverage 整轮 9/9 已通过；socket/TCP 配置适配已实现，hosted TCP 实测另行记录。线上仍依赖旧源码默认 Basic/MQTT 值，必须在服务器受保护配置内保留现有有效值；当前两个部署入口均失败关闭。目标模型及退出条件见[迁移设计](architecture/backend-mysql-migration.md)、[CI 配置](../tools/migration/github-actions.md)和[JSON 兼容交付](../tools/migration/backend-delivery.md)。用户已授权分阶段发布，当前阻断是工程门禁未满足，不是缺少停机授权。
+
+## Flutter TV
+
+[独立 Flutter 应用](../apps/infini-tv-flutter/) 已纳入单仓，不是原生 Android 的替换包。业务核心、runtime、播放编排与传输分别位于 `packages/tv_core`、`tv_runtime`、`tv_playback`、`tv_infrastructure`，平台桥接只执行本地播放和系统操作。API/MQTT 定义集中于 `contracts/tv_define.yaml`，通过生成器分发。
+
+入口：[应用需求](requirements/REQ-20261119-tv-flutter-application-integration.md)、[台账](requirements/REQ-20261119-tv-flutter-contract-feature-catalog.md)、[Dart 修订](requirements/REQ-20261119-tv-flutter-dart-shared-core.md)、[原始规范](requirements/REQ-20261119-tv-flutter-native-rebuild.md)、[应用代码地图](../apps/infini-tv-flutter/docs/CODEMAP.md)。全层 20/20 检查通过不等于 131 项全部验收；paired units 为 38/131，本轮真机 not-run。
 
 ## System Topology
 
@@ -45,6 +68,7 @@ flowchart LR
 - `src/interfaces/http/compat-request-handler.ts`：承载现有 REST API 和旧客户端协议兼容，请求兼容逻辑集中放在这里。
 - `src/data/json-file-store.ts`：JSON DB store public barrel，只 re-export 业务域 store。
 - `src/data/json-store/core.ts`：共享 JSON DB state、storage root、备份、normalize/derive/scope helper。
+- seed 仅在显式有效配置下创建，缺失/占位配置失败关闭；不以配置变更覆盖已有账号摘要或会话。离线导入不得直接加载有副作用的 core 入口。
 - `src/data/json-store/media-app-store.ts`：媒体文件和 TV app package 上传、登记、下载。
 - `src/services/media-thumbnails.ts`：动作视频服务端缩略图派生缓存，按 action/media 版本生成 JPG，不写入 DB。
 - `src/services/media-delivery.ts`：校验本地媒体路径、生成 immutable/ETag/Last-Modified 响应并在配置开启时通过 `X-Accel-Redirect` 把文件发送交给 Nginx；未开启时回退到 Node Range 流。
@@ -77,6 +101,7 @@ flowchart LR
 - Coach/Admin 调用 HTTP，由 mqtt-client 统一发布 MQTT。
 - MQTT 协议和 topic 保持简单，按场馆 namespace 隔离。
 - 适合集中记录指令日志，排查“指令是否发出”。
+- 必要 Broker 凭据与 HTTP 发布 token 缺失/无效时失败关闭；仅显式回环测试 Broker 允许匿名，HTTP 发布鉴权仍保留。这不是目标事务 outbox、租约或唯一发布者已实现的证明。
 
 ### `apps/admin-web`
 
@@ -202,9 +227,9 @@ TV APK 下载页：
 - API 和 Web 使用新 ECS 已有 IP SAN 证书，`tmy-certificate-renew.timer` 自动续期并验证/reload Nginx。
 - API Base 为 `https://114.215.185.184/infini`，MQTT 为 `wss://114.215.185.184/infini/mqtt`；TV 1.0.77 和所有 Web 重建到该地址。
 - `src/utils/public-resource-url.ts` 在 Server JSON/MQTT 输出边界转换资源链接，不修改数据库中的媒体记录。Web request/upload/SSE 使用统一 resolver，模拟器和 Course 共用独立的 `infini-course-web-auth` 登录缓存。
-- `tools/migration/workbench-deploy-web.sh`、`workbench-deploy-server.sh` 以实例 ID 发布，保存构建备份并检查健康状态；新机配置与回滚步骤见 `tools/migration/ecs-20261014/`。
+- `tools/migration/workbench-deploy-web.sh` 是独立 Web 发布入口；`workbench-deploy-server.sh --package-only` 仅构建验证后的 JSON 兼容制品。服务端无参数入口及内部 apply 草稿均已阻断，不会执行远程切换；CI 人工审批不是自动 CD。详见[交付说明](../tools/migration/backend-delivery.md)。
 - `1.0.35` 之前的 TV 包已清理。
-- 每个项目单独构建、单独提交、单独 push。
+- 公开仓库统一审查和提交；应用按模块构建，不再按旧私有子仓库分别 push。GitHub main/codex/** push 与 PR 到 main 运行 hosted 验证，仅 main 可打 runtime 制品/请求人工审批；hosted 实际通过及环境保护配置尚未验收，不自动推 tag 或部署。
 
 ## Requirement Maintenance
 

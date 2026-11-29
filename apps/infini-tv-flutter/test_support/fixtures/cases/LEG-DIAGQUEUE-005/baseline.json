@@ -1,0 +1,105 @@
+{
+  "caseId": "LEG-DIAGQUEUE-005",
+  "method": "uploadDeletesOnlyAcknowledgedFilesAndRetriesWithoutChangingId",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 84,
+    "endLine": 96,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void uploadDeletesOnlyAcknowledgedFilesAndRetriesWithoutChangingId() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    AtomicLong elapsed = new AtomicLong(1); AtomicInteger calls = new AtomicInteger();\n    String id = queue.read(queue.pending().get(0)).getString(\"id\");\n    DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> {\n      assertEquals(id, record.getString(\"id\")); assertEquals(\"credential\", token);\n      return calls.incrementAndGet() == 1 ? 503 : 201;\n    }, this::identity, () -> \"credential\", elapsed::get);\n    pump.tick(); assertEquals(1, queue.pending().size());\n    pump.tick(); assertEquals(1, calls.get());\n    elapsed.addAndGet(30_000); pump.tick();\n    assertEquals(2, calls.get()); assertTrue(queue.pending().isEmpty());\n  }",
+  "methodSha256": "a6fb3087655cb048d913af121c7c1f39167c5462614867b734aa055cf26c61e9",
+  "inputSource": "@Test public void uploadDeletesOnlyAcknowledgedFilesAndRetriesWithoutChangingId() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    AtomicLong elapsed = new AtomicLong(1); AtomicInteger calls = new AtomicInteger();\n    String id = queue.read(queue.pending().get(0)).getString(\"id\");\n    DiagnosticUploadPump pump = new DiagnosticUploadPump(queue, (file, record, token) -> {\n      assertEquals(id, record.getString(\"id\")); assertEquals(\"credential\", token);\n      return calls.incrementAndGet() == 1 ? 503 : 201;\n    }, this::identity, () -> \"credential\", elapsed::get);\n    pump.tick(); assertEquals(1, queue.pending().size());\n    pump.tick(); assertEquals(1, calls.get());\n    elapsed.addAndGet(30_000); pump.tick();\n    assertEquals(2, calls.get()); assertTrue(queue.pending().isEmpty());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(id, record.getString(\"id\"))",
+      "argumentsSource": [
+        "id",
+        "record.getString(\"id\")"
+      ],
+      "semantics": {
+        "expectedSource": "id",
+        "actualSource": "record.getString(\"id\")"
+      },
+      "line": 89
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"credential\", token)",
+      "argumentsSource": [
+        "\"credential\"",
+        "token"
+      ],
+      "semantics": {
+        "expectedSource": "\"credential\"",
+        "actualSource": "token"
+      },
+      "line": 89
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, queue.pending().size())",
+      "argumentsSource": [
+        "1",
+        "queue.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "queue.pending().size()"
+      },
+      "line": 92
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, calls.get())",
+      "argumentsSource": [
+        "1",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "calls.get()"
+      },
+      "line": 93
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2, calls.get())",
+      "argumentsSource": [
+        "2",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "2",
+        "actualSource": "calls.get()"
+      },
+      "line": 95
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().isEmpty())",
+      "argumentsSource": [
+        "queue.pending().isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().isEmpty()"
+      },
+      "line": 95
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

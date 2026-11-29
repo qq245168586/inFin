@@ -1,0 +1,80 @@
+{
+  "caseId": "LEG-RETRY-002",
+  "method": "delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRetryPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/MediaDownloadRetryPolicyTest.java.json",
+    "startLine": 18,
+    "endLine": 24,
+    "fileSha256": "1e47a3b6463e5d319f48cc0f33f7f8ccd9a15cba4d2fc28a1f0f7aabdc9cc3d9",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void delayMs_prefersRetryAfterAndBoundsExponentialDelay() {\n    assertEquals(5_000L, MediaDownloadRetryPolicy.delayMs(1, \"5\"));\n    assertEquals(1_000L, MediaDownloadRetryPolicy.delayMs(1, \"\"));\n    assertEquals(2_000L, MediaDownloadRetryPolicy.delayMs(2, \"invalid\"));\n    assertEquals(30_000L, MediaDownloadRetryPolicy.delayMs(8, \"120\"));\n  }",
+  "methodSha256": "9ed402433490961b49d9e146c0f5e924559d6ca3bcfcd6dff47836a7dd379957",
+  "inputSource": "@Test\n  public void delayMs_prefersRetryAfterAndBoundsExponentialDelay() {\n    assertEquals(5_000L, MediaDownloadRetryPolicy.delayMs(1, \"5\"));\n    assertEquals(1_000L, MediaDownloadRetryPolicy.delayMs(1, \"\"));\n    assertEquals(2_000L, MediaDownloadRetryPolicy.delayMs(2, \"invalid\"));\n    assertEquals(30_000L, MediaDownloadRetryPolicy.delayMs(8, \"120\"));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(5_000L, MediaDownloadRetryPolicy.delayMs(1, \"5\"))",
+      "argumentsSource": [
+        "5_000L",
+        "MediaDownloadRetryPolicy.delayMs(1, \"5\")"
+      ],
+      "semantics": {
+        "expectedSource": "5_000L",
+        "actualSource": "MediaDownloadRetryPolicy.delayMs(1, \"5\")"
+      },
+      "line": 20
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1_000L, MediaDownloadRetryPolicy.delayMs(1, \"\"))",
+      "argumentsSource": [
+        "1_000L",
+        "MediaDownloadRetryPolicy.delayMs(1, \"\")"
+      ],
+      "semantics": {
+        "expectedSource": "1_000L",
+        "actualSource": "MediaDownloadRetryPolicy.delayMs(1, \"\")"
+      },
+      "line": 21
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2_000L, MediaDownloadRetryPolicy.delayMs(2, \"invalid\"))",
+      "argumentsSource": [
+        "2_000L",
+        "MediaDownloadRetryPolicy.delayMs(2, \"invalid\")"
+      ],
+      "semantics": {
+        "expectedSource": "2_000L",
+        "actualSource": "MediaDownloadRetryPolicy.delayMs(2, \"invalid\")"
+      },
+      "line": 22
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(30_000L, MediaDownloadRetryPolicy.delayMs(8, \"120\"))",
+      "argumentsSource": [
+        "30_000L",
+        "MediaDownloadRetryPolicy.delayMs(8, \"120\")"
+      ],
+      "semantics": {
+        "expectedSource": "30_000L",
+        "actualSource": "MediaDownloadRetryPolicy.delayMs(8, \"120\")"
+      },
+      "line": 23
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/MediaDownloadRetryPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

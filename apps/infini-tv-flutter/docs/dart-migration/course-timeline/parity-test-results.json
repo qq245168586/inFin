@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "command": "dart test test/course test/timeline --reporter=json --concurrency=1",
+  "timestamp": "2026-11-19T09:01:15.515Z",
+  "exitCode": 0,
+  "count": 47,
+  "results": [
+    {
+      "title": "DART_MODEL_001 runtimeConstructorsPreservePayloadAndListIdentity",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_MODEL_001 metadataDefaultsOnlyMissingOrBlankRotation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_MODEL_002 podExplicitZeroAndUnknownEndingDoNotUseFallback",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_MODEL_003 scheduleDisplayNullNormalizationAndTrimming",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-SCREEN-001 constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-SCREEN-002 constructor_keepsPlayableCardsWithActionTextOrMedia",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_SCREEN_001 nullSourcesAreEmptyAndIdentityFieldsArePreserved",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TEXT_001 trimRemovesOnlyLegacyBoundaryCodeUnits",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TEXT_002 trimRetainsUnicodeWhitespaceAndSurrogatePairs",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_MODEL_002 rotationBlankCheckRetainsJavaWhitespaceSemantics",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_MODEL_003 cardTargetTrimsControlsButRetainsUnicodeWhitespace",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_MODEL_004 scheduleDisplayUsesLegacyTrimForEveryField",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_SCREEN_001 playableTextKeepsNbspAndRejectsNulInEachIdentityField",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-TIMELINE-001 build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-TIMELINE-002 build_placesHydrateAfterLongestMaterializedTrainingScreen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-TIMELINE-003 build_usesPodEndingSecondsInsteadOfCourseDefault",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-TIMELINE-004 build_fallsBackToCourseDefaultForLegacyPod",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-TIMELINE-005 build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-TIMELINE-006 build_switchPodDisplaysSetRestAsSwitch",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_005 plannerSkipsNullSetsWhenThereAreNoCards",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_006 plannerRejectsNullGroupIdInsteadOfMatchingOrSkipping",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_007 progressUsesLegacyWhitespaceForPlayableCards",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_008 widerIntegerTotalsDoNotReplicateJavaInt32Overflow",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_004 legacyTimelineDisplayResourcesRetainLiteralValues",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_001 singleCardSwitchRetainsLegacyDurationMismatch",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_002 waterfallSwitchKeepsPairTimingsAndWaterfallDuration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "DART_TIMELINE_003 plannerKeepsStableOrderForZeroDurationTies",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_001 nullAndEmptyCoursesHaveNoProgress",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_002 regularGridCountsLoopsNotCardsAndFreezesAtRest",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_003 switchMultipleSetsAndLoopsKeepIndependentPauses",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_004 screenWithMostWorkSegmentsWinsNotLongestDuration",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_005 missingGroupsAndScreensDoNotInventWork",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_006 blankCardsAndEmptySetListsStayEmpty",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_007 zeroWorkStillPreservesRealRestAndEnding",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_008 cardFilterAcceptsIdNameOrMediaIndependently",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_009 switchPairBoundariesAndInvalidRoundClamp",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_010 legacyPlannerTitlesAndEndingKindsRemainDisplayText",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_011 plannerSkipsMissingLinkedGroupsAndMissingPhysicalScreen",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_012 plannerSameActionDoesNotEmitMoveStation",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "G1_TIMELINE_013 zeroSwitchRestsAndFallbackLoopDoNotAddTransitions",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-001 buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-002 getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-003 resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-004 resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-005 buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-006 buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+      "result": "success",
+      "skipped": false
+    },
+    {
+      "title": "LEG-PROGRESS-007 buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+      "result": "success",
+      "skipped": false
+    }
+  ]
+}

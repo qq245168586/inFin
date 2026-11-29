@@ -1,0 +1,10 @@
+{
+  "recordedAt": "2026-11-19T05:24:50.976Z",
+  "command": [
+    "/opt/homebrew/Cellar/node/23.11.0/bin/node",
+    "tools/define/lint.mjs"
+  ],
+  "exitCode": 0,
+  "stdout": "define lint: no prohibited literals in configured production roots\n",
+  "stderr": ""
+}

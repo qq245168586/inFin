@@ -1,0 +1,115 @@
+{
+  "caseId": "LEG-PROGRESS-005",
+  "method": "buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json",
+    "startLine": 57,
+    "endLine": 70,
+    "fileSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress() {\n    CourseScript course = CourseScriptFixtures.switchPairCourse();\n\n    List<TrainingProgressCalculator.WorkTiming> timings =\n        TrainingProgressCalculator.buildHorizontalWorkTimings(course);\n\n    assertEquals(2, timings.size());\n    assertTiming(timings.get(0), 0, 0, 30, false);\n    assertTiming(timings.get(1), 34, 30, 30, false);\n    assertEquals(60, TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course)));\n    assertEquals(64, TrainingProgressCalculator.getTrainingTotalSeconds(course));\n  }",
+  "methodSha256": "99cfac6d8a0980fb164817d0e88a8c014c7909226a325cf91c345baf7d1f3912",
+  "inputSource": "@Test\n  public void buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress() {\n    CourseScript course = CourseScriptFixtures.switchPairCourse();\n\n    List<TrainingProgressCalculator.WorkTiming> timings =\n        TrainingProgressCalculator.buildHorizontalWorkTimings(course);\n\n    assertEquals(2, timings.size());\n    assertTiming(timings.get(0), 0, 0, 30, false);\n    assertTiming(timings.get(1), 34, 30, 30, false);\n    assertEquals(60, TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course)));\n    assertEquals(64, TrainingProgressCalculator.getTrainingTotalSeconds(course));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2, timings.size())",
+      "argumentsSource": [
+        "2",
+        "timings.size()"
+      ],
+      "semantics": {
+        "expectedSource": "2",
+        "actualSource": "timings.size()"
+      },
+      "line": 64
+    },
+    {
+      "kind": "assertTiming",
+      "source": "assertTiming(timings.get(0), 0, 0, 30, false)",
+      "argumentsSource": [
+        "timings.get(0)",
+        "0",
+        "0",
+        "30",
+        "false"
+      ],
+      "semantics": {
+        "expectedConstraint": "helper-assertions-in-same-class-snapshot",
+        "helperArguments": [
+          "timings.get(0)",
+          "0",
+          "0",
+          "30",
+          "false"
+        ]
+      },
+      "line": 65
+    },
+    {
+      "kind": "assertTiming",
+      "source": "assertTiming(timings.get(1), 34, 30, 30, false)",
+      "argumentsSource": [
+        "timings.get(1)",
+        "34",
+        "30",
+        "30",
+        "false"
+      ],
+      "semantics": {
+        "expectedConstraint": "helper-assertions-in-same-class-snapshot",
+        "helperArguments": [
+          "timings.get(1)",
+          "34",
+          "30",
+          "30",
+          "false"
+        ]
+      },
+      "line": 66
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(60, TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course)))",
+      "argumentsSource": [
+        "60",
+        "TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course))"
+      ],
+      "semantics": {
+        "expectedSource": "60",
+        "actualSource": "TrainingProgressCalculator.getWorkTotalSeconds(\n        TrainingProgressCalculator.buildHorizontalWorkTimeline(course))"
+      },
+      "line": 67
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(64, TrainingProgressCalculator.getTrainingTotalSeconds(course))",
+      "argumentsSource": [
+        "64",
+        "TrainingProgressCalculator.getTrainingTotalSeconds(course)"
+      ],
+      "semantics": {
+        "expectedSource": "64",
+        "actualSource": "TrainingProgressCalculator.getTrainingTotalSeconds(course)"
+      },
+      "line": 69
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

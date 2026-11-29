@@ -1,0 +1,2340 @@
+{
+  "schema_version": "1.0.0",
+  "audit_date": "2026-11-19",
+  "status": "static_inventory_complete_device_baseline_pending",
+  "source": {
+    "root": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android",
+    "git_head": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+    "scoped_git_status": "apps/tv-android clean at initial check; requirement untracked",
+    "declared_version_name": "1.0.77",
+    "declared_version_code": 77,
+    "apk_sha256": null,
+    "installed_version": null,
+    "requirement": {
+      "file": "/Users/chenruixin/Documents/project/ai infini/docs/requirements/REQ-20261119-tv-flutter-native-rebuild.md",
+      "sha256": "68c189ba69238d4cf0d019010850f346d428541fb1b63cf4762c552e151a8c44"
+    }
+  },
+  "scope": {
+    "write_root": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/visual-baseline",
+    "read_scope": [
+      "apps/tv-android",
+      "REQ-20261119-tv-flutter-native-rebuild.md"
+    ],
+    "no_ui_implementation": true,
+    "no_device_operation": true,
+    "no_network": true,
+    "no_install": true,
+    "no_recording": true,
+    "excluded": [
+      "session协议/竞态/纯业务测试迁移",
+      "生产访问",
+      "构建或安装",
+      "设计稿充当真机截图"
+    ],
+    "note": "UI入口出现业务类仅引用呈现入口，不审查其协议与算法正确性。按用户收敛要求提供静态登记，不声称穷尽所有运行时组合。"
+  },
+  "evidence_policy": {
+    "static_code": "源代码存在该分支/布局声明，不证明运行可达或最终像素一致",
+    "absence_in_reviewed_entry": "所审查UI入口未见专用实现，非绝对不存在证明",
+    "static_code_plus_unverified_edge": "静态约束存在，边界效果缺设备验证",
+    "device_evidence": "全部missing/not_run，不能作为1:1验收通过",
+    "xml_precedence": "XML初值 -> controller运行时set* -> post测量后布局/autoSize；必须按调用路径读取",
+    "layout_source": "source-evidence.json包含完整40个资源XML树与行号；动态代码保留定位索引，不冒充最终布局快照"
+  },
+  "shared": {
+    "orientation": "物理1/3/5请求PORTRAIT，对应逻辑视频屏1/2/3；2/4请求LANDSCAPE。请求成功与真实面板旋转待证据。",
+    "fonts": "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+    "back_behavior": "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。",
+    "fullscreen": "FLAG_FULLSCREEN / KEEP_SCREEN_ON / IMMERSIVE_STICKY；API30+隐藏status/navigation bars。未实测overscan/insets。",
+    "controller_state_warning": "TvSurface枚举不是唯一可见性真相：多个overlay直接setVisibility/bringToFront，部分未dispatch对应ShowSurface；需看实际View路径。",
+    "date_format": "yyyy.MM.dd  EEEE，Locale.CHINA；多数数字用Locale.US，未有语言切换。"
+  },
+  "pages": [
+    {
+      "id": "SELECTOR",
+      "target_owner": "flutter",
+      "xml_roots": [
+        {
+          "id": "selectorPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 8,
+          "end_line": 95
+        },
+        {
+          "id": "settingsButton",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 1069,
+          "end_line": 1081
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 70,
+          "symbol": "showSelector",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 206,
+          "symbol": "updateSelectorPairingUi",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 216,
+          "symbol": "createPairingQrBitmap",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 154,
+          "symbol": "updateDeviceMetaViews",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "根竖向居中，padding 28dp；QR ImageView 300dp、padding 8dp；生成位图为 dpToPx(260)，不能等同最终呈现尺寸。",
+        "showSelector 请求 UNSPECIFIED 方向；绑定后 openScreen 路由物理 1/3/5 竖屏，2/4 横屏。XML 没有五个本地选择按钮；bindScreenButton 只有定义，changeScreenButton 被 GONE。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "品牌 34sp bold；提示 16sp bold；设备元信息 13sp；配对码 30sp bold；QR 面板 padding 24dp。"
+      ],
+      "remote_and_back": [
+        "扫码/配对成功由控制器回调进入对应课表；全局设置齿轮点击打开设置，未显式声明可遥控聚焦。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "bg_tv_root_gradient",
+        "bg_qr_panel",
+        "bg_screen_chip",
+        "ZXing 动态黑白 QR，不保存真实配对数据"
+      ],
+      "states": [
+        {
+          "id": "SELECTOR.unbound_qr",
+          "condition": "未绑定/解除绑定/showSelector",
+          "visual": "品牌、设备元信息、配对码、二维码与 Coach 提示。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 70,
+              "symbol": "showSelector",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SELECTOR.qr_generation_failure",
+          "condition": "QRCodeWriter 抛 WriterException",
+          "visual": "返回白色 bitmap；未见错误文本或重试按钮。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 216,
+              "symbol": "createPairingQrBitmap",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SELECTOR.pair_code_placeholder",
+          "condition": "currentPairToken 为空时更新元信息",
+          "visual": "配对码 '--'；一般随后 ensurePairToken，不证明会被用户看见。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 154,
+              "symbol": "updateDeviceMetaViews",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SELECTOR.assigned",
+          "condition": "合法绑定回调/openScreen",
+          "visual": "selectorPanel GONE，contentPanel VISIBLE，进入对应课表。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityLifecycleController.java",
+              "line": 539,
+              "symbol": "openScreen",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SELECTOR.loading_failure_offline_not_distinct",
+          "condition": "需求要求加载/失败/断网覆盖",
+          "visual": "当前选择页未发现独立加载、配对失败或断网提示；不能凭空补画面。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 206,
+              "symbol": "updateSelectorPairingUi",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "absence_in_reviewed_entry",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SELECTOR.long_text",
+          "condition": "设备元信息/提示长文本",
+          "visual": "品牌 maxLines=1，说明 maxLines=2；实际溢出和俄文字形未验证。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 154,
+              "symbol": "updateDeviceMetaViews",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code_plus_unverified_edge",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "VERTICAL_SCHEDULE",
+      "target_owner": "flutter",
+      "xml_roots": [
+        {
+          "id": "contentTopBar",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 106,
+          "end_line": 152
+        },
+        {
+          "id": "pageTitle",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 154,
+          "end_line": 165
+        },
+        {
+          "id": "pageSubtitle",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 167,
+          "end_line": 176
+        },
+        {
+          "id": "verticalSchedulePanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 224,
+          "end_line": 249
+        },
+        {
+          "id": "scheduleStateText",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 231,
+          "end_line": 242
+        },
+        {
+          "id": "scheduleList",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 244,
+          "end_line": 248
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+          "line": 336,
+          "symbol": "renderVerticalSchedule",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+          "line": 389,
+          "symbol": "bindScheduleItems",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+          "line": 422,
+          "symbol": "limitScheduleCards",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityRemotePlaybackController.java",
+          "line": 423,
+          "symbol": "syncTodaySchedule",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityScheduleUiController.java",
+          "line": 197,
+          "symbol": "createVerticalScheduleCard",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "最多前三个非空项；列表和状态区宽 min(screenWidth*0.88,936dp)，居中；标题+日期+分隔线。",
+        "卡片 topMargin 24dp，padding(horizontal=26dp,vertical=24dp)，minHeight 268dp；图标 132dp FIT_CENTER，正文左距 32dp；metrics 四等分。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "标题 38sp 自动24..38、2行；描述22sp 自动15..22、3行；metric 高88dp，label15sp，value22sp；Switch 长值可2行。",
+        "卡片 bg_schedule_card: 8dp radius, 2dp tv_outline；背景 tv_schedule_background；文字 tv_text_main/subtle；金色标签。",
+        "实际动态覆盖见 ReadyResponsiveController.applyResponsiveLayout/updateScheduleLayoutBounds。"
+      ],
+      "remote_and_back": [
+        "卡片 clickable/focusable，点击 startCourse 进入预览，不是立即正式播放；同步中点击显示等待。",
+        "卡片背景是 shape，不是 focused selector；焦点高亮与初始位置未验证。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "bg_schedule_card",
+        "bg_schedule_info_chip",
+        "bg_schedule_metric_chip",
+        "课程 logoSource 外部图片；加载失败回退 logoText",
+        "bg_schedule_badge_* 仅辅助函数存在，当前 createScheduleHeader 未调用，不能视为已显示"
+      ],
+      "states": [
+        {
+          "id": "VERTICAL_SCHEDULE.initial_loading",
+          "condition": "进入课表",
+          "visual": "正在同步今日课程资源...；清空列表。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 336,
+              "symbol": "renderVerticalSchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.sync_progress",
+          "condition": "同步回调 total>0",
+          "visual": "message + 换行 + 同步进度 completed/total · percent%；total<=0 只有 message。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScheduleUiController.java",
+              "line": 151,
+              "symbol": "buildSyncMessage",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.refreshing",
+          "condition": "非 immediate 同步",
+          "visual": "显示检测到课程更新及重新同步资源/数据文案；旧列表是否同时保留按具体路径验证，不假设全屏替换。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityRemotePlaybackController.java",
+              "line": 423,
+              "symbol": "syncTodaySchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.empty",
+          "condition": "无课表或过滤后为空",
+          "visual": "今天还没有排课。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 389,
+              "symbol": "bindScheduleItems",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.success_1_to_3",
+          "condition": "存在课程",
+          "visual": "隐藏状态文案，显示前1..3个非空课表卡；超过三条不显示第4条。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 389,
+              "symbol": "bindScheduleItems",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.sync_error_offline",
+          "condition": "同步异常/断网导致同步失败",
+          "visual": "同步课程资源失败，请检查网络后重试。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityRemotePlaybackController.java",
+              "line": 423,
+              "symbol": "syncTodaySchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.selection_while_syncing",
+          "condition": "同步期间选择课程",
+          "visual": "正在下载今日课程资源，请稍候进入课程。无独立按钮。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 439,
+              "symbol": "startCourse",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.logo_fallback",
+          "condition": "logoSource 缺失或图片加载失败",
+          "visual": "ImageView 隐藏；logoText 居中最多3行且自动缩小。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 71,
+              "symbol": "bindScheduleCourseImage",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "VERTICAL_SCHEDULE.long_text",
+          "condition": "名称/描述/指标长文本",
+          "visual": "按对应卡片 autoSize/maxLines/ellipsize=end；数字/长 Switch 值另有两行分支。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScheduleUiController.java",
+              "line": 197,
+              "symbol": "createVerticalScheduleCard",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "HORIZONTAL_SCHEDULE",
+      "target_owner": "flutter",
+      "xml_roots": [
+        {
+          "id": "horizontalPlaybackPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 528,
+          "end_line": 819
+        },
+        {
+          "id": "horizontalLoadingText",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 539,
+          "end_line": 548
+        },
+        {
+          "id": "horizontalScheduleScroll",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 550,
+          "end_line": 593
+        },
+        {
+          "id": "horizontalScheduleList",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 586,
+          "end_line": 591
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+          "line": 351,
+          "symbol": "renderHorizontalScreen",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+          "line": 156,
+          "symbol": "syncHorizontalCourse",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+          "line": 247,
+          "symbol": "bindHorizontalSchedule",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+          "line": 326,
+          "symbol": "calculateHorizontalScheduleRowHeight",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityScheduleUiController.java",
+          "line": 243,
+          "symbol": "createHorizontalScheduleCard",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "横屏课表复用 horizontalPlaybackPanel；外层 contentPanel padding 清零，但内部 XML padding 24dp。顶部 pageTitle/subtitle/divider 隐藏，列表自带标题，subtitle 清空隐藏。",
+        "每行一个卡片，最多前三个非空项；行高 clamp(shortSide*0.2,178dp,226dp)，间隔 8dp；isPortraitViewport 时改用竖屏卡。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "紧凑卡 padding(18dp,16dp)，图标 76dp；标题 26sp 自动 16..26 一行；描述 15sp 自动 10..15 一行；metrics 宽390dp 高58dp，分列88/92/92/104dp。",
+        "卡片 bg_schedule_card: 8dp radius, 2dp tv_outline；背景 tv_schedule_background；文字 tv_text_main/subtle；金色标签。",
+        "实际动态覆盖见 ReadyResponsiveController.applyResponsiveLayout/updateScheduleLayoutBounds。"
+      ],
+      "remote_and_back": [
+        "卡片 clickable/focusable，点击 startCourse 进入预览，不是立即正式播放；同步中点击显示等待。",
+        "卡片背景是 shape，不是 focused selector；焦点高亮与初始位置未验证。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "bg_schedule_card",
+        "bg_schedule_info_chip",
+        "bg_schedule_metric_chip",
+        "课程 logoSource 外部图片；加载失败回退 logoText",
+        "bg_schedule_badge_* 仅辅助函数存在，当前 createScheduleHeader 未调用，不能视为已显示"
+      ],
+      "states": [
+        {
+          "id": "HORIZONTAL_SCHEDULE.initial_loading",
+          "condition": "进入课表",
+          "visual": "初始同步资源文案随后可能改为同步数据；居中 loadingText。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 351,
+              "symbol": "renderHorizontalScreen",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.sync_progress",
+          "condition": "同步回调 total>0",
+          "visual": "message + 换行 + 同步进度 completed/total · percent%；total<=0 只有 message。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScheduleUiController.java",
+              "line": 151,
+              "symbol": "buildSyncMessage",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.refreshing",
+          "condition": "非 immediate 同步",
+          "visual": "显示检测到课程更新及重新同步资源/数据文案；旧列表是否同时保留按具体路径验证，不假设全屏替换。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 156,
+              "symbol": "syncHorizontalCourse",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.empty",
+          "condition": "无课表或过滤后为空",
+          "visual": "今天还没有排课。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 247,
+              "symbol": "bindHorizontalSchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.success_1_to_3",
+          "condition": "存在课程",
+          "visual": "隐藏状态文案，显示前1..3个非空课表卡；超过三条不显示第4条。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 247,
+              "symbol": "bindHorizontalSchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.sync_error_offline",
+          "condition": "同步异常/断网导致同步失败",
+          "visual": "同步横屏课程资源失败，请检查网络后重试。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 156,
+              "symbol": "syncHorizontalCourse",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.selection_while_syncing",
+          "condition": "同步期间选择课程",
+          "visual": "正在下载今日课程资源，请稍候进入课程。无独立按钮。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 439,
+              "symbol": "startCourse",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.logo_fallback",
+          "condition": "logoSource 缺失或图片加载失败",
+          "visual": "ImageView 隐藏；logoText 居中最多3行且自动缩小。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 71,
+              "symbol": "bindScheduleCourseImage",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.long_text",
+          "condition": "名称/描述/指标长文本",
+          "visual": "按对应卡片 autoSize/maxLines/ellipsize=end；数字/长 Switch 值另有两行分支。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScheduleUiController.java",
+              "line": 243,
+              "symbol": "createHorizontalScheduleCard",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "HORIZONTAL_SCHEDULE.portrait_viewport",
+          "condition": "横屏编号但测得竖向 viewport",
+          "visual": "使用竖屏卡片，列表宽度受88%/936dp约束。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 247,
+              "symbol": "bindHorizontalSchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "SETTINGS",
+      "target_owner": "flutter",
+      "xml_roots": [
+        {
+          "id": "settingsPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 907,
+          "end_line": 959
+        },
+        {
+          "id": "settingsBackButton",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 926,
+          "end_line": 929
+        },
+        {
+          "id": "settingsTitle",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 931,
+          "end_line": 942
+        },
+        {
+          "id": "settingsContent",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 952,
+          "end_line": 956
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 217,
+          "symbol": "showSettingsHome",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 264,
+          "symbol": "showAppVersionInfo",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 281,
+          "symbol": "showAppPackageList",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 301,
+          "symbol": "renderAppPackageList",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 351,
+          "symbol": "createSettingsItem",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 242,
+          "symbol": "handleSettingsBack",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 403,
+          "symbol": "onBackPressed",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "全屏覆盖层 padding28dp；顶部返回按钮、30sp标题；下方 ScrollView 动态条目。",
+        "条目 padding22/18dp、bottomMargin14dp；8dp圆角、1dp描边。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "条目标题22sp bold，副标题15sp，间距8dp，均单行 ellipsize=end。"
+      ],
+      "remote_and_back": [
+        "条目 clickable/focusable；信息块也用空点击监听的相同条目。",
+        "子页返回设置首页；首页返回隐藏设置面板、恢复齿轮。隐藏操作没有显式焦点恢复。",
+        "选择版本直接进入更新流程，未发现确认对话框。"
+      ],
+      "resource_sources": [
+        "bg_tv_root_gradient",
+        "bg_outline_button",
+        "动态 GradientDrawable tv_schedule_card/tv_outline"
+      ],
+      "states": [
+        {
+          "id": "SETTINGS.home",
+          "condition": "点击设置",
+          "visual": "仅 App版本信息、App版本列表两项。未见语言/网络/缓存/解绑设置表单。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 217,
+              "symbol": "showSettingsHome",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.version",
+          "condition": "选择 App版本信息",
+          "visual": "当前版本、设备ID、屏幕、场馆；缺值显示未生成/未绑定屏幕/未绑定场馆。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 264,
+              "symbol": "showAppVersionInfo",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.packages_loading",
+          "condition": "进入版本列表",
+          "visual": "正在拉取版本列表 / 请稍候...。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 281,
+              "symbol": "showAppPackageList",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.packages_success",
+          "condition": "包列表非空",
+          "visual": "label 或 TV+version；当前版本标记；副标题版本、MB、更新时间。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 301,
+              "symbol": "renderAppPackageList",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.packages_empty",
+          "condition": "包列表空",
+          "visual": "暂无可安装版本 / 服务器没有返回 TV App 安装包。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 301,
+              "symbol": "renderAppPackageList",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.packages_error_offline",
+          "condition": "加载抛异常",
+          "visual": "版本列表加载失败 + error.getMessage；重试条目。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 301,
+              "symbol": "renderAppPackageList",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.invalid_package",
+          "condition": "选择的包没有下载地址",
+          "visual": "追加 无法安装 / 这个版本没有下载地址。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 334,
+              "symbol": "installAppPackageFromSettings",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "SETTINGS.long_text",
+          "condition": "label/设备/场馆/错误过长",
+          "visual": "标题与副标题单行尾部省略，完整错误信息可能不可见。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 351,
+              "symbol": "createSettingsItem",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "UPDATE",
+      "target_owner": "flutter_overlay_with_native_system_handoff",
+      "xml_roots": [
+        {
+          "id": "updatePanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 961,
+          "end_line": 1067
+        },
+        {
+          "id": "updateCard",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 969,
+          "end_line": 1066
+        },
+        {
+          "id": "updateProgressBar",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 1003,
+          "end_line": 1012
+        },
+        {
+          "id": "updateActionRow",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 1036,
+          "end_line": 1065
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 241,
+          "symbol": "setUpdateUiState",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 281,
+          "symbol": "refreshUpdateActionButtons",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 316,
+          "symbol": "installAppUpdateFromRemote",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+          "line": 433,
+          "symbol": "installDownloadedApk",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+          "line": 218,
+          "symbol": "launchApkInstaller",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+          "line": 256,
+          "symbol": "tryManualInstallFromUpdateUi",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "全屏 tv_overlay，padding28dp；中央满宽自适应高卡片padding32dp；进度条16dp，0..100。",
+        "动作行权限按钮和手动安装按钮条件显示，两者都显示时14dp间距。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "标题28sp金色、版本16sp、副文16sp最多3行省略、百分比30sp bold。"
+      ],
+      "remote_and_back": [
+        "updatePanel/card/手动按钮点击均尝试安装；未下载时点击可显示无可安装包错误。",
+        "权限按钮打开系统未知来源安装设置；系统安装器不属于该XML；不执行安装。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "bg_tv_panel_glow",
+        "tv_overlay #F2090B11",
+        "系统 ProgressBar 和系统权限/安装界面（缺实际设备证据）"
+      ],
+      "states": [
+        {
+          "id": "UPDATE.hidden_idle",
+          "condition": "clearUpdateUiState",
+          "visual": "面板GONE，状态IDLE。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 275,
+              "symbol": "clearUpdateUiState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.downloading",
+          "condition": "更新开始/下载回调",
+          "visual": "TV 正在准备更新；目标版本；进度百分比与回调文案。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 241,
+              "symbol": "setUpdateUiState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.downloaded",
+          "condition": "下载成功",
+          "visual": "下载完成，准备安装...；100%。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 316,
+              "symbol": "installAppUpdateFromRemote",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.installing_silent",
+          "condition": "尝试静默安装",
+          "visual": "正在尝试静默安装更新...。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 433,
+              "symbol": "installDownloadedApk",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.installed",
+          "condition": "静默成功",
+          "visual": "静默安装完成，正在重启应用...；100%。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 433,
+              "symbol": "installDownloadedApk",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.installer_fallback",
+          "condition": "静默不可用",
+          "visual": "静默安装不可用，正在打开系统安装器...。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 433,
+              "symbol": "installDownloadedApk",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.system_installer",
+          "condition": "安装器启动",
+          "visual": "已打开安装器，请完成更新安装。；真实系统外观未知。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+              "line": 218,
+              "symbol": "launchApkInstaller",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.permission_required",
+          "condition": "Android O+ 无安装权限",
+          "visual": "请先允许此应用安装未知来源应用，然后点击下方按钮继续安装。；权限按钮。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+              "line": 218,
+              "symbol": "launchApkInstaller",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.download_error_offline",
+          "condition": "下载异常",
+          "visual": "异常文本/安装包下载失败；此 catch 路径4秒后清除ERROR面板。其他ERROR不等同自动消失。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 316,
+              "symbol": "installAppUpdateFromRemote",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.missing_apk",
+          "condition": "APK不存在",
+          "visual": "安装包不存在，请重新下载。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 433,
+              "symbol": "installDownloadedApk",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.installer_error",
+          "condition": "无法打开系统安装器",
+          "visual": "无法打开系统安装器，请检查盒子安装权限。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+              "line": 218,
+              "symbol": "launchApkInstaller",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.manual_without_package",
+          "condition": "无下载文件时点击面板/卡片/按钮",
+          "visual": "当前没有可安装的更新包，请先重新下载更新。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+              "line": 256,
+              "symbol": "tryManualInstallFromUpdateUi",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.action_combinations",
+          "condition": "权限缺失 × 本地包存在 × state",
+          "visual": "权限按钮独立检查权限；手动按钮需文件存在且DOWNLOADED/INSTALLING/ERROR。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 281,
+              "symbol": "refreshUpdateActionButtons",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "UPDATE.long_text_missing_version",
+          "condition": "版本空/错误文本长",
+          "visual": "版本信息待确认；版本最多2行，错误最多3行省略。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPairingAndUpdateController.java",
+              "line": 241,
+              "symbol": "setUpdateUiState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "COURSE_PLAN",
+      "target_owner": "flutter",
+      "xml_roots": [
+        {
+          "id": "coursePlanPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 900,
+          "end_line": 905
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+          "line": 28,
+          "symbol": "showCoursePlanFromRemote",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+          "line": 129,
+          "symbol": "renderCoursePlanPanel",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+          "line": 256,
+          "symbol": "createCoursePlanSectionView",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+          "line": 18,
+          "symbol": "hideCoursePlanPanel",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "通过远端展示入口，内容动态生成；不新增本地菜单。",
+        "实际像素宽>高为landscape：两列、索引交替入左右列、列距18dp；竖屏单列。横屏section/条目按weight分配，>=4节/列进入密集字号。",
+        "页padding 横clamp(shortSide*.045,28dp,58dp)，竖clamp(shortSide*.055,24dp,46dp)；内容ScrollView。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "COURSE PLAN 金色；课程标题最多2行尾省略；section/item 使用 autoSize、balanced break、禁止断字、includeFontPadding=false。",
+        "卡片 tv_playback_surface、1dp tv_outline、radius8dp；完整字号公式见 controller 行索引。"
+      ],
+      "remote_and_back": [
+        "面板 clickable/focusable，未见 onClick 关闭、返回按钮或专门返回分支。",
+        "hideCoursePlanPanel 由切屏/播放等路径调用；updatePanel 可 bringToFront，但 transitionDesignPanel 有24dp elevation，最终叠层需截图。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "bg_tv_root_gradient",
+        "动态 GradientDrawable",
+        "课程计划标题/条目来自展示数据，不当成系统翻译文本"
+      ],
+      "states": [
+        {
+          "id": "COURSE_PLAN.populated_portrait",
+          "condition": "width<=height且计划有sections",
+          "visual": "单列，课程名居中，逐节展示。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 129,
+              "symbol": "renderCoursePlanPanel",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.populated_landscape",
+          "condition": "width>height且有sections",
+          "visual": "双列交替布局，课程名左对齐。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 129,
+              "symbol": "renderCoursePlanPanel",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.fallback_cached_plan",
+          "condition": "传入计划无有效内容",
+          "visual": "回退所匹配课程已有计划；再无内容则空态。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 28,
+              "symbol": "showCoursePlanFromRemote",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.empty",
+          "condition": "sections为空",
+          "visual": "暂无课程计划。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 242,
+              "symbol": "createCoursePlanEmptyView",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.unnamed_section",
+          "condition": "section标题为空",
+          "visual": "小节 N。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 256,
+              "symbol": "createCoursePlanSectionView",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.dense_long_text",
+          "condition": "横屏每列>=4节/长条目",
+          "visual": "section标题最多1行；其他通常2行；条目横屏最多4或5行、无省略；是否裁剪未验证。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 256,
+              "symbol": "createCoursePlanSectionView",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.loading_error_offline_not_distinct",
+          "condition": "需求加载/失败/断网维度",
+          "visual": "未见独立请求loading/error/offline视图；这里只渲染已给定或回退内容。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 28,
+              "symbol": "showCoursePlanFromRemote",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "absence_in_reviewed_entry",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "COURSE_PLAN.hidden",
+          "condition": "切屏/播放等路径调用hide",
+          "visual": "removeAllViews，GONE，取消clickable/focusable。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+              "line": 18,
+              "symbol": "hideCoursePlanPanel",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "PLAYBACK",
+      "target_owner": "android_native_entire_page_phase_1",
+      "xml_roots": [
+        {
+          "id": "verticalPlaybackPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 285,
+          "end_line": 526
+        },
+        {
+          "id": "playbackStatusGroup",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 292,
+          "end_line": 389
+        },
+        {
+          "id": "playbackScrollView",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 496,
+          "end_line": 525
+        },
+        {
+          "id": "warmupRowsContainer",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 511,
+          "end_line": 515
+        },
+        {
+          "id": "trainingCardsContainer",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 517,
+          "end_line": 523
+        },
+        {
+          "id": "horizontalPlaybackPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 528,
+          "end_line": 819
+        },
+        {
+          "id": "horizontalContentPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 595,
+          "end_line": 730
+        },
+        {
+          "id": "transitionDesignPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 824,
+          "end_line": 898
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityRemotePlaybackController.java",
+          "line": 348,
+          "symbol": "renderPreviewState",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+          "line": 379,
+          "symbol": "refreshPlayback",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+          "line": 186,
+          "symbol": "updateTrainingPlayback",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+          "line": 296,
+          "symbol": "showTransitionDesignState",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityTrainingCardRendererController.java",
+          "line": 21,
+          "symbol": "renderTrainingCards",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityWaterfallPlaybackController.java",
+          "line": 74,
+          "symbol": "updateWaterfallPlayback",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "竖屏头部高clamp(shortSide*.22,150dp,238dp)，timer/state权重.28/.72；预览隐藏timer，state满宽。XML的.25/.75不是最终比例。",
+        "训练显式行1或2列；renderer以5行为间距计算上限，但不截断第6行。normalizeRowLayouts 在声明行不足时补单列；这与需求最多5行/不自动补行存在待确认边界。",
+        "视频卡按16:9期望尺寸；VideoView prepared后按实际视频比例fit-center，不裁切。宽卡/双列标题27/23sp，station34/30sp，target按长度动态圆圈。",
+        "瀑布流三行窗口，gap12dp，rowHeight=max(min(width*9/16,max((viewportHeight-24dp)/3,150dp)),150dp)。active dim alpha0，inactive .56；预绑定windowStart..+3（最多4条），不能称只有3播放器。",
+        "横屏信息页环+状态+连续底部进度条，不是逐段格子；横屏dots/icon/logo被隐藏；正式时长文本只在既有白名单场馆且total>0时显示。",
+        "全屏过渡overlay elevation24dp；横/竖环位置不同；SWITCH动态A/B两轨箭头，9段明暗随进度变化；subtitle/logo强制隐藏。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "普通蓝#236EE8；READY/REST红#E45245；HYDRATE及冷身前FINISH蓝绿#51A9C5；MOVE_STATION/MOVE_ZONE/SWITCH绿#2CBE78；WORK全屏暗背景。",
+        "竖屏dot16dp、gap12dp；RingProgressView圆端，从-90度画360*p，无thumb；普通头部倒计时mm:ss，过渡<60为整数，否则m:ss。",
+        "所有 responsive clamp、XML autoSize 与系统字体交互只能在目标 density/fontScale 下确认，不能把px当Flutter逻辑像素。"
+      ],
+      "remote_and_back": [
+        "预览容器 click 监听 beginPreviewedCourse；未见显式遥控OK/播放暂停映射或焦点请求。",
+        "暂停刷新仍复用当前阶段画面，未见独立PAUSED遮罩；不能断言所有视频帧已暂停。",
+        "播放/暂停/恢复/终止只登记UI入口和画面，不重复session/时间线业务审查。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "bg_playback_*",
+        "bg_training_card",
+        "bg_stage_dot_*",
+        "icon_heart.png",
+        "icon_water.png",
+        "icon_cicle.png",
+        "本地课程MP4（未提供hash/媒体fixture）",
+        "warm.mp3/cool.mp3/ding.mp3/end.mp3（本轮不验音效）",
+        "RingProgressView / TimelineProgressView / SwitchFlowLineView 自绘"
+      ],
+      "states": [
+        {
+          "id": "PLAYBACK.preview_grid",
+          "condition": "竖屏首Pod多屏cards",
+          "visual": "PREVIEW标题，timer隐藏；训练单/双列卡。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 74,
+              "symbol": "showVerticalPreviewState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.preview_waterfall",
+          "condition": "竖屏首Pod单屏组",
+          "visual": "PREVIEW+瀑布流，首行active。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 74,
+              "symbol": "showVerticalPreviewState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.preview_empty",
+          "condition": "竖屏首Pod无cards",
+          "visual": "showPlaybackMessage空hint；不是另加说明页。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 74,
+              "symbol": "showVerticalPreviewState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.preview_horizontal",
+          "condition": "2/4有可预览训练state",
+          "visual": "显示首训练state，可能WORK而非PREVIEW；无state才PREVIEW/00:00。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 146,
+              "symbol": "showHorizontalPreviewState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.missing_script",
+          "condition": "course=null",
+          "visual": "SCRIPT或PREVIEW及当前课程没有可播放/预览的课程脚本。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 439,
+              "symbol": "startCourse",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.warmup_ready",
+          "condition": "热身准备",
+          "visual": "竖屏先渲染热身第一项，红timer，READY FOR换行WARM UP；横屏环+同文案。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityReadyResponsiveController.java",
+              "line": 70,
+              "symbol": "showWarmupReadyState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.warmup",
+          "condition": "热身动作",
+          "visual": "竖屏瀑布流、当前序号/总数、计时；stageLabel虽setText但XML默认gone，不能断言WARM UP可见；横屏WARM UP。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityWaterfallPlaybackController.java",
+              "line": 74,
+              "symbol": "updateWaterfallPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.workout_ready",
+          "condition": "正式训练准备",
+          "visual": "初始训练内容+READY FOR换行WORKOUT；横屏环状态。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityReadyResponsiveController.java",
+              "line": 98,
+              "symbol": "showWorkoutReadyState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.training_grid",
+          "condition": "多屏普通/AB训练",
+          "visual": "显式混排1/2列、动作名、站号、可选target；timer/stage/dots。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.training_waterfall",
+          "condition": "单屏训练组",
+          "visual": "瀑布流active行更新并滚动，其他行暗化。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.training_message_only",
+          "condition": "state.messageOnly",
+          "visual": "保留头部，清空/隐藏两类卡片；无额外错误说明。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.empty_screen_transition",
+          "condition": "该显示屏无动作但有参考训练state",
+          "visual": "全屏WORK或对应transition，计时仍展示，无视频卡。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 349,
+              "symbol": "buildEmptyScreenTransitionState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.training_state_absent",
+          "condition": "state=null",
+          "visual": "00:00/TRAINING消息路径；hint空。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.cooldown_ready_finish",
+          "condition": "冷身前准备",
+          "visual": "全屏FINISH倒计时，蓝绿背景；不是最终祝贺页。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityReadyResponsiveController.java",
+              "line": 126,
+              "symbol": "showCooldownReadyState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.cooldown",
+          "condition": "冷身动作",
+          "visual": "竖屏瀑布流；横屏COOL DOWN+环。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityWaterfallPlaybackController.java",
+              "line": 74,
+              "symbol": "updateWaterfallPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.waterfall_empty",
+          "condition": "section无items",
+          "visual": "showPlaybackMessage(0,stageLabel,fallbackHint)。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityWaterfallPlaybackController.java",
+              "line": 74,
+              "symbol": "updateWaterfallPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.media_missing_grid",
+          "condition": "无可播放本地路径",
+          "visual": "暗背景+站号占位，动作caption/站号/target仍在。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingCardRendererController.java",
+              "line": 302,
+              "symbol": "bindTrainingPreview",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.media_error_grid",
+          "condition": "VideoView onError",
+          "visual": "video GONE；不会自动创建缺文件时的站号中央占位；周边caption仍在。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingCardRendererController.java",
+              "line": 302,
+              "symbol": "bindTrainingPreview",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.media_missing_or_error_waterfall",
+          "condition": "缺本地媒体或播放器错误",
+          "visual": "隐藏video，显示动作名或暂无视频占位。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityWaterfallPlaybackController.java",
+              "line": 388,
+              "symbol": "stopWaterfallVideo",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.paused",
+          "condition": "权威PAUSED被应用",
+          "visual": "现有阶段渲染，ticker停止；未发现专用暂停遮罩/文字。视频循环是否继续需实测。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+              "line": 189,
+              "symbol": "applyPlaybackSessionToSchedule",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.long_text",
+          "condition": "长动作名/target/station/阶段",
+          "visual": "caption最多2行ellipsis，station单行ellipsis，target2行autoSize；横状态2/3行。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingCardRendererController.java",
+              "line": 214,
+              "symbol": "createTrainingActionCaption",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.offline_no_dedicated_overlay",
+          "condition": "已进入播放后断网",
+          "visual": "本次UI入口未发现专用断网覆盖层；不得推断断网时实际播放连续性。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+              "line": 379,
+              "symbol": "refreshPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.rest_full",
+          "condition": "竖屏 fullScreenTransition=true；横屏 transitionType非空",
+          "visual": "全屏REST：环倒计时+图标/AB示意+标题；标题MOVE STATION/MOVE ZONE换行。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 296,
+              "symbol": "showTransitionDesignState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.rest_cards_tail",
+          "condition": "竖屏fullScreenTransition=false",
+          "visual": "恢复视频卡/瀑布流与主题头部；横屏仍走全屏。fullScreen阈值 remaining > max(round(total*2/3),1)，不是固定秒数。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.switch_full",
+          "condition": "竖屏 fullScreenTransition=true；横屏 transitionType非空",
+          "visual": "全屏SWITCH：环倒计时+图标/AB示意+标题；标题MOVE STATION/MOVE ZONE换行。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 296,
+              "symbol": "showTransitionDesignState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.switch_cards_tail",
+          "condition": "竖屏fullScreenTransition=false",
+          "visual": "恢复视频卡/瀑布流与主题头部；横屏仍走全屏。fullScreen阈值 remaining > max(round(total*2/3),1)，不是固定秒数。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.move_station_full",
+          "condition": "竖屏 fullScreenTransition=true；横屏 transitionType非空",
+          "visual": "全屏MOVE_STATION：环倒计时+图标/AB示意+标题；标题MOVE STATION/MOVE ZONE换行。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 296,
+              "symbol": "showTransitionDesignState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.move_station_cards_tail",
+          "condition": "竖屏fullScreenTransition=false",
+          "visual": "恢复视频卡/瀑布流与主题头部；横屏仍走全屏。fullScreen阈值 remaining > max(round(total*2/3),1)，不是固定秒数。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.move_zone_full",
+          "condition": "竖屏 fullScreenTransition=true；横屏 transitionType非空",
+          "visual": "全屏MOVE_ZONE：环倒计时+图标/AB示意+标题；标题MOVE STATION/MOVE ZONE换行。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 296,
+              "symbol": "showTransitionDesignState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.move_zone_cards_tail",
+          "condition": "竖屏fullScreenTransition=false",
+          "visual": "恢复视频卡/瀑布流与主题头部；横屏仍走全屏。fullScreen阈值 remaining > max(round(total*2/3),1)，不是固定秒数。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.hydrate_full",
+          "condition": "竖屏 fullScreenTransition=true；横屏 transitionType非空",
+          "visual": "全屏HYDRATE：环倒计时+图标/AB示意+标题；标题MOVE STATION/MOVE ZONE换行。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 296,
+              "symbol": "showTransitionDesignState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.hydrate_cards_tail",
+          "condition": "竖屏fullScreenTransition=false",
+          "visual": "恢复视频卡/瀑布流与主题头部；横屏仍走全屏。fullScreen阈值 remaining > max(round(total*2/3),1)，不是固定秒数。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+              "line": 186,
+              "symbol": "updateTrainingPlayback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.work_full",
+          "condition": "空动作屏等生成WORK transition",
+          "visual": "暗底白环、WORK标题，无icon。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+              "line": 321,
+              "symbol": "updateTransitionDesignControls",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "PLAYBACK.switch_set_rest_label",
+          "condition": "SWITCH课程组间rest分支",
+          "visual": "静态stageProgress/transitionType仍写SWITCH，不私自改REST；登记待确认。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingTimelineController.java",
+              "line": 76,
+              "symbol": "buildSwitchPodRunningState",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    },
+    {
+      "id": "FINISH",
+      "target_owner": "android_native_phase_1",
+      "xml_roots": [
+        {
+          "id": "finishPanel",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 453,
+          "end_line": 494
+        },
+        {
+          "id": "finishLogoImage",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 471,
+          "end_line": 479
+        },
+        {
+          "id": "finishFallbackText",
+          "file": "app/src/main/res/layout/activity_main.xml",
+          "line": 481,
+          "end_line": 492
+        }
+      ],
+      "controller_entries": [
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+          "line": 373,
+          "symbol": "showFinishState",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+          "line": 442,
+          "symbol": "bindFinishContent",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+          "line": 485,
+          "symbol": "showFinishFallback",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+          "line": 399,
+          "symbol": "returnToScheduleListAfterFinish",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivityHorizontalProgressController.java",
+          "line": 173,
+          "symbol": "showHorizontalFinishState",
+          "evidence_kind": "static_code"
+        },
+        {
+          "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+          "line": 73,
+          "symbol": "prepareFinishContentLayout",
+          "evidence_kind": "static_code"
+        }
+      ],
+      "dynamic_layout": [
+        "复用verticalPlaybackPanel内的finishPanel，横屏也走此容器；隐藏计时、滚动视频等。",
+        "logo FIT_CENTER；竖maxWidth clamp(shortSide*.7,220dp,560dp)，maxHeight clamp(shortSide*.38,120dp,320dp)；横对应width*.46 360..900dp、height*.38 220..460dp。",
+        "最终祝贺页面与PLAYBACK.cooldown_ready_finish不同；scheduleFinishReturn登记30秒回课表。"
+      ],
+      "fonts_colors_dimensions": [
+        "res/values/colors.xml、themes.xml；XML 初值见 source-evidence.json。Java setTextSize(float) 为 sp，COMPLEX_UNIT_PX 为 px；dp() 使用 density，sp() 使用 scaledDensity。无项目内自定义字体，具体字形/fallback 依赖系统。",
+        "CONGRATULATION白色bold，运行时强制单行；横字号clamp(shortSide*.09,46sp,92sp)，竖*.085,30..52sp。"
+      ],
+      "remote_and_back": [
+        "没有本地确认/继续按钮；自动回课表。没有显式焦点恢复。",
+        "仅 SETTINGS 的 onBackPressed 有专门分支；其他页面调用 super.onBackPressed()。未发现自定义 DPAD/dispatchKeyEvent/nextFocus/requestFocus；不能据此认定返回会回课表、关闭覆盖层或发送 terminate。系统返回、保活重入与焦点路径待真机证据。"
+      ],
+      "resource_sources": [
+        "课程logoSource外部图片/本地缓存；未提供实际素材",
+        "tv_playback_background",
+        "end.mp3关联音效资源（未验证播放时机）"
+      ],
+      "states": [
+        {
+          "id": "FINISH.logo_loading",
+          "condition": "logoSource非空，异步图片未完成",
+          "visual": "image与祝贺文字都GONE，暂时空白，无spinner。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+              "line": 442,
+              "symbol": "bindFinishContent",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "FINISH.logo_success",
+          "condition": "图片加载成功",
+          "visual": "显示logo+CONGRATULATION，文字topMargin18dp。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+              "line": 442,
+              "symbol": "bindFinishContent",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "FINISH.logo_missing_or_error_offline",
+          "condition": "无logo或加载失败",
+          "visual": "logo隐藏，仅CONGRATULATION，文字topMargin0。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+              "line": 485,
+              "symbol": "showFinishFallback",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "FINISH.auto_return",
+          "condition": "结束显示后定时回调",
+          "visual": "30秒返回对应课表；未验证设备真实计时/重新进入。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivityInstallerAndAudioController.java",
+              "line": 368,
+              "symbol": "scheduleFinishReturn",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        },
+        {
+          "id": "FINISH.long_text_or_large_logo",
+          "condition": "系统字体/大logo/小viewport",
+          "visual": "单行固定文案与maxWidth/maxHeight；裁切未知，需同设备截图。",
+          "evidence": [
+            {
+              "file": "app/src/main/java/com/infini/tv/MainActivitySettingsPlanController.java",
+              "line": 73,
+              "symbol": "prepareFinishContentLayout",
+              "evidence_kind": "static_code"
+            }
+          ],
+          "evidence_kind": "static_code",
+          "screenshot": null,
+          "device_verified": false
+        }
+      ],
+      "device_screenshot_status": "missing",
+      "device_behavior_status": "not_run"
+    }
+  ],
+  "missing_evidence": [
+    {
+      "id": "EV-01",
+      "status": "missing",
+      "need": "旧APK文件或SHA256、实际安装版本、对应commit；目前只有源码声明版本。"
+    },
+    {
+      "id": "EV-02",
+      "status": "missing",
+      "need": "目标盒子型号/Android版本、物理和逻辑分辨率、density/scaledDensity/fontScale、语言、屏幕旋转/overscan/insets配置。"
+    },
+    {
+      "id": "EV-03",
+      "status": "missing",
+      "need": "八页各已登记状态的原尺寸截图；至少真实1/3/5竖屏与2/4横屏各一组，含0/1/3课表、加载失败、计划空/密集、设置错误、更新状态。"
+    },
+    {
+      "id": "EV-04",
+      "status": "missing",
+      "need": "遥控器逐键记录：初始焦点、四方向、OK、Back、长按、滚动、关闭设置后的焦点；播放预览/正式/暂停/结束/更新/课程计划分别记录。无需本轮录屏。"
+    },
+    {
+      "id": "EV-05",
+      "status": "missing",
+      "need": "匿名课程展示fixture与授权logo/视频hash；混排行、1/6/8/10卡、target长文本、缺媒体/坏媒体、空动作屏、各过渡首段/尾段截图。"
+    },
+    {
+      "id": "EV-06",
+      "status": "missing",
+      "need": "现有中文/英文/俄文环境截图及期望文案确认；区别系统UI翻译与用户课程文本，保留当前CONGRATULATION等拼写待批准。"
+    },
+    {
+      "id": "EV-07",
+      "status": "missing",
+      "need": "设置/课程计划/更新/transition同时存在的层级截图；系统安装权限与安装器截图仅由用户提供，不执行安装。"
+    },
+    {
+      "id": "EV-08",
+      "status": "pending_user_confirmation",
+      "need": "1:1截图比对的区域mask、像素容差、字体抗锯齿容差与已知缺陷处置；当前不自定通过阈值。"
+    }
+  ],
+  "i18n_gaps": [
+    "strings.xml只有app_name；未发现values-en/values-ru等locale目录，未发现res/font。",
+    "XML与Java直接硬编码中文/英文混排；UI文案含设置、课表、暂无视频、错误、PREVIEW/WORK/REST等；须后续独立批准后抽资源，本轮不修。",
+    "日期固定Locale.CHINA，数字/时长常用Locale.US；MB/s/SET/POD/站号展示与动态业务字段要分开。",
+    "CONGRATULATION、icon_cicle文件拼写、WAITING/PREVIEW等原样登记；不静默纠错。",
+    "齿轮为文本字形，不是固定icon资产；不同系统字体可能改变样式。QR/图片未见contentDescription资源。",
+    "长文本存在单行省略、autoSize、无省略但限行等不同策略；俄文字形与真实文本覆盖未验证。"
+  ],
+  "unresolved_static_differences": [
+    "需求提及选择屏幕/设置配置等能力，不等同旧UI实际提供按钮；当前扫码主导、设置仅两项。",
+    "课表badge辅助函数和drawable存在，但当前卡头只加入number/topic；不能把进行中/已结束标记当已呈现。",
+    "getReadyPanel、horizontalTransitionPanel、horizontalPlaceholderPanel有XML，但当前主路径多为隐藏/替代；不按XML占位文字发明页面。",
+    "显式行不足时normalizeRowLayouts会追加单列；renderer不硬截断5行。只登记布局边界，不重复课程业务审查。",
+    "PLAYBACK的冷身前FINISH和真正FINISH页面不同；暂停未见独立视觉遮罩。",
+    "overlay bringToFront与transition elevation24dp同时存在；静态不能保证最终盖住关系。",
+    "无自定义焦点图和除设置之外的返回处理；不能把Back实现为terminate或保证回课表。"
+  ],
+  "verification": {
+    "json_parse": "passed",
+    "source_reference_validation": "passed_all_registered_method_names_and_xml_ids_found",
+    "xml_parse": "passed",
+    "device_tests": "not_run",
+    "ui_tests": "not_run",
+    "tdd_red_green_refactor": "not_started_no_ui_authorized",
+    "screenshot_comparison": "blocked_missing_user_evidence"
+  }
+}

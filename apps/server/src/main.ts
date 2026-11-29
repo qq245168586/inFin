@@ -2,10 +2,11 @@ import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module.js";
 import { createCompatRequestHandler } from "./runtime/http-request-runtime.js";
+import { configuredSecret } from "./config/runtime-secrets.js";
 
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3100);
-const mqttAuthPassword = process.env.MQTT_AUTH_PASSWORD || process.env.MQTT_PASSWORD || "REDACTED_CONFIGURE_LOCALLY";
+const mqttAuthPassword = configuredSecret(process.env.MQTT_AUTH_PASSWORD !== undefined ? "MQTT_AUTH_PASSWORD" : "MQTT_PASSWORD");
 
 function readRequestText(request: any): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -36,7 +37,7 @@ async function handleMqttHttpAuth(request: any, response: any) {
   const password = String(payload.password || "").trim();
   const username = String(payload.username || "").trim();
   const clientId = String(payload.clientid || payload.clientId || "").trim();
-  const allowed = Boolean(password) && password === mqttAuthPassword;
+  const allowed = Boolean(mqttAuthPassword) && Boolean(password) && password === mqttAuthPassword;
 
   if (!allowed) {
     console.warn(

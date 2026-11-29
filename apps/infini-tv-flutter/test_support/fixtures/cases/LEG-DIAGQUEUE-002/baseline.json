@@ -1,0 +1,81 @@
+{
+  "caseId": "LEG-DIAGQUEUE-002",
+  "method": "outboxSurvivesRestartAndExpiresBySaveTime",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 51,
+    "endLine": 61,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void outboxSurvivesRestartAndExpiresBySaveTime() throws Exception {\n    File root = temp.newFolder(); DiagnosticOutbox queue = new DiagnosticOutbox(root, now::get);\n    JSONObject item = event().put(\"occurredAt\", \"2000-01-01T00:00:00Z\");\n    queue.save(item);\n    DiagnosticOutbox restarted = new DiagnosticOutbox(root, now::get);\n    assertEquals(1, restarted.pending().size());\n    assertEquals(item.getString(\"id\"), restarted.read(restarted.pending().get(0)).getString(\"id\"));\n    now.addAndGet(DiagnosticOutbox.RETENTION_MS - 1);\n    assertEquals(1, restarted.pending().size());\n    now.incrementAndGet(); assertTrue(restarted.pending().isEmpty());\n  }",
+  "methodSha256": "f00da85ac71710030edb6421d1328e9f1d417c68c093b82fd550d6d698a816fb",
+  "inputSource": "@Test public void outboxSurvivesRestartAndExpiresBySaveTime() throws Exception {\n    File root = temp.newFolder(); DiagnosticOutbox queue = new DiagnosticOutbox(root, now::get);\n    JSONObject item = event().put(\"occurredAt\", \"2000-01-01T00:00:00Z\");\n    queue.save(item);\n    DiagnosticOutbox restarted = new DiagnosticOutbox(root, now::get);\n    assertEquals(1, restarted.pending().size());\n    assertEquals(item.getString(\"id\"), restarted.read(restarted.pending().get(0)).getString(\"id\"));\n    now.addAndGet(DiagnosticOutbox.RETENTION_MS - 1);\n    assertEquals(1, restarted.pending().size());\n    now.incrementAndGet(); assertTrue(restarted.pending().isEmpty());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, restarted.pending().size())",
+      "argumentsSource": [
+        "1",
+        "restarted.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "restarted.pending().size()"
+      },
+      "line": 56
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(item.getString(\"id\"), restarted.read(restarted.pending().get(0)).getString(\"id\"))",
+      "argumentsSource": [
+        "item.getString(\"id\")",
+        "restarted.read(restarted.pending().get(0)).getString(\"id\")"
+      ],
+      "semantics": {
+        "expectedSource": "item.getString(\"id\")",
+        "actualSource": "restarted.read(restarted.pending().get(0)).getString(\"id\")"
+      },
+      "line": 57
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, restarted.pending().size())",
+      "argumentsSource": [
+        "1",
+        "restarted.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "restarted.pending().size()"
+      },
+      "line": 59
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(restarted.pending().isEmpty())",
+      "argumentsSource": [
+        "restarted.pending().isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "restarted.pending().isEmpty()"
+      },
+      "line": 60
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "DiagnosticOutbox.RETENTION_MS"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

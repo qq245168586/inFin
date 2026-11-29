@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 1,
+  "caseId": "SESSION-03",
+  "status": "specified-not-run",
+  "oracle": "authored-literal-specification",
+  "reviewer": null,
+  "boundary": "applyCurrentPlaybackSession while syncing; terminal before subsequent sync reconciliation",
+  "sources": [
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryHttpTransport.java",
+      "symbols": [
+        "parseCurrentPlaybackSession",
+        "parsePlaybackSessionSnapshot"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "79950f38e26cf39c8c31cbadc779624958032c76ba9cab10e2e589dbc2602203",
+      "excerpts": [
+        {
+          "symbol": "parseCurrentPlaybackSession",
+          "startLine": 130,
+          "endLine": 149,
+          "text": "\n\n  protected CurrentPlaybackSession parseCurrentPlaybackSession(JSONObject response) {\n    if (response == null) {\n      return new CurrentPlaybackSession(0L, null);\n    }\n    long serverNowMs = response.optLong(\"serverNowMs\", 0L);\n    JSONObject sessionObject = response.optJSONObject(\"session\");\n    if (sessionObject == null) {\n      JSONObject dataObject = response.optJSONObject(\"data\");\n      if (dataObject != null) {\n        serverNowMs = dataObject.optLong(\"serverNowMs\", serverNowMs);\n        sessionObject = dataObject.optJSONObject(\"session\");\n      }\n    }\n    if (sessionObject == null) {\n      return new CurrentPlaybackSession(serverNowMs, null);\n    }\n    return new CurrentPlaybackSession(serverNowMs, parsePlaybackSessionSnapshot(sessionObject));\n  }",
+          "sha256": "532ff366e3872e77fa5795161885990aa039a2f807cd9a70f56d5212c970ed57"
+        },
+        {
+          "symbol": "parsePlaybackSessionSnapshot",
+          "startLine": 149,
+          "endLine": 167,
+          "text": "\n\n  protected PlaybackSessionSnapshot parsePlaybackSessionSnapshot(JSONObject sessionObject) {\n    if (sessionObject == null) {\n      return null;\n    }\n    return new PlaybackSessionSnapshot(\n        sessionObject.optString(\"id\", sessionObject.optString(\"sessionId\", \"\")),\n        sessionObject.optString(\"state\", \"\"),\n        sessionObject.optInt(\"version\", 0),\n        sessionObject.optString(\"scheduleId\", \"\"),\n        sessionObject.optInt(\"courseId\", 0),\n        sessionObject.optString(\"bundleChecksum\", \"\"),\n        sessionObject.optLong(\"serverStartAtMs\", 0L),\n        sessionObject.optLong(\"pausedAccumulatedMs\", 0L),\n        sessionObject.optLong(\"pausedAtMs\", 0L),\n        sessionObject.optLong(\"endedAtMs\", 0L),\n        sessionObject.optLong(\"terminatedAtMs\", 0L));\n  }",
+          "sha256": "069d29b74222588d0edd6813dd11a7b6c28d8afe1700fab746673553bd36ea28"
+        }
+      ]
+    },
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+      "symbols": [
+        "applyCurrentPlaybackSession",
+        "applyPlaybackSessionToSchedule",
+        "updateSessionClock"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "f62a2748396fe8fce079f361859244890abb77fb1bfbe65d10d4e12d02953de7",
+      "excerpts": [
+        {
+          "symbol": "applyCurrentPlaybackSession",
+          "startLine": 75,
+          "endLine": 187,
+          "text": "\n  protected void applyCurrentPlaybackSession(\n      TvScriptRepository.CurrentPlaybackSession result, String reason) {\n    if (result == null || result.session == null) {\n      if (pendingSessionApplyAfterSync || pendingTerminalSessionApply) {\n        Log.d(TAG, \"Current playback session is empty; clearing pending apply reason=\" + reason);\n        clearPendingSessionApply();\n        returnToScheduleListAfterFinish();\n      }\n      return;\n    }\n    TvScriptRepository.PlaybackSessionSnapshot session = result.session;\n    if (TextUtils.isEmpty(session.id)) {\n      return;\n    }\n    String state = session.state == null ? \"\" : session.state.toUpperCase(Locale.US);\n    if (activePlaybackSessionVersion > 0\n        && session.version > 0\n        && session.version <= activePlaybackSessionVersion\n        && TextUtils.equals(session.id, activePlaybackSessionId)) {\n      updateSessionClock(\n          result.serverNowMs,\n          result.requestStartedElapsedRealtimeMs,\n          result.responseReceivedElapsedRealtimeMs);\n      if (isTerminalPlaybackSessionState(state)) {\n        clearPendingSessionApply();\n        applyPlaybackSessionFields(session);\n        returnToScheduleListAfterFinish();\n      }\n      return;\n    }\n\n    Log.d(\n        TAG,\n        \"Applying playback session reason=\"\n            + reason\n            + \" id=\"\n            + session.id\n            + \" version=\"\n            + session.version\n            + \" state=\"\n            + session.state);\n\n    updateSessionClock(\n        result.serverNowMs,\n        result.requestStartedElapsedRealtimeMs,\n        result.responseReceivedElapsedRealtimeMs);\n    if (\"PREVIEW\".equals(state)\n        && !previewMode\n        && activePlaybackItem != null\n        && TextUtils.equals(session.id, activePlaybackSessionId)\n        && (\"RUNNING\".equals(activePlaybackSessionState) || \"PAUSED\".equals(activePlaybackSessionState))) {\n      Log.d(TAG, \"Ignoring stale PREVIEW session after active playback started id=\" + session.id);\n      return;\n    }\n\n    if (\"TERMINATED\".equals(state)) {\n      clearPendingSessionApply();\n      applyPlaybackSessionFields(session);\n      returnToScheduleListAfterFinish();\n      return;\n    }\n\n    if (\"ENDED\".equals(state)) {\n      clearPendingSessionApply();\n      if (TextUtils.equals(session.id, activePlaybackSessionId) && activePlaybackItem != null) {\n        applyPlaybackSessionFields(session);\n        showFinishState();\n        stopPlaybackLoop();\n      } else {\n        applyPlaybackSessionFields(session);\n        returnToScheduleListAfterFinish();\n      }\n      return;\n    }\n\n    if (pendingTerminalSessionApply\n        && (TextUtils.isEmpty(pendingTerminalPlaybackSessionId)\n            || TextUtils.equals(pendingTerminalPlaybackSessionId, session.id))) {\n      Log.d(\n          TAG,\n          \"Ignoring non-terminal current session while terminal apply is pending id=\"\n              + session.id\n              + \" state=\"\n              + state\n              + \" reason=\"\n              + reason);\n      returnToScheduleListAfterFinish();\n      return;\n    }\n\n    if (syncInProgress) {\n      markPendingSessionApply(reason);\n      Log.d(\n          TAG,\n          \"Deferring non-terminal playback session until schedule sync completes id=\"\n              + session.id\n              + \" state=\"\n              + state\n              + \" reason=\"\n              + reason);\n      return;\n    }\n\n    clearPendingSessionApply();\n\n    resolveRemoteSchedule(\n        session.scheduleId,\n        session.courseId,\n        0L,\n        session.bundleChecksum,\n        item -> applyPlaybackSessionToSchedule(item, session, result.serverNowMs));\n  }",
+          "sha256": "1ec3dbadc822c53063b63fb06ae145337dd162a7442037409a6626e6c1e139dc"
+        },
+        {
+          "symbol": "applyPlaybackSessionToSchedule",
+          "startLine": 187,
+          "endLine": 228,
+          "text": "\n\n  protected void applyPlaybackSessionToSchedule(\n      TvScheduleItem item, TvScriptRepository.PlaybackSessionSnapshot session, long serverNowMs) {\n    if (item == null || session == null) {\n      return;\n    }\n    hideCoursePlanPanel();\n    if (sessionServerNowBaseMs <= 0L || sessionServerNowBaseElapsedRealtimeMs <= 0L) {\n      updateSessionClock(serverNowMs);\n    }\n    applyPlaybackSessionFields(session);\n    activePlaybackItem = item;\n    activeBundleChecksum =\n        !TextUtils.isEmpty(session.bundleChecksum) ? session.bundleChecksum : item.contentChecksum;\n    resetAudioCueTracking();\n    resetPlaybackStateCaches();\n\n    String state = activePlaybackSessionState.toUpperCase(Locale.US);\n    if (\"PREVIEW\".equals(state)) {\n      previewMode = true;\n      playbackPaused = false;\n      playbackLoopRunning = false;\n      playbackHandler.removeCallbacks(playbackTicker);\n      renderPreviewState();\n      dispatchScreenHeartbeat(false);\n      return;\n    }\n\n    previewMode = false;\n    playbackPaused = \"PAUSED\".equals(state);\n    accumulatedPauseElapsedRealtimeMs = 0L;\n    pauseStartedElapsedRealtimeMs = 0L;\n    frozenElapsedMs = currentSessionPlaybackElapsedMs();\n    refreshPlayback();\n    playbackHandler.removeCallbacks(playbackTicker);\n    playbackLoopRunning = !playbackPaused;\n    if (playbackLoopRunning) {\n      playbackHandler.postDelayed(playbackTicker, nextPlaybackTickDelayMs());\n    }\n    dispatchScreenHeartbeat(false);\n  }",
+          "sha256": "e77b32b08163b7bacdff045f3badf2c73ec6d58348c95fed455b91dc2e1d66af"
+        },
+        {
+          "symbol": "updateSessionClock",
+          "startLine": 228,
+          "endLine": 232,
+          "text": "\n\n  protected void updateSessionClock(long serverNowMs) {\n    updateSessionClock(serverNowMs, 0L, 0L);\n  }",
+          "sha256": "623fbc9c344451e0f581f6ce10592d080255a1010be461011a8e6f849a97d89c"
+        }
+      ]
+    },
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/MainActivityRemotePlaybackController.java",
+      "symbols": [
+        "terminateCourseFromRemote"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "a1b871abbee709368a027968045e26d8a0b0f47cba491c3171cdbf3c4e7480a2",
+      "excerpts": [
+        {
+          "symbol": "terminateCourseFromRemote",
+          "startLine": 218,
+          "endLine": 228,
+          "text": "\n\n  protected void terminateCourseFromRemote(\n      String scheduleId, int courseId, String playbackSessionId) {\n    dispatchIntent(new TvIntent.FinishPlayback());\n    bringPlaybackUiToFront();\n    hideCoursePlanPanel();\n    markPendingTerminalSessionApply(\"terminate_course\", playbackSessionId);\n    returnToScheduleListAfterFinish();\n    requestCurrentPlaybackSession(\"terminate_course\");\n  }",
+          "sha256": "b341bcbcd0c91d1f07d1c9bf4abe13a303954370e83fc90f9f8ad74b20b0127c"
+        }
+      ]
+    },
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/MainActivitySessionInfrastructureController.java",
+      "symbols": [
+        "correctedServerNowMs",
+        "currentSessionPlaybackElapsedMs"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "e7e5e955c238e706ba839d779d86c115a3a1a39de1c979b861795d02dc4f8cf9",
+      "excerpts": [
+        {
+          "symbol": "correctedServerNowMs",
+          "startLine": 249,
+          "endLine": 256,
+          "text": "\n\n  protected long correctedServerNowMs() {\n    if (sessionServerNowBaseMs <= 0L || sessionServerNowBaseElapsedRealtimeMs <= 0L) {\n      return System.currentTimeMillis();\n    }\n    return sessionServerNowBaseMs + Math.max(SystemClock.elapsedRealtime() - sessionServerNowBaseElapsedRealtimeMs, 0L);\n  }",
+          "sha256": "ec997ab99753c68d340dc14b90689cfe15a133d19a5f74d9b976fadf183002d0"
+        },
+        {
+          "symbol": "currentSessionPlaybackElapsedMs",
+          "startLine": 256,
+          "endLine": 274,
+          "text": "\n\n  protected long currentSessionPlaybackElapsedMs() {\n    if (sessionServerStartAtMs <= 0L) {\n      return 0L;\n    }\n    String state = activePlaybackSessionState == null ? \"\" : activePlaybackSessionState.toUpperCase(Locale.US);\n    long effectiveNowMs;\n    if (\"PAUSED\".equals(state) && sessionPausedAtMs > 0L) {\n      effectiveNowMs = sessionPausedAtMs;\n    } else if (\"ENDED\".equals(state) && sessionEndedAtMs > 0L) {\n      effectiveNowMs = sessionEndedAtMs;\n    } else if (\"TERMINATED\".equals(state) && sessionTerminatedAtMs > 0L) {\n      effectiveNowMs = sessionTerminatedAtMs;\n    } else {\n      effectiveNowMs = correctedServerNowMs();\n    }\n    return Math.max(effectiveNowMs - sessionServerStartAtMs - Math.max(sessionPausedAccumulatedMs, 0L), 0L);\n  }",
+          "sha256": "dd8d22b4abcefb690d34d138ed88b9034de581ba1f11f479cd9122bd7040404f"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "terminal-before-sync-completes",
+      "input": {
+        "identity": {
+          "accountNamespace": "venue-test",
+          "deviceId": "TV-TEST-1",
+          "screenNumber": 1
+        },
+        "syncInProgress": true,
+        "pendingSessionApplyAfterSync": true,
+        "pendingTerminalSessionApply": false,
+        "activePlaybackSessionId": "",
+        "activePlaybackSessionVersion": 0,
+        "events": [
+          {
+            "at": 1200,
+            "action": "deliver current-1"
+          },
+          {
+            "at": 2000,
+            "action": "sync completes and requests current-2"
+          },
+          {
+            "at": 2200,
+            "action": "deliver current-2"
+          }
+        ]
+      },
+      "http": [
+        {
+          "id": "current-1",
+          "request": {
+            "method": "GET",
+            "target": "/infini/api/tv/playback-sessions/current?accountNamespace=venue-test&deviceId=TV-TEST-1&screenNumber=1",
+            "headers": {
+              "Host": "fixture.invalid",
+              "Accept": "application/json",
+              "X-Infini-Client": "tv-android",
+              "X-Infini-App-Version": "fixture-1"
+            },
+            "bodyText": "",
+            "raw": "GET /infini/api/tv/playback-sessions/current?accountNamespace=venue-test&deviceId=TV-TEST-1&screenNumber=1 HTTP/1.1\r\nHost: fixture.invalid\r\nAccept: application/json\r\nX-Infini-Client: tv-android\r\nX-Infini-App-Version: fixture-1\r\n\r\n"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "{\"serverNowMs\":101000,\"session\":{\"id\":\"session-test-a\",\"state\":\"TERMINATED\",\"version\":3,\"scheduleId\":\"schedule-test-a\",\"courseId\":101,\"bundleChecksum\":\"fixture-bundle-a\",\"serverStartAtMs\":70000,\"pausedAccumulatedMs\":2000,\"pausedAtMs\":0,\"endedAtMs\":0,\"terminatedAtMs\":101000}}",
+            "raw": "HTTP/1.1 200 Fixture\r\nContent-Type: application/json\r\n\r\n{\"serverNowMs\":101000,\"session\":{\"id\":\"session-test-a\",\"state\":\"TERMINATED\",\"version\":3,\"scheduleId\":\"schedule-test-a\",\"courseId\":101,\"bundleChecksum\":\"fixture-bundle-a\",\"serverStartAtMs\":70000,\"pausedAccumulatedMs\":2000,\"pausedAtMs\":0,\"endedAtMs\":0,\"terminatedAtMs\":101000}}"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        },
+        {
+          "id": "current-2",
+          "request": {
+            "method": "GET",
+            "target": "/infini/api/tv/playback-sessions/current?accountNamespace=venue-test&deviceId=TV-TEST-1&screenNumber=1",
+            "headers": {
+              "Host": "fixture.invalid",
+              "Accept": "application/json",
+              "X-Infini-Client": "tv-android",
+              "X-Infini-App-Version": "fixture-1"
+            },
+            "bodyText": "",
+            "raw": "GET /infini/api/tv/playback-sessions/current?accountNamespace=venue-test&deviceId=TV-TEST-1&screenNumber=1 HTTP/1.1\r\nHost: fixture.invalid\r\nAccept: application/json\r\nX-Infini-Client: tv-android\r\nX-Infini-App-Version: fixture-1\r\n\r\n"
+          },
+          "response": {
+            "status": 200,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "bodyText": "{\"serverNowMs\":102000,\"session\":{\"id\":\"session-test-a\",\"state\":\"TERMINATED\",\"version\":3,\"scheduleId\":\"schedule-test-a\",\"courseId\":101,\"bundleChecksum\":\"fixture-bundle-a\",\"serverStartAtMs\":70000,\"pausedAccumulatedMs\":2000,\"pausedAtMs\":0,\"endedAtMs\":0,\"terminatedAtMs\":101000}}",
+            "raw": "HTTP/1.1 200 Fixture\r\nContent-Type: application/json\r\n\r\n{\"serverNowMs\":102000,\"session\":{\"id\":\"session-test-a\",\"state\":\"TERMINATED\",\"version\":3,\"scheduleId\":\"schedule-test-a\",\"courseId\":101,\"bundleChecksum\":\"fixture-bundle-a\",\"serverStartAtMs\":70000,\"pausedAccumulatedMs\":2000,\"pausedAtMs\":0,\"endedAtMs\":0,\"terminatedAtMs\":101000}}"
+          },
+          "transport": {
+            "origin": "https://fixture.invalid",
+            "delivery": "in-process-raw-response; no DNS or network",
+            "ignoredTransportHeaders": [
+              "Connection",
+              "Accept-Encoding",
+              "User-Agent"
+            ],
+            "apiBasePath": "/infini/api"
+          }
+        }
+      ],
+      "expected": {
+        "orderedEffects": [
+          "HTTP current-1",
+          "UPDATE clock",
+          "CLEAR pending session/terminal",
+          "APPLY TERMINATED version=3",
+          "RETURN to schedule",
+          "SYNC completed",
+          "HTTP current-2",
+          "UPDATE clock",
+          "CLEAR pending session/terminal",
+          "APPLY TERMINATED version=3",
+          "RETURN to schedule"
+        ],
+        "counts": {
+          "http": 2,
+          "playbackRefresh": 0,
+          "playerStart": 0,
+          "resolveSchedule": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ],
+        "state": {
+          "pendingSessionApplyAfterSync": false,
+          "pendingTerminalSessionApply": false,
+          "surface": "schedule"
+        }
+      }
+    }
+  ],
+  "pendingEvidence": [
+    "Late onPrepared/download callback generation guard is not proven by this variant; requires baseline device/adapter and candidate race test",
+    "RETURN to schedule is a boundary port; its internal UI/render cleanup is not tested here"
+  ],
+  "comparison": {
+    "orderedEffects": "exact order at stated boundary; internal UI calls are outside boundary",
+    "normalizationWhitelist": [],
+    "unspecifiedFields": "not permission to ignore a captured business field"
+  }
+}

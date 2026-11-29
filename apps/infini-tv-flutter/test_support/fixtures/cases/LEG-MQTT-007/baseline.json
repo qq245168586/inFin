@@ -1,0 +1,54 @@
+{
+  "caseId": "LEG-MQTT-007",
+  "method": "getSubscribedTopics_usesBoundOrUnboundRoutes",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 130,
+    "endLine": 138,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void getSubscribedTopics_usesBoundOrUnboundRoutes() {\n    assertEquals(\n        \"infini/tv/control/venue-a\",\n        new TestMqttManager(\" Venue-A \", true, new RecordingListener()).topics().get(0));\n    assertEquals(\n        \"infini/tv/control/__unbound__\",\n        new TestMqttManager(\"\", false, new RecordingListener()).topics().get(0));\n  }",
+  "methodSha256": "b36b41cc2ec6eed0e42863e6b6487a4301442a322f46b19389b4bed230be8b38",
+  "inputSource": "@Test\n  public void getSubscribedTopics_usesBoundOrUnboundRoutes() {\n    assertEquals(\n        \"infini/tv/control/venue-a\",\n        new TestMqttManager(\" Venue-A \", true, new RecordingListener()).topics().get(0));\n    assertEquals(\n        \"infini/tv/control/__unbound__\",\n        new TestMqttManager(\"\", false, new RecordingListener()).topics().get(0));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        \"infini/tv/control/venue-a\",\n        new TestMqttManager(\" Venue-A \", true, new RecordingListener()).topics().get(0))",
+      "argumentsSource": [
+        "\"infini/tv/control/venue-a\"",
+        "new TestMqttManager(\" Venue-A \", true, new RecordingListener()).topics().get(0)"
+      ],
+      "semantics": {
+        "expectedSource": "\"infini/tv/control/venue-a\"",
+        "actualSource": "new TestMqttManager(\" Venue-A \", true, new RecordingListener()).topics().get(0)"
+      },
+      "line": 132
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        \"infini/tv/control/__unbound__\",\n        new TestMqttManager(\"\", false, new RecordingListener()).topics().get(0))",
+      "argumentsSource": [
+        "\"infini/tv/control/__unbound__\"",
+        "new TestMqttManager(\"\", false, new RecordingListener()).topics().get(0)"
+      ],
+      "semantics": {
+        "expectedSource": "\"infini/tv/control/__unbound__\"",
+        "actualSource": "new TestMqttManager(\"\", false, new RecordingListener()).topics().get(0)"
+      },
+      "line": 135
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

@@ -1,0 +1,45 @@
+{
+  "caseId": "LEG-TIMELINE-006",
+  "method": "build_switchPodDisplaysSetRestAsSwitch",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/player/TimelinePlannerTest.java",
+    "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json",
+    "startLine": 100,
+    "endLine": 112,
+    "fileSha256": "599b81b42875fcba1ffb75f9bee54a431050e5e5654134d05e6f93e7e8772f0f",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void build_switchPodDisplaysSetRestAsSwitch() {\n    CourseScript course = CourseScriptFixtures.switchPairMultiSetCourse();\n    List<String> transitions = new ArrayList<>();\n\n    for (PlaybackStep step : new TimelinePlanner().build(course)) {\n      if (\"POD_REST\".equals(step.stage) && step.overlayText != null && !step.overlayText.isEmpty()) {\n        transitions.add(step.overlayText);\n      }\n    }\n\n    assertEquals(Arrays.asList(\"SWITCH\", \"SWITCH\", \"SWITCH\"), transitions);\n  }",
+  "methodSha256": "4345946c2b688d27dc9673d76af63487b307761e737c52ab76d18ed7cf180e5f",
+  "inputSource": "@Test\n  public void build_switchPodDisplaysSetRestAsSwitch() {\n    CourseScript course = CourseScriptFixtures.switchPairMultiSetCourse();\n    List<String> transitions = new ArrayList<>();\n\n    for (PlaybackStep step : new TimelinePlanner().build(course)) {\n      if (\"POD_REST\".equals(step.stage) && step.overlayText != null && !step.overlayText.isEmpty()) {\n        transitions.add(step.overlayText);\n      }\n    }\n\n    assertEquals(Arrays.asList(\"SWITCH\", \"SWITCH\", \"SWITCH\"), transitions);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(Arrays.asList(\"SWITCH\", \"SWITCH\", \"SWITCH\"), transitions)",
+      "argumentsSource": [
+        "Arrays.asList(\"SWITCH\", \"SWITCH\", \"SWITCH\")",
+        "transitions"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(\"SWITCH\", \"SWITCH\", \"SWITCH\")",
+        "actualSource": "transitions"
+      },
+      "line": 111
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TimelinePlannerTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

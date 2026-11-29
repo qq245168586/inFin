@@ -35,11 +35,20 @@ function fail(response: ServerResponse, status: number, code: string, message: s
   sendJson(response, status, { code, message });
 }
 
+// Android's ApiClient identifies itself on these JSON/file-upload calls. Each route
+// keeps its existing device/venue checks; this header never establishes a session.
+const androidTvRequests = new Set([
+  "GET /api/tv/daily-bundle", "GET /api/tv/daily-checksum", "GET /api/tv/schedule-bundle",
+  "GET /api/tv/playback-sessions/current", "GET /api/app-packages",
+  "POST /api/tv/screens/bind", "POST /api/tv/screens/heartbeat", "POST /api/tv/diagnostics"
+]);
+
 /** All browser authentication runs before route handlers or writes; legacy/TV Bearer is untouched. */
 export async function handleBrowserAuthentication(request: IncomingMessage, response: ServerResponse, url: URL): Promise<boolean> {
   const route = url.pathname.match(/^\/api\/browser-auth\/([^/]+)\/(login|refresh|logout)$/);
   const selected = request.headers["x-infini-client"] ||
     (url.pathname === "/api/ops/mqtt/stream" && request.method === "GET" ? url.searchParams.get("browserClient") : "");
+  if (selected === "tv-android" && androidTvRequests.has(request.method + " " + url.pathname)) return false;
   if (!route && !selected) return false;
   response.setHeader("Cache-Control", "no-store");
   const client = route?.[1] || selected;

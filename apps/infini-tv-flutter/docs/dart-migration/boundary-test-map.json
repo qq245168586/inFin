@@ -1,0 +1,997 @@
+{
+  "schemaVersion": 1,
+  "count": 52,
+  "cases": [
+    {
+      "id": "DART_MODEL_001",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_MODEL_001 runtimeConstructorsPreservePayloadAndListIdentity",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "candidateSourceSha256": "74250ff66a3597fe92a2633b55ce861647e1e8ccdc5cb72da2ced5edcd0c827b"
+    },
+    {
+      "id": "DART_MODEL_002",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_MODEL_002 rotationBlankCheckRetainsJavaWhitespaceSemantics",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "candidateSourceSha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "id": "DART_MODEL_003",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_MODEL_003 cardTargetTrimsControlsButRetainsUnicodeWhitespace",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "candidateSourceSha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "id": "DART_MODEL_004",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_MODEL_004 scheduleDisplayUsesLegacyTrimForEveryField",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "candidateSourceSha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "id": "DART_SCREEN_001",
+      "featureId": "FEAT-TV-SCREEN",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_SCREEN_001 playableTextKeepsNbspAndRejectsNulInEachIdentityField",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "candidateSourceSha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "id": "DART_TEXT_001",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TEXT_001 trimRemovesOnlyLegacyBoundaryCodeUnits",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "candidateSourceSha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "id": "DART_TEXT_002",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TEXT_002 trimRetainsUnicodeWhitespaceAndSurrogatePairs",
+      "candidateSource": "packages/tv_core/test/course/text_normalization_test.dart",
+      "candidateSourceSha256": "2cd722f58520770dbbb748946a153c75b7a408f4625877a857d7f727e8431bf2"
+    },
+    {
+      "id": "DART_TIMELINE_001",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_001 singleCardSwitchRetainsLegacyDurationMismatch",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "DART_TIMELINE_002",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_002 waterfallSwitchKeepsPairTimingsAndWaterfallDuration",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "DART_TIMELINE_003",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_003 plannerKeepsStableOrderForZeroDurationTies",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "DART_TIMELINE_004",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_004 legacyTimelineDisplayResourcesRetainLiteralValues",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "DART_TIMELINE_005",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_005 plannerSkipsNullSetsWhenThereAreNoCards",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "candidateSourceSha256": "586bc063264ef6a375d7e64f609c437ec1795bdc5151003651010b358ac2f8f1"
+    },
+    {
+      "id": "DART_TIMELINE_006",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_006 plannerRejectsNullGroupIdInsteadOfMatchingOrSkipping",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "candidateSourceSha256": "586bc063264ef6a375d7e64f609c437ec1795bdc5151003651010b358ac2f8f1"
+    },
+    {
+      "id": "DART_TIMELINE_007",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_007 progressUsesLegacyWhitespaceForPlayableCards",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "candidateSourceSha256": "586bc063264ef6a375d7e64f609c437ec1795bdc5151003651010b358ac2f8f1"
+    },
+    {
+      "id": "DART_TIMELINE_008",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "DART_TIMELINE_008 widerIntegerTotalsDoNotReplicateJavaInt32Overflow",
+      "candidateSource": "packages/tv_core/test/timeline/parity_boundary_test.dart",
+      "candidateSourceSha256": "586bc063264ef6a375d7e64f609c437ec1795bdc5151003651010b358ac2f8f1"
+    },
+    {
+      "id": "G1_MODEL_001",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_MODEL_001 metadataDefaultsOnlyMissingOrBlankRotation",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "candidateSourceSha256": "74250ff66a3597fe92a2633b55ce861647e1e8ccdc5cb72da2ced5edcd0c827b"
+    },
+    {
+      "id": "G1_MODEL_002",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-003",
+        "LEG-TIMELINE-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-04"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_MODEL_002 podExplicitZeroAndUnknownEndingDoNotUseFallback",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "candidateSourceSha256": "74250ff66a3597fe92a2633b55ce861647e1e8ccdc5cb72da2ced5edcd0c827b"
+    },
+    {
+      "id": "G1_MODEL_003",
+      "featureId": "FEAT-TV-SCHEDULE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_MODEL_003 scheduleDisplayNullNormalizationAndTrimming",
+      "candidateSource": "packages/tv_core/test/course/model_boundary_test.dart",
+      "candidateSourceSha256": "74250ff66a3597fe92a2633b55ce861647e1e8ccdc5cb72da2ced5edcd0c827b"
+    },
+    {
+      "id": "G1_SCREEN_001",
+      "featureId": "FEAT-TV-SCREEN",
+      "relatedLegacyIds": [
+        "LEG-SCREEN-001",
+        "LEG-SCREEN-002"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_SCREEN_001 nullSourcesAreEmptyAndIdentityFieldsArePreserved",
+      "candidateSource": "packages/tv_core/test/course/effective_pod_screen_test.dart",
+      "candidateSourceSha256": "f6e4a6ff115e34b3e4cdfd9a237bf0041c11a2898659f6f26973a26e3f03b2c0"
+    },
+    {
+      "id": "G1_TIMELINE_001",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-002",
+        "LEG-PROGRESS-004"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_001 nullAndEmptyCoursesHaveNoProgress",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_002",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-001",
+        "LEG-PROGRESS-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_002 regularGridCountsLoopsNotCardsAndFreezesAtRest",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_003",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-005",
+        "LEG-PROGRESS-006",
+        "LEG-PROGRESS-007"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-03"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_003 switchMultipleSetsAndLoopsKeepIndependentPauses",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_004",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_004 screenWithMostWorkSegmentsWinsNotLongestDuration",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_005",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-001"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-01"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_005 missingGroupsAndScreensDoNotInventWork",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_006",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-001",
+        "LEG-SCREEN-001"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_006 blankCardsAndEmptySetListsStayEmpty",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_007",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-PROGRESS-002",
+        "LEG-PROGRESS-003"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-04"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_007 zeroWorkStillPreservesRealRestAndEnding",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_008",
+      "featureId": "FEAT-TV-PROGRESS",
+      "relatedLegacyIds": [
+        "LEG-SCREEN-002",
+        "LEG-PROGRESS-001"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_008 cardFilterAcceptsIdNameOrMediaIndependently",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_009",
+      "featureId": "FEAT-TV-SWITCH",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-005",
+        "LEG-PROGRESS-007"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-03"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_009 switchPairBoundariesAndInvalidRoundClamp",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_010",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-003",
+        "LEG-TIMELINE-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-04"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_010 legacyPlannerTitlesAndEndingKindsRemainDisplayText",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_011",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-001"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-01"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_011 plannerSkipsMissingLinkedGroupsAndMissingPhysicalScreen",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_012",
+      "featureId": "FEAT-TV-TIMELINE",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-06"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_012 plannerSameActionDoesNotEmitMoveStation",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_TIMELINE_013",
+      "featureId": "FEAT-TV-SWITCH",
+      "relatedLegacyIds": [
+        "LEG-TIMELINE-005",
+        "LEG-TIMELINE-006"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-03"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_TIMELINE_013 zeroSwitchRestsAndFallbackLoopDoNotAddTransitions",
+      "candidateSource": "packages/tv_core/test/timeline/timeline_boundary_test.dart",
+      "candidateSourceSha256": "1a71a652e6256a1717c7c447147145e5660cc79efab4a3dda2b147a2242add9f"
+    },
+    {
+      "id": "G1_LAYOUT_001",
+      "featureId": "FEAT-TV-LAYOUT",
+      "relatedLegacyIds": [
+        "LEG-LAYOUT-001",
+        "LEG-LAYOUT-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-02"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "candidateSourceSha256": "6ab20866b3bcb9900deb65309147c904840d04bf6057907d40e9fbf2fa389d77"
+    },
+    {
+      "id": "G1_LAYOUT_002",
+      "featureId": "FEAT-TV-LAYOUT",
+      "relatedLegacyIds": [
+        "LEG-LAYOUT-004"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-02"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "candidateSourceSha256": "6ab20866b3bcb9900deb65309147c904840d04bf6057907d40e9fbf2fa389d77"
+    },
+    {
+      "id": "G1_LAYOUT_003",
+      "featureId": "FEAT-TV-LAYOUT",
+      "relatedLegacyIds": [
+        "LEG-LAYOUT-003",
+        "LEG-LAYOUT-005"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-02"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+      "candidateSource": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "candidateSourceSha256": "6ab20866b3bcb9900deb65309147c904840d04bf6057907d40e9fbf2fa389d77"
+    },
+    {
+      "id": "G1_HEADERS_002",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_HEADERS_002_nbspIdentityRemainsPresentAndUntrimmed",
+      "candidateSource": "packages/tv_core/test/sync/http/legacy_whitespace_test.dart",
+      "candidateSourceSha256": "4eb954707d077f2fa5289949ec3fc7906b790bae985d9be01a94ffc235c73060"
+    },
+    {
+      "id": "G1_HEADERS_003",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_HEADERS_003_nulIdentityEdgesAreTrimmedAndEmptyValuesOmitted",
+      "candidateSource": "packages/tv_core/test/sync/http/legacy_whitespace_test.dart",
+      "candidateSourceSha256": "4eb954707d077f2fa5289949ec3fc7906b790bae985d9be01a94ffc235c73060"
+    },
+    {
+      "id": "G1_HEADERS_001",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [
+        "LEG-MEDIAHEADERS-001",
+        "LEG-MEDIAHEADERS-002"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+      "candidateSource": "packages/tv_core/test/sync/http/media_download_request_headers_test.dart",
+      "candidateSourceSha256": "ae4e6ee456e015eac13b820e60549f8fabe087f2ba6dc5e89dce979b1f28e68a"
+    },
+    {
+      "id": "G1_CACHE_003",
+      "featureId": "FEAT-TV-PLAYER",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_CACHE_003_injectedObservationsPreservePathsAndRejectUnreadableFiles",
+      "candidateSource": "packages/tv_core/test/sync/policy/dart_adapter_boundary_test.dart",
+      "candidateSourceSha256": "c3349e7c28235ca0f01e34fa19e08fa23936806ebeec54f44f02b27ac336967e"
+    },
+    {
+      "id": "G1_CACHE_004",
+      "featureId": "FEAT-TV-PLAYER",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_CACHE_004_invalidFileUrisNeverReachObservation",
+      "candidateSource": "packages/tv_core/test/sync/policy/dart_adapter_boundary_test.dart",
+      "candidateSourceSha256": "c3349e7c28235ca0f01e34fa19e08fa23936806ebeec54f44f02b27ac336967e"
+    },
+    {
+      "id": "G1_RETRY_002",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_RETRY_002_decimalLongParsingAndOverflowRemainLegacyCompatible",
+      "candidateSource": "packages/tv_core/test/sync/policy/dart_adapter_boundary_test.dart",
+      "candidateSourceSha256": "c3349e7c28235ca0f01e34fa19e08fa23936806ebeec54f44f02b27ac336967e"
+    },
+    {
+      "id": "G1_CACHE_005",
+      "featureId": "FEAT-TV-PLAYER",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_CACHE_005_nbspIsRetainedInObservedLocalPaths",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "candidateSourceSha256": "f349817058065985122586a4c7bc3fa8dc9ccb23d21fea165ae8f12aa1826bb2"
+    },
+    {
+      "id": "G1_CACHE_006",
+      "featureId": "FEAT-TV-PLAYER",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_CACHE_006_nulEdgesAreTrimmedBeforePathEligibility",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "candidateSourceSha256": "f349817058065985122586a4c7bc3fa8dc9ccb23d21fea165ae8f12aa1826bb2"
+    },
+    {
+      "id": "G1_RETRY_003",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_RETRY_003_nbspRetryAfterDoesNotBecomeDecimalSeconds",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "candidateSourceSha256": "f349817058065985122586a4c7bc3fa8dc9ccb23d21fea165ae8f12aa1826bb2"
+    },
+    {
+      "id": "G1_RETRY_004",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_RETRY_004_nulRetryAfterEdgesAreTrimmedBeforeDecimalParsing",
+      "candidateSource": "packages/tv_core/test/sync/policy/legacy_whitespace_test.dart",
+      "candidateSourceSha256": "f349817058065985122586a4c7bc3fa8dc9ccb23d21fea165ae8f12aa1826bb2"
+    },
+    {
+      "id": "G1_RETRY_001",
+      "featureId": "FEAT-TV-CACHE",
+      "relatedLegacyIds": [
+        "LEG-RETRY-001",
+        "LEG-RETRY-002"
+      ],
+      "relatedMainCaseIds": [
+        "CACHE-05"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "candidateSourceSha256": "8374b4f4b367fd9e9512225c763b0ce34e86c5d51f3582620fe58bdf12cc412e"
+    },
+    {
+      "id": "G1_CACHE_001",
+      "featureId": "FEAT-TV-PLAYER",
+      "relatedLegacyIds": [
+        "LEG-LOCALVIDEO-001",
+        "LEG-LOCALVIDEO-002"
+      ],
+      "relatedMainCaseIds": [
+        "CACHE-02"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "candidateSourceSha256": "8374b4f4b367fd9e9512225c763b0ce34e86c5d51f3582620fe58bdf12cc412e"
+    },
+    {
+      "id": "G1_CACHE_002",
+      "featureId": "FEAT-TV-SCREEN",
+      "relatedLegacyIds": [
+        "LEG-MEDIAPOLICY-001",
+        "LEG-MEDIAPOLICY-002"
+      ],
+      "relatedMainCaseIds": [
+        "COURSE-01"
+      ],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+      "candidateSource": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "candidateSourceSha256": "8374b4f4b367fd9e9512225c763b0ce34e86c5d51f3582620fe58bdf12cc412e"
+    },
+    {
+      "id": "G1_HTTP_001",
+      "featureId": "FEAT-TV-HTTP",
+      "relatedLegacyIds": [
+        "LEG-FALLBACK-002",
+        "LEG-FALLBACK-004"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "candidateSourceSha256": "ae954371ebed27744580315e5fb70071a8e7cf3251b007afa0b566064cb5af6b"
+    },
+    {
+      "id": "G1_HTTP_002",
+      "featureId": "FEAT-TV-HTTP",
+      "relatedLegacyIds": [
+        "LEG-FALLBACK-003"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+      "candidateSource": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "candidateSourceSha256": "ae954371ebed27744580315e5fb70071a8e7cf3251b007afa0b566064cb5af6b"
+    },
+    {
+      "id": "G1_REDUCER_002",
+      "featureId": "FEAT-TV-SESSION",
+      "relatedLegacyIds": [],
+      "relatedMainCaseIds": [],
+      "classification": "additional-dart-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_REDUCER_002_runtimeConstructedIntentsAndStateCopiesRemainImmutable",
+      "candidateSource": "packages/tv_core/test/presentation/state_boundary_test.dart",
+      "candidateSourceSha256": "d8a2ffa84a6d275c4801b8c2e9f243580bfe7e4713e8e491986335c6eb88fd59"
+    },
+    {
+      "id": "G1_REDUCER_001",
+      "featureId": "FEAT-TV-SESSION",
+      "relatedLegacyIds": [
+        "LEG-REDUCER-001",
+        "LEG-REDUCER-002",
+        "LEG-REDUCER-003"
+      ],
+      "relatedMainCaseIds": [],
+      "classification": "preserved-boundary",
+      "migratedLegacyCase": false,
+      "featureComplete": false,
+      "eligibleForPlaybackEvaluatorApproval": false,
+      "baseline": {
+        "result": "not-run",
+        "reason": "Boundary case, not an original Android test method"
+      },
+      "candidateTest": "G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+      "candidateSource": "packages/tv_core/test/presentation/tv_reducer_test.dart",
+      "candidateSourceSha256": "94a856c4f8e843a3509b9b70c8b04a35415b5f505df2deac052140c4aa9e5b28"
+    }
+  ]
+}

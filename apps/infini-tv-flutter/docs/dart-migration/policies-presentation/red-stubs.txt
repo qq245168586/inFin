@@ -1,0 +1,121 @@
+// packages/tv_core/lib/src/playback/format/time_display_formatter.dart
+abstract final class TimeDisplayFormatter {
+  static String formatCountdownSeconds(int seconds) => '';
+  static String formatClockCountdown(int seconds) => '';
+}
+
+// packages/tv_core/lib/src/playback/layout/training_layout_calculator.dart
+abstract final class TrainingLayoutCalculator {
+  static int calculateWideRowHeight(int contentWidth, int minimumWidth, int minimumHeight) => 0;
+  static int calculateGridRowHeight(int contentWidth, int columnGap, int minimumColumnWidth, int minimumPreviewWidth, int minimumHeight) => 0;
+  static int calculateFitRowHeight(int cardCount, int columns, int rowCount, int rowGap, int viewportHeight, int extraChromeHeight, int minimumAvailableHeight, int minimumFitHeight, int aspectHeight, int minimumResultHeight) => 0;
+  static int calculateRowGap(int rowCount, int compactGap, int mediumGap, int regularGap) => 0;
+  static List<int> normalizeRowLayouts(List<int>? rowLayouts, int cardCount) => [];
+  static List<int> calculateRowHeights(List<int>? rowLayouts, int rowGap, int viewportHeight, int wideRowHeight, int gridRowHeight, int viewportPadding, int minimumAvailableHeight, int minimumScaledHeight, int minimumOverflowHeight) => [];
+}
+
+// packages/tv_core/lib/src/sync/http/media_download_request_headers.dart
+import 'package:tv_contracts/tv_contracts.dart';
+
+abstract final class MediaDownloadRequestHeaders {
+  static const headerIntent = Headers.mediaIntent;
+  static const headerDeviceId = Headers.deviceId;
+  static const headerScreenNumber = Headers.screenNumber;
+  static const headerChecksum = Headers.mediaChecksum;
+  static const headerAppVersion = Headers.appVersion;
+  static Map<String, String> create(String? deviceId, int screenNumber, String? checksum, String? appVersion) => {};
+}
+
+// packages/tv_core/lib/src/sync/policy/local_video_playback_policy.dart
+/// A platform adapter supplies one observation; business code never opens files.
+final class LocalFileObservation {
+  const LocalFileObservation({required this.absolutePath, required this.isFile, required this.canRead, required this.lengthBytes});
+  final String absolutePath;
+  final bool isFile;
+  final bool canRead;
+  final int lengthBytes;
+}
+
+typedef LocalFileObserver = LocalFileObservation? Function(String path);
+
+abstract final class LocalVideoPlaybackPolicy {
+  static String resolvePlayablePath(String? mediaPath, {required LocalFileObserver observeFile}) => '';
+}
+
+// packages/tv_core/lib/src/sync/policy/media_download_retry_policy.dart
+import 'package:tv_contracts/tv_contracts.dart';
+
+abstract final class MediaDownloadRetryPolicy {
+  static const maxAttemptsPerUrl = MediaRetryPolicy.maxAttemptsPerUrl;
+  static bool isRetryableStatus(int statusCode) => false;
+  static int delayMs(int failedAttempt, String? retryAfterHeader) => 0;
+}
+
+// packages/tv_core/lib/src/sync/policy/screen_media_resource_policy.dart
+import 'package:tv_contracts/tv_contracts.dart';
+
+abstract final class ScreenMediaResourcePolicy {
+  static MediaPolicy forScreen(int screenNumber) => MediaPolicy.valueCacheRequired;
+}
+
+// packages/tv_core/lib/src/http/policy/connection_fallback_policy.dart
+abstract final class ConnectionFallbackPolicy {
+  static bool shouldUseBackup(int secureFailureCount, int threshold) => false;
+  static List<String> baseUrlCandidates(String? primaryBaseUrl, String? backupBaseUrl, bool includeBackup) => [];
+  static List<String> resolveMediaUrlCandidates(String? url, String? primaryBaseUrl, String? primaryApiBaseUrl, String? backupBaseUrl, String? backupApiBaseUrl, bool includeBackup) => [];
+  static List<String> brokerUris(String? primaryBrokerUri, String? backupBrokerUri, bool includeBackup) => [];
+}
+
+// packages/tv_core/lib/src/presentation/tv_intent.dart
+import 'package:tv_contracts/tv_contracts.dart';
+
+abstract interface class TvIntent {}
+final class SelectScreen implements TvIntent {
+  const SelectScreen(this.screenNumber);
+  final int screenNumber;
+}
+final class ShowSurface implements TvIntent {
+  const ShowSurface(this.surface);
+  final TvSurface surface;
+}
+final class StartPlayback implements TvIntent {
+  const StartPlayback(String? scheduleId, this.courseId, this.preview) : scheduleId = scheduleId ?? '';
+  final String scheduleId;
+  final int courseId;
+  final bool preview;
+}
+final class PausePlayback implements TvIntent { const PausePlayback(); }
+final class ResumePlayback implements TvIntent { const ResumePlayback(); }
+final class FinishPlayback implements TvIntent { const FinishPlayback(); }
+final class UpdateSyncState implements TvIntent {
+  const UpdateSyncState(this.inProgress, this.failed);
+  final bool inProgress;
+  final bool failed;
+}
+
+// packages/tv_core/lib/src/presentation/tv_reducer.dart
+import 'tv_intent.dart';
+import 'tv_view_state.dart';
+
+abstract final class TvReducer {
+  static TvViewState reduce(TvViewState? state, TvIntent? intent) => state ?? TvViewState.initial();
+}
+
+// packages/tv_core/lib/src/presentation/tv_view_state.dart
+import 'package:tv_contracts/tv_contracts.dart';
+
+final class TvViewState {
+  const TvViewState._(this.screenNumber, this.surface, this.playbackStatus, this.scheduleId, this.courseId, this.syncInProgress, this.syncFailed);
+  factory TvViewState.initial() => const TvViewState._(0, TvSurface.valueSelector, LocalPlaybackStatus.valueIdle, '', 0, false, false);
+  final int screenNumber;
+  final TvSurface surface;
+  final LocalPlaybackStatus playbackStatus;
+  final String scheduleId;
+  final int courseId;
+  final bool syncInProgress;
+  final bool syncFailed;
+  TvViewState withScreenNumber(int nextScreenNumber) => this;
+  TvViewState withSurface(TvSurface nextSurface) => this;
+  TvViewState withPlayback(LocalPlaybackStatus nextPlaybackStatus, String? nextScheduleId, int nextCourseId, TvSurface nextSurface) => this;
+  TvViewState withSync(bool nextSyncInProgress, bool nextSyncFailed) => this;
+}

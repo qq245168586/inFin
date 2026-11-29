@@ -1,0 +1,10 @@
+{
+  "command": "dart test --reporter=json",
+  "timestamp": "2026-11-19T09:01:19.605Z",
+  "exitCode": 0,
+  "total": 90,
+  "passed": 90,
+  "skipped": 0,
+  "failed": 0,
+  "note": "Shared-helper integration test snapshot only, not the coordinator full gate."
+}

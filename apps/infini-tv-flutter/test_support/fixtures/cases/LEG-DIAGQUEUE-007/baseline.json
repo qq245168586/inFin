@@ -1,0 +1,53 @@
+{
+  "caseId": "LEG-DIAGQUEUE-007",
+  "method": "corruptOrRejectedFilesDoNotBlockNewLogs",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 117,
+    "endLine": 125,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void corruptOrRejectedFilesDoNotBlockNewLogs() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    Files.write(queue.pending().get(0).toPath(), \"broken\".getBytes(StandardCharsets.UTF_8));\n    now.incrementAndGet(); queue.save(event());\n    AtomicInteger calls = new AtomicInteger();\n    new DiagnosticUploadPump(queue, (file, record, token) -> { calls.incrementAndGet(); return 400; },\n        this::identity, () -> \"credential\", () -> 0).tick();\n    assertEquals(1, calls.get()); assertTrue(queue.pending().isEmpty());\n  }",
+  "methodSha256": "60d7d96d72d9d1fb3eb1d80b298b4fdfb565c504cb675c06aff5ba88fb405369",
+  "inputSource": "@Test public void corruptOrRejectedFilesDoNotBlockNewLogs() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get); queue.save(event());\n    Files.write(queue.pending().get(0).toPath(), \"broken\".getBytes(StandardCharsets.UTF_8));\n    now.incrementAndGet(); queue.save(event());\n    AtomicInteger calls = new AtomicInteger();\n    new DiagnosticUploadPump(queue, (file, record, token) -> { calls.incrementAndGet(); return 400; },\n        this::identity, () -> \"credential\", () -> 0).tick();\n    assertEquals(1, calls.get()); assertTrue(queue.pending().isEmpty());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, calls.get())",
+      "argumentsSource": [
+        "1",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "calls.get()"
+      },
+      "line": 124
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(queue.pending().isEmpty())",
+      "argumentsSource": [
+        "queue.pending().isEmpty()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "queue.pending().isEmpty()"
+      },
+      "line": 124
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

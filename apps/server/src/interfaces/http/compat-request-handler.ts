@@ -94,11 +94,12 @@ import { readJsonBody, readRequestBuffer, sendFile, sendJson, sendNoContent } fr
 import { handleTvDiagnosticUpload } from "./tv-diagnostic-upload.js";
 import { startTvDiagnosticRetention, tvDiagnosticFiles } from "../../services/tv-diagnostic-files.js";
 import { DiagnosticError, simulatorDiagnosticIdentity } from "../../services/tv-diagnostic-schema.js";
+import { observeAssetCatalog } from "../../services/asset-catalog/shadow.js";
 import { handleBrowserAuthentication } from "./browser-session-auth.js";
+import { hasConfiguredCompatBasicAuth } from "../../config/runtime-secrets.js";
 
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3100);
-const compatBasicAuth = "Basic REDACTED_CONFIGURE_LOCALLY";
 const PLAYBACK_SESSION_SWEEP_INTERVAL_MS = 20 * 1000;
 
 const mimeByExtension = {
@@ -154,7 +155,7 @@ function sendCompatSuccess(response, data) {
  * 判断是否满足 has compat basic auth 条件，供调用方做分支处理。
  */
 function hasCompatBasicAuth(request) {
-  return request.headers.authorization === compatBasicAuth;
+  return hasConfiguredCompatBasicAuth(request.headers.authorization);
 }
 
 /**
@@ -2263,13 +2264,10 @@ export async function handleCompatRequest(request, response) {
 
     if (request.method === "GET" && url.pathname === "/api/app-packages") {
       const platform = url.searchParams.get("platform") || "";
-      sendJson(response, 200, {
-        data: {
-          generatedAt: new Date().toISOString(),
-          storageDirectory: getAppPackageRoot(),
-          packages: listAppPackages(platform)
-        }
-      });
+      const packages = listAppPackages(platform);
+      const storageDirectory = getAppPackageRoot();
+      sendJson(response, 200, { data: { generatedAt: new Date().toISOString(), storageDirectory, packages } });
+      observeAssetCatalog(platform, storageDirectory, packages);
       return;
     }
 
@@ -2321,14 +2319,11 @@ export async function handleCompatRequest(request, response) {
     }
 
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/api/app-packages/files/")) {
-      const filename = decodeURIComponent(url.pathname.replace("/api/app-packages/files/", ""));
-      const filePath = path.join(getAppPackageRoot(), filename);
-      if (!fs.existsSync(filePath)) {
+      const { sendAppPackageFile } = await import("../../services/app-package-path.js");
+      const encodedName = url.pathname.slice("/api/app-packages/files/".length);
+      if (!sendAppPackageFile(request, response, getAppPackageRoot(), encodedName)) {
         sendJson(response, 404, { message: "安装包不存在。" });
-        return;
       }
-
-      sendFile(request, response, filePath, "application/vnd.android.package-archive");
       return;
     }
 

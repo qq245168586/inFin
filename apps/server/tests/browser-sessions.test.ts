@@ -1,7 +1,11 @@
 import { test, expect, beforeEach, afterEach, vi } from "vitest";
 import { Readable } from "node:stream";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import { createIsolatedDataRoot } from "./helpers/store.ts";
+import { createMockDatabaseState } from "./fixtures/mock-db.ts";
+
+const adminCredentials = { username: "browser-admin-fixture", password: "browser-session-fixture-only" };
 
 let root: string, original: string | undefined;
 let core: typeof import("../src/data/json-store/core.ts");
@@ -9,7 +13,11 @@ let sessions: typeof import("../src/data/json-store/browser-session-store.ts");
 let http: typeof import("../src/interfaces/http/browser-session-auth.ts");
 beforeEach(async () => {
   original = process.env.INFINI_DATA_ROOT;
-  root = createIsolatedDataRoot("browser-auth");
+  const state = createMockDatabaseState();
+  state.users.push({ ...state.users[0], id: 91, username: adminCredentials.username,
+    role: "superadmin", passwordPlain: "",
+    passwordDigest: createHash("md5").update(adminCredentials.password).digest("hex") });
+  root = createIsolatedDataRoot("browser-auth", state);
   process.env.INFINI_DATA_ROOT = root;
   core = await import("../src/data/json-store/core.ts");
   core.reloadStoreState();
@@ -25,7 +33,7 @@ afterEach(() => {
   fs.rmSync(root, { recursive: true, force: true });
 });
 function login(client: any = "course-web", previous = "") {
-  const result = sessions.loginBrowserSession(client, "13689547720", "REDACTED_CONFIGURE_LOCALLY", previous);
+  const result = sessions.loginBrowserSession(client, adminCredentials.username, adminCredentials.password, previous);
   if (!result || "denied" in result) throw new Error("fixture login failed");
   return result;
 }
@@ -81,7 +89,7 @@ test("client name cannot confer admin privilege and deleted users cannot refresh
   expect(sessions.loginBrowserSession("admin-web", "coach", "test")).toEqual({ denied: true });
   expect(sessions.loginBrowserSession("ops-web", "coach", "test")).toEqual({ denied: true });
   const a = login();
-  core.state.users = core.state.users.filter((u: any) => u.username !== "13689547720");
+  core.state.users = core.state.users.filter((u: any) => u.username !== adminCredentials.username);
   expect(sessions.resolveBrowserSession("course-web", a.token, true)).toEqual({ error: "SESSION_EXPIRED" });
 });
 
@@ -99,13 +107,13 @@ test("only hashes are stored, public payload has no credentials, sessions surviv
 test("legacy login/refresh cannot remove cookie sessions", async () => {
   const a = login();
   const legacy = await import("../src/data/json-store/admin-store.ts");
-  const old = legacy.loginConsoleUser("13689547720", "REDACTED_CONFIGURE_LOCALLY", "editor-web");
+  const old = legacy.loginConsoleUser(adminCredentials.username, adminCredentials.password, "editor-web");
   legacy.refreshConsoleUser(old.token.refresh_token);
   expect(sessions.resolveBrowserSession("course-web", a.token)).toHaveProperty("data");
 });
 
 test("Cookie attributes and origin protection reject cross-site login and writes", async () => {
-  const good = await request("/api/browser-auth/course-web/login", "course-web", "", { username: "13689547720", password: "REDACTED_CONFIGURE_LOCALLY" });
+  const good = await request("/api/browser-auth/course-web/login", "course-web", "", adminCredentials);
   expect(good.status).toBe(200);
   expect(good.headers["set-cookie"]).toContain("HttpOnly; SameSite=Strict");
   expect(good.headers["set-cookie"]).toContain("; Secure");

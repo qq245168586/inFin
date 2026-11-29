@@ -1,0 +1,8 @@
+{
+  "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TimeDisplayFormatterTest.java",
+  "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+  "sha256": "d40ecdd6251d931c484ad602b7579160749dc37345ef028bd383572e9621fc82",
+  "content": "package com.infini.tv.util;\n\nimport static org.junit.Assert.assertEquals;\n\nimport org.junit.Test;\n\npublic class TimeDisplayFormatterTest {\n  @Test\n  public void formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact() {\n    assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(-4));\n    assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(0));\n    assertEquals(\"59\", TimeDisplayFormatter.formatCountdownSeconds(59));\n  }\n\n  @Test\n  public void formatCountdownSeconds_formatsMinuteBoundaries() {\n    assertEquals(\"1:00\", TimeDisplayFormatter.formatCountdownSeconds(60));\n    assertEquals(\"1:01\", TimeDisplayFormatter.formatCountdownSeconds(61));\n    assertEquals(\"60:00\", TimeDisplayFormatter.formatCountdownSeconds(3600));\n  }\n\n  @Test\n  public void formatClockCountdown_usesStableMinuteSecondWidth() {\n    assertEquals(\"00:00\", TimeDisplayFormatter.formatClockCountdown(-1));\n    assertEquals(\"00:07\", TimeDisplayFormatter.formatClockCountdown(7));\n    assertEquals(\"01:01\", TimeDisplayFormatter.formatClockCountdown(61));\n  }\n}\n",
+  "role": "read-only evidence; never imported as production code",
+  "credentialNotice": "Test credential strings are deliberately fictitious redaction/normalization inputs, not usable account secrets. No production ServerConfig.java is captured."
+}

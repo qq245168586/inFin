@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "finalizedAt": "2026-11-19T09:02:00.575Z",
+  "toolchain": "Dart SDK version: 3.7.2 (stable) (Tue Mar 11 04:27:50 2025 -0700) on \"macos_arm64\"",
+  "scope": "course-timeline and authorized common/text_normalization.dart",
+  "sourceApi": "stable",
+  "tests": {
+    "legacy": 15,
+    "nativeBoundary": 17,
+    "addedCharacterization": 5,
+    "parityRegression": 9,
+    "approvedMigrationDifference": 1,
+    "total": 47,
+    "passed": 47,
+    "failed": 0,
+    "skipped": 0
+  },
+  "red": {
+    "passed": 5,
+    "behaviorFailures": 27,
+    "setupFailures": 0
+  },
+  "staticAnalysis": "passed --fatal-infos (parity-analyze.log)",
+  "maps": "all 47 exact titles verified against parity-tests.jsonl",
+  "javaCleanup": "Completed by coordinator; no Java deletion performed by this worker",
+  "runtime": "not implemented",
+  "evidence": [
+    {
+      "file": "docs/dart-migration/course-timeline/red.log",
+      "sha256": "981af738c4bdd017099096b6af36eb92b9b378ce2e796153037cbc5823c8a00d"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/green.log",
+      "sha256": "6e98e5a014d4663a36f794702c1c6049742ca3b42df298dc51b00e5e89b20829"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/parity-red.log",
+      "sha256": "c6e79016f06c8baeaedcf039f4fc8233ae357d3c5bcf7a6ffbb5db6e9c499420"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/parity-green.log",
+      "sha256": "243b52c3d066e69ee10de6ad2f601f0a14b0a33ad1bbb0b3d63ae7b88368ea15"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/parity-refactor.log",
+      "sha256": "f174d4538ed2bdec3318c60e9aafdb52009b7130e5f479601ce85f40b096e3e9"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/parity-tests.jsonl",
+      "sha256": "672d4cf4742a2d0cf8b635743a1adece1a2346aa420ac29fde4a7a034ed04811"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/parity-test-results.json",
+      "sha256": "eb72d74569df082b78406ed79958b4166f98e1b3f8f645a4a4e34ec966fc0f2e"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/parity-analyze.log",
+      "sha256": "bd099fcb2d3b3f0ba9b28c8fe6ee424a076a2185eba9fcbe2cbca07847e6d205"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/coverage-summary.json",
+      "sha256": "1396b94c424c4a60df9229d56bc58e11f9a1b48376905ce226d498122e3cedc2"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/test-map.json",
+      "sha256": "6931551419ba82832455a117c4273473eb9edbbb280036a3084f3329b5d35764"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/source-manifest.json",
+      "sha256": "3e5a4351fe86646766eba1e60cb42ece3825566908a0c7ef0ea5f2e810940d81"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/REVIEW_FINDINGS.md",
+      "sha256": "4c2b02802f480cc2a6774e208c8e0ee539321fc961d84c78b315a372456be324"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/README.md",
+      "sha256": "d811c095fef1a846bbd34cac6f574a41ff8643c7134603b5e914da04e5029aa2"
+    },
+    {
+      "file": "docs/dart-migration/course-timeline/integration-snapshot-run.json",
+      "sha256": "9fec11ccc076a172960f5f6641d7cd7232a887a11808a91cc62a96774c04dfa3"
+    }
+  ],
+  "parityReview": {
+    "status": "resolved",
+    "report": "docs/dart-migration/course-timeline/REVIEW_FINDINGS.md",
+    "approvedDifference": "Native Dart wider timing integers retained by explicit user instruction; future runtime must validate duration bounds.",
+    "knownLegacyMismatches": "unchanged"
+  },
+  "readyForCoordinatorGate": true,
+  "parityRed": {
+    "passed": 1,
+    "behaviorFailures": 9,
+    "setupFailures": 0
+  },
+  "integrationSnapshot": {
+    "command": "dart test --reporter=json",
+    "timestamp": "2026-11-19T09:01:19.605Z",
+    "exitCode": 0,
+    "total": 90,
+    "passed": 90,
+    "skipped": 0,
+    "failed": 0,
+    "note": "Shared-helper integration test snapshot only, not the coordinator full gate."
+  },
+  "handoffFinalizedAt": "2026-11-19T09:02:49.560Z",
+  "coordinatorFinalStatus": {
+    "source": "User/coordinator confirmation in this chat",
+    "coreGate": {
+      "passed": 90,
+      "total": 90
+    },
+    "coverage": {
+      "raw": "100% line / 100% branch, all required files",
+      "lcov": "100% line / 100% branch, all required files"
+    },
+    "strictLint": "passed",
+    "newJavaModule": "deleted by coordinator",
+    "originalAndroid": "untouched; read-only baseline remains accessible",
+    "criticalBlockers": [],
+    "sourceChangesAfterFinalGreen": false
+  }
+}

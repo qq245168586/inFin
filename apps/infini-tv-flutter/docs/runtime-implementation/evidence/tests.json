@@ -1,0 +1,221 @@
+{
+  "complete": true,
+  "total": 53,
+  "passed": 53,
+  "failed": 0,
+  "skipped": 0,
+  "cases": [
+    {
+      "name": "DTO-01 defaults reference generated declarations and invalid policies reject",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "CLOCK-ADAPTER pure Dart stopwatch and cancellable Timer scheduler",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "DTO-02 identity and binding validation, scope equality, screen policy",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "DTO-03 payload freezes nested JSON and rejects opaque mutable objects",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "TIME-01 RTT midpoint correction capped at 750ms including zero origin",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "TIME-02 only monotonic advance affects clock; invalid samples ignored",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-01 identity load failure is redacted and can retry start",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "TIME-03 reset never reuses previous process anchor",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-02 offline read errors and mismatched scope never become playback",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "TIME-04 pause resume terminal preview and millisecond boundaries",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-03 failed identity save visible, repeated binding is no-op, unbind stops jobs",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-04 heartbeat errors recover and authoritative unbind uses rebind",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-05 checksum error empty checksum and sync error preserve valid offline bundle",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-06 unverified media and wrong checksum cannot publish sync bundle",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-07 course null mismatched unavailable and thrown results never start",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-08 cached course without validated media resolves through port",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-09 offline write failure is visible but does not erase live verified bundle",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-10 paused and resumed state derives elapsed without wall clock",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-01 cached RUNNING catches up and duplicate avoids course load",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-11 timers invoke one heartbeat/checksum each and dispose closes subscribers",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-12 terminal wildcard fence and a different fresh session",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-13 invalid identity/session fields rejected without loading courses",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "BOUNDARY-14 same-version field conflicts and newer PREVIEW cannot regress RUNNING",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-02 missing bundle sync rechecks current, never replays old PREVIEW",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-03 terminal hint fences a late course load and sync",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-04 terminal hint invalidates in-flight RUNNING response",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-05 heartbeat outdated routes through single current pipeline",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-06 same-version PREVIEW repairs local dismissal",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-07 coalescing and monotonic error backoff",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-08 rebind discards stale current and old finally cannot clear new lock",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "SESSION-09 null ENDED and TERMINATED have separate projections",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RUNTIME-UNKNOWN unknown session state fails closed",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RUNTIME-VERSION lower versions and same-version state conflict cannot regress",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "CACHE-01 checksum unchanged reuses ready bundle",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RUNTIME-SYNC stale checksum cannot commit across rebind",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RUNTIME-MEDIA screens 2 and 4 request metadata-only",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "LIFE-01 subscriptions and repeated start share runtime and schedules",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "LIFE-02 offline restart restores bundle without old session or clock",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RUNTIME-STOP stop during identity load cannot restart work",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-13 old named terminal hint cannot dismiss a different active session",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-14 completed heartbeat and refresh contexts retire publication leases",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-01 restart with changed persisted identity cannot reuse old bundle",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-02 no request can escape while restart identity is loading",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-03 terminal hint during offline course load prevents late start",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-04 unknown current invalidates a prior pending course load",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-05 sync supersedes current response and late course result",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-06 terminal during download remains terminal after sync and old current",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-07 current null invalidates late course with no cache write",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-08 new session invalidates old course and applies only latest",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-09 rebind writes serialized and old restore cannot start new requests",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-10 stop ignores late failures and stale heartbeat binding change",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-11 repeated refresh merges force into exactly one follow-up",
+      "result": "SUCCESS"
+    },
+    {
+      "name": "RACE-12 stale offline read after rebind cannot cross scopes",
+      "result": "SUCCESS"
+    }
+  ]
+}

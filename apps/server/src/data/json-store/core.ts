@@ -13,7 +13,11 @@ import {
   validateCourseScript
 } from "../../../../../packages/shared/src/course-script.js";
 
-export { fs, path };
+import { buildAppPackageDownloadPath, normalizeAppPlatform, serializeAppPackage } from "../../domain/app-packages.js";
+import { sortByNewest } from "../../utils/record-order.js";
+import { configuredSecret } from "../../config/runtime-secrets.js";
+
+export { fs, path, buildAppPackageDownloadPath, normalizeAppPlatform, serializeAppPackage, sortByNewest };
 export { courseScriptUsesAction };
 
 export const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,7 +48,7 @@ export const SUPERADMIN_USERNAMES = new Set(["13689547720", "zhiyou"]);
 export const CONSOLE_ACCOUNT_PRESETS = [
   {
     username: "13689547720",
-    password: "REDACTED_CONFIGURE_LOCALLY",
+    passwordEnv: "INFINI_SEED_13689547720_PASSWORD",
     nickname: "13689547720",
     accountNamespace: "13689547720",
     environmentLabel: "13689547720",
@@ -53,7 +57,7 @@ export const CONSOLE_ACCOUNT_PRESETS = [
   },
   {
     username: "zhiyou",
-    password: "REDACTED_CONFIGURE_LOCALLY",
+    passwordEnv: "INFINI_SEED_ZHIYOU_PASSWORD",
     nickname: "zhiyou",
     accountNamespace: "zhiyou",
     environmentLabel: "zhiyou",
@@ -168,17 +172,6 @@ export function migrateDefaultStorageIfNeeded() {
  */
 export function clone(value) {
   return JSON.parse(JSON.stringify(value));
-}
-
-/**
- * 封装 sort by newest 的业务步骤，避免调用方依赖内部实现细节。
- */
-export function sortByNewest(list, field = "updateTime") {
-  return [...list].sort((left, right) => {
-    const leftValue = new Date(left[field] || left.createTime || 0).getTime();
-    const rightValue = new Date(right[field] || right.createTime || 0).getTime();
-    return rightValue - leftValue;
-  });
 }
 
 /**
@@ -536,22 +529,6 @@ export function environmentLabelForNamespace(accountNamespace = DEFAULT_ACCOUNT_
 }
 
 /**
- * 规范化 app platform，避免后续业务处理不同格式的输入。
- */
-export function normalizeAppPlatform(value, fallback = "tv") {
-  const text = trimText(value).toLowerCase();
-
-  if (text === "coach") {
-    return "coach";
-  }
-
-  if (text === "tv") {
-    return "tv";
-  }
-  return fallback === "coach" ? "coach" : "tv";
-}
-
-/**
  * 推断 app platform from filename，从文件名或上下文补齐缺失信息。
  */
 export function inferAppPlatformFromFilename(filename = "") {
@@ -573,13 +550,6 @@ export function inferAppVersionFromFilename(filename = "") {
     return matched[1].replace(/_/g, "-");
   }
   return baseName || "未命名版本";
-}
-
-/**
- * 组装 app package download path，把分散的输入合成稳定输出。
- */
-export function buildAppPackageDownloadPath(filename = "") {
-  return `/api/app-packages/files/${encodeURIComponent(filename)}`;
 }
 
 /**
@@ -812,26 +782,26 @@ export function ensureConsoleAccountSeeds() {
         : existingEnvLabel || preset.environmentLabel;
       const existingNickname = trimText(existing.nickname);
       const nextNickname = isSeedEnvironmentLabel(existingNickname) ? preset.nickname : existingNickname || preset.nickname;
-      const nextPasswordDigest = existing.passwordDigest || normalizePassword(preset.password);
       const nextRole = trimText(existing.role) || preset.role || (SUPERADMIN_USERNAMES.has(preset.username) ? "superadmin" : "venue");
       if (
         nextAccountNamespace !== trimText(existing.accountNamespace)
         || nextEnvironmentLabel !== trimText(existing.environmentLabel)
         || nextNickname !== trimText(existing.nickname)
-        || nextPasswordDigest !== existing.passwordDigest
         || nextRole !== trimText(existing.role)
         || JSON.stringify(normalizeAllowedClients(existing.allowedClients)) !== JSON.stringify(normalizeAllowedClients(preset.allowedClients))
       ) {
         existing.accountNamespace = nextAccountNamespace;
         existing.environmentLabel = nextEnvironmentLabel;
         existing.nickname = nextNickname;
-        existing.passwordDigest = nextPasswordDigest;
         existing.role = nextRole;
         existing.allowedClients = normalizeAllowedClients(existing.allowedClients || preset.allowedClients);
         changed = true;
       }
       continue;
     }
+
+    const password = configuredSecret(preset.passwordEnv);
+    if (!password) continue;
 
     state.users.push({
       id: nextId(state.users),
@@ -840,7 +810,7 @@ export function ensureConsoleAccountSeeds() {
       avatar: "",
       gender: "MALE",
       userType: "CONSOLE",
-      passwordDigest: normalizePassword(preset.password),
+      passwordDigest: normalizePassword(password),
       accountNamespace: preset.accountNamespace,
       environmentLabel: preset.environmentLabel,
       role: preset.role || (SUPERADMIN_USERNAMES.has(preset.username) ? "superadmin" : "venue"),
@@ -1896,16 +1866,6 @@ export function normalizeAppPackageRecord(payload = {}, existing = null) {
     createTime: trimText(existing?.createTime) || trimText(payload.createTime) || timestamp,
     updateTime: trimText(payload.updateTime) || timestamp
   };
-}
-
-/**
- * 序列化 app package，控制对外暴露字段。
- */
-export function serializeAppPackage(record) {
-  return clone({
-    ...record,
-    downloadPath: buildAppPackageDownloadPath(record.filename)
-  });
 }
 
 /**

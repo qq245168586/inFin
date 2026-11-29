@@ -1,0 +1,104 @@
+{
+  "caseId": "LEG-UPLOAD-005",
+  "method": "transportFailureDoesNotRetryTheSameSecureOriginAsBackup",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/DiagnosticUploadClientTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json",
+    "startLine": 86,
+    "endLine": 95,
+    "fileSha256": "0ceed3c8decce90bddb2f3bc007be09172be89cf781b382fb90b34722eb5f99e",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void transportFailureDoesNotRetryTheSameSecureOriginAsBackup() throws Exception {\n    JSONObject record = event(); File file = file(record); AtomicInteger calls = new AtomicInteger();\n    ApiClient transport = client(chain -> { calls.incrementAndGet(); throw new IOException(\"offline\"); });\n    DiagnosticUploadClient uploader = new DiagnosticUploadClient(transport);\n    assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"));\n    assertEquals(1, calls.get());\n    assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"));\n    assertEquals(2, calls.get()); assertTrue(transport.shouldUseHttpBackup());\n    assertFalse(new ApiClient(null).shouldUseHttpBackup());\n  }",
+  "methodSha256": "35a6533eef0b23917bc035559a181578e9940fdb2859b762e38e88837250cabf",
+  "inputSource": "@Test public void transportFailureDoesNotRetryTheSameSecureOriginAsBackup() throws Exception {\n    JSONObject record = event(); File file = file(record); AtomicInteger calls = new AtomicInteger();\n    ApiClient transport = client(chain -> { calls.incrementAndGet(); throw new IOException(\"offline\"); });\n    DiagnosticUploadClient uploader = new DiagnosticUploadClient(transport);\n    assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"));\n    assertEquals(1, calls.get());\n    assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"));\n    assertEquals(2, calls.get()); assertTrue(transport.shouldUseHttpBackup());\n    assertFalse(new ApiClient(null).shouldUseHttpBackup());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertThrows",
+      "source": "assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"))",
+      "argumentsSource": [
+        "IOException.class",
+        "() -> uploader.upload(file, record, \"credential\")"
+      ],
+      "semantics": {
+        "expectedExceptionSource": "IOException.class",
+        "invocationSource": "() -> uploader.upload(file, record, \"credential\")"
+      },
+      "line": 90
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, calls.get())",
+      "argumentsSource": [
+        "1",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "calls.get()"
+      },
+      "line": 91
+    },
+    {
+      "kind": "assertThrows",
+      "source": "assertThrows(IOException.class, () -> uploader.upload(file, record, \"credential\"))",
+      "argumentsSource": [
+        "IOException.class",
+        "() -> uploader.upload(file, record, \"credential\")"
+      ],
+      "semantics": {
+        "expectedExceptionSource": "IOException.class",
+        "invocationSource": "() -> uploader.upload(file, record, \"credential\")"
+      },
+      "line": 92
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2, calls.get())",
+      "argumentsSource": [
+        "2",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "2",
+        "actualSource": "calls.get()"
+      },
+      "line": 93
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(transport.shouldUseHttpBackup())",
+      "argumentsSource": [
+        "transport.shouldUseHttpBackup()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "transport.shouldUseHttpBackup()"
+      },
+      "line": 93
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(new ApiClient(null).shouldUseHttpBackup())",
+      "argumentsSource": [
+        "new ApiClient(null).shouldUseHttpBackup()"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "new ApiClient(null).shouldUseHttpBackup()"
+      },
+      "line": 94
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

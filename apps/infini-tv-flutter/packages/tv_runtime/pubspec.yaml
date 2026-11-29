@@ -1,0 +1,12 @@
+name: tv_runtime
+description: Pure Dart application-scoped TV session, binding, sync and clock runtime.
+publish_to: none
+version: 0.1.0
+environment:
+  sdk: ^3.7.2
+dependencies:
+  tv_contracts:
+    path: ../../contracts
+dev_dependencies:
+  test: ^1.25.15
+  coverage: ^1.11.1

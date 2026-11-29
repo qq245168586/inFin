@@ -17,12 +17,35 @@ const LOG_RETENTION_DAYS = Math.max(
 
 const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT || process.env.MQTT_CLIENT_PORT || 3205);
-const HTTP_TOKEN = String(process.env.MQTT_CLIENT_HTTP_TOKEN || "").trim();
+function configuredSecret(name) {
+  const value = process.env[name]?.trim();
+  return value && !value.includes("REDACTED_CONFIGURE_LOCALLY") ? value : undefined;
+}
 
-const MQTT_USERNAME = process.env.MQTT_USERNAME || "tv1";
-const MQTT_PASSWORD = process.env.MQTT_PASSWORD || "REDACTED_CONFIGURE_LOCALLY";
+const HTTP_TOKEN = configuredSecret("MQTT_CLIENT_HTTP_TOKEN");
+if (!HTTP_TOKEN) throw new Error("MQTT_CLIENT_HTTP_TOKEN must be explicitly configured.");
+
+const MQTT_USERNAME = configuredSecret("MQTT_USERNAME");
+const MQTT_PASSWORD = configuredSecret("MQTT_PASSWORD");
 const MQTT_WSS_URL = process.env.MQTT_WSS_URL || "wss://114.215.185.184/infini/mqtt";
 const MQTT_URL = process.env.MQTT_URL || MQTT_WSS_URL;
+let mqttEndpoint;
+try {
+  mqttEndpoint = new URL(MQTT_URL);
+} catch {
+  throw new Error("MQTT_URL must be a valid broker URL.");
+}
+if (!["mqtt:", "mqtts:", "ws:", "wss:"].includes(mqttEndpoint.protocol) || mqttEndpoint.username || mqttEndpoint.password) {
+  throw new Error("MQTT_URL must use an MQTT transport and must not contain credentials.");
+}
+if (process.env.MQTT_ALLOW_ANONYMOUS === "1") {
+  if (!["127.0.0.1", "localhost", "[::1]"].includes(mqttEndpoint.hostname)
+    || process.env.MQTT_USERNAME?.trim() || process.env.MQTT_PASSWORD?.trim()) {
+    throw new Error("MQTT_ALLOW_ANONYMOUS requires a loopback broker and no configured credentials.");
+  }
+} else if (!MQTT_USERNAME || !MQTT_PASSWORD) {
+  throw new Error("MQTT_USERNAME and MQTT_PASSWORD must be explicitly configured.");
+}
 const MQTT_CONTROL_TOPIC = process.env.MQTT_TOPIC_CONTROL || "infini/tv/control";
 const MQTT_SESSION_TOPIC = process.env.MQTT_TOPIC_SESSION || "infini/tv/session";
 
@@ -415,5 +438,5 @@ ensureMqttClient().catch((error) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Infini MQTT client service listening on http://${HOST}:${PORT}`);
+  console.log(`Infini MQTT client service listening on http://${HOST}:${server.address().port}`);
 });

@@ -46,7 +46,7 @@ export async function handleTvDiagnosticUpload(
   try {
     const identity = authenticate();
     files.admit(identity.deviceId);
-    const logId = validateDiagnosticLogId(request.headers["x-infini-log-id"]);
+    const logId = validateDiagnosticLogId(request.headers["x-infini-log-id"], identity.source);
     if (request.headers["content-type"]?.split(";")[0].trim() !== "application/x-ndjson") {
       throw new DiagnosticError(415, "INVALID_LOG_CONTENT_TYPE", "Upload an application/x-ndjson file.");
     }

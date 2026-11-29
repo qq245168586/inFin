@@ -1,0 +1,67 @@
+{
+  "caseId": "LEG-FORMAT-001",
+  "method": "formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TimeDisplayFormatterTest.java",
+    "snapshot": "test_support/source-snapshots/TimeDisplayFormatterTest.java.json",
+    "startLine": 8,
+    "endLine": 13,
+    "fileSha256": "d40ecdd6251d931c484ad602b7579160749dc37345ef028bd383572e9621fc82",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact() {\n    assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(-4));\n    assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(0));\n    assertEquals(\"59\", TimeDisplayFormatter.formatCountdownSeconds(59));\n  }",
+  "methodSha256": "e4b344c868eac54c0272d1978d743c695071707ac45f51babcb048466355eded",
+  "inputSource": "@Test\n  public void formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact() {\n    assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(-4));\n    assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(0));\n    assertEquals(\"59\", TimeDisplayFormatter.formatCountdownSeconds(59));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(-4))",
+      "argumentsSource": [
+        "\"0\"",
+        "TimeDisplayFormatter.formatCountdownSeconds(-4)"
+      ],
+      "semantics": {
+        "expectedSource": "\"0\"",
+        "actualSource": "TimeDisplayFormatter.formatCountdownSeconds(-4)"
+      },
+      "line": 10
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"0\", TimeDisplayFormatter.formatCountdownSeconds(0))",
+      "argumentsSource": [
+        "\"0\"",
+        "TimeDisplayFormatter.formatCountdownSeconds(0)"
+      ],
+      "semantics": {
+        "expectedSource": "\"0\"",
+        "actualSource": "TimeDisplayFormatter.formatCountdownSeconds(0)"
+      },
+      "line": 11
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"59\", TimeDisplayFormatter.formatCountdownSeconds(59))",
+      "argumentsSource": [
+        "\"59\"",
+        "TimeDisplayFormatter.formatCountdownSeconds(59)"
+      ],
+      "semantics": {
+        "expectedSource": "\"59\"",
+        "actualSource": "TimeDisplayFormatter.formatCountdownSeconds(59)"
+      },
+      "line": 12
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TimeDisplayFormatterTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

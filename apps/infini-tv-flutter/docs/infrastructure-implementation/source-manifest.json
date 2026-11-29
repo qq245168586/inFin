@@ -1,0 +1,25 @@
+{
+  "mode": "read-only provenance, not compiled or copied business source",
+  "sources": [
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryHttpTransport.java",
+      "sha256": "79950f38e26cf39c8c31cbadc779624958032c76ba9cab10e2e589dbc2602203"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryMediaCache.java",
+      "sha256": "ea0bfc5910280bf5cafe3ba0c6a7f2a24d01c0637a7c48a74170a46dc975fe3a"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryAppPackages.java",
+      "sha256": "2e07bb169d0305f70c7c22e7f685234c9dc9cafa5745df8ef53269400eea2b0e"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/mqtt/TvMqttMessageManager.java",
+      "sha256": "fac57e1d325cbf45dbe5b293831da414d9b44a3c352942cdf7e9b7d02fccc836"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/DiagnosticUploadClient.java",
+      "sha256": "26820edf4842cff3c6acdfdbe106bb6d80855f15852a7bfc9ac90ae9f3d5efa0"
+    }
+  ]
+}

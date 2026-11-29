@@ -1,0 +1,54 @@
+{
+  "caseId": "LEG-CONFIG-002",
+  "method": "buildTopics_useUnboundTopicWhenNamespaceIsMissing",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ServerConfigTest.java",
+    "snapshot": "test_support/source-snapshots/ServerConfigTest.java.json",
+    "startLine": 15,
+    "endLine": 19,
+    "fileSha256": "7b56d6ea0dadc777a1fba58a62aa25001908e43caca0606421e0b4c6cf204eca",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void buildTopics_useUnboundTopicWhenNamespaceIsMissing() {\n    assertEquals(\"infini/tv/control/__unbound__\", ServerConfig.buildControlTopic(\"\"));\n    assertEquals(\"infini/tv/session/__unbound__\", ServerConfig.buildSessionTopic(null));\n  }",
+  "methodSha256": "5c47c40fc0e074df4c9ed2b0ab1e2403714db47bf8a458b7534cddf81bdd5ac9",
+  "inputSource": "@Test\n  public void buildTopics_useUnboundTopicWhenNamespaceIsMissing() {\n    assertEquals(\"infini/tv/control/__unbound__\", ServerConfig.buildControlTopic(\"\"));\n    assertEquals(\"infini/tv/session/__unbound__\", ServerConfig.buildSessionTopic(null));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"infini/tv/control/__unbound__\", ServerConfig.buildControlTopic(\"\"))",
+      "argumentsSource": [
+        "\"infini/tv/control/__unbound__\"",
+        "ServerConfig.buildControlTopic(\"\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"infini/tv/control/__unbound__\"",
+        "actualSource": "ServerConfig.buildControlTopic(\"\")"
+      },
+      "line": 17
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"infini/tv/session/__unbound__\", ServerConfig.buildSessionTopic(null))",
+      "argumentsSource": [
+        "\"infini/tv/session/__unbound__\"",
+        "ServerConfig.buildSessionTopic(null)"
+      ],
+      "semantics": {
+        "expectedSource": "\"infini/tv/session/__unbound__\"",
+        "actualSource": "ServerConfig.buildSessionTopic(null)"
+      },
+      "line": 18
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ServerConfigTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

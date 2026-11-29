@@ -127,25 +127,37 @@ test("GLOBAL course package reads actions, types, courses and templates across p
 });
 
 test("explicit PACKAGE_ONLY scope also isolates super administrators", async (t) => {
-  const store = await importStore(t, createGlobalCoursePackageState());
-  const user = store.getUserByUsername("13689547720");
+  vi.stubEnv("INFINI_SEED_13689547720_PASSWORD", "fixture-package-scope-password");
+  try {
+    const store = await importStore(t, createGlobalCoursePackageState());
+    const user = store.getUserByUsername("13689547720");
 
-  assert.ok(user);
-  assert.deepEqual(
-    store.listActions(user, { coursePackageId: 1 }).map((item: any) => item.id).sort(),
-    [1, 2, 3]
-  );
-  assert.deepEqual(
-    store.listActions(user, { coursePackageId: 2 }).map((item: any) => item.id).sort(),
-    [1, 2, 3, 4]
-  );
+    assert.ok(user);
+    assert.equal(user.role, "superadmin");
+    assert.deepEqual(
+      store.listActions(user, { coursePackageId: 1 }).map((item: any) => item.id).sort(),
+      [1, 2, 3]
+    );
+    assert.deepEqual(
+      store.listActions(user, { coursePackageId: 2 }).map((item: any) => item.id).sort(),
+      [1, 2, 3, 4]
+    );
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
 
 test("zhiyou super administrator is recreated from account presets", async (t) => {
-  const store = await importStore(t, createMockDatabaseState());
+  vi.stubEnv("INFINI_SEED_13689547720_PASSWORD", "fixture-primary-seed-password");
+  vi.stubEnv("INFINI_SEED_ZHIYOU_PASSWORD", "fixture-zhiyou-seed-password");
+  try {
+    const store = await importStore(t, createMockDatabaseState());
 
-  assert.ok(store.getUserByUsername("13689547720"));
-  assert.equal(store.getUserByUsername("zhiyou")?.role, "superadmin");
+    assert.ok(store.getUserByUsername("13689547720"));
+    assert.equal(store.getUserByUsername("zhiyou")?.role, "superadmin");
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
 
 test("GLOBAL cross-package edits preserve the existing resource ownership", async (t) => {

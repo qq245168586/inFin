@@ -1,0 +1,307 @@
+{
+  "commands": [
+    {
+      "args": [
+        "analyze"
+      ],
+      "start": "2026-11-19T13:29:24.761Z",
+      "end": "2026-11-19T13:29:25.603Z",
+      "exitCode": 0
+    },
+    {
+      "args": [
+        "test",
+        "--reporter=json"
+      ],
+      "start": "2026-11-19T13:29:25.604Z",
+      "end": "2026-11-19T13:29:43.071Z",
+      "exitCode": 0
+    },
+    {
+      "args": [
+        "run",
+        "coverage:test_with_coverage",
+        "--branch-coverage",
+        "--port=0",
+        "--",
+        "--reporter=expanded"
+      ],
+      "start": "2026-11-19T13:29:43.072Z",
+      "end": "2026-11-19T13:30:01.136Z",
+      "exitCode": 0
+    }
+  ],
+  "tests": {
+    "complete": true,
+    "total": 59,
+    "passed": 59,
+    "failed": 0,
+    "skipped": 0,
+    "cases": [
+      {
+        "name": "INF-MQTT-13 all inbound commands require independent typed fields",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-ENVELOPE wrong types namespace conflicts and unbound restrictions",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK threshold and old wire close precede explicit backup connect",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-LIFECYCLE reconnect restores scope even after failed unsubscribe",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-BOUNDED each caller attempt is primary first after both endpoints fail",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-SUBFAIL subscription failure must not create a second connection",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-SCOPE latest binding survives switch and active backup reconnect",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FAIL closed pending connection and failures are safe",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-SUBSCRIBE successful primary subscription failure never selects backup",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-CLOSE close during failover prevents new connection",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-CLOSE-ERROR cannot open a second wire when old close fails",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-CONFIG rejects plaintext bad port and ambiguous injection before constructing",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-FALLBACK-DUPLICATE same endpoint never creates redundant candidates",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-LIBRARY real binding configured and driven by fake mqtt_client",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-01 prefix-safe joining and centralized headers",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-REDIRECT-IO redirect never reaches a second local origin",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-03 GET bounded retry, POST one, auth explicit",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-VALIDATION secure URI and prefix traversal matrix",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-SEC rejects redirects and cross-origin media credentials",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-FAILURE all Dio categories have safe terminal outcomes",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-STORE-01 atomic serialized JSON snapshots and hashed keys",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-HOOK terminal failure reporting excludes diagnostics and recursion",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-HOOK-PRIVACY failure observer exposes only category status and operation",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-HOOK-DIAGNOSTICS invalid diagnostic acknowledgements never recurse",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-CACHE-01 dedupe verified existing files and bounded queue",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-HOOK-JSON invalid JSON also reports a safe terminal failure",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-CACHE-04 corrupt data never becomes a local playable file",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-LOCAL real Dio IO adapter loopback allowance is test-only",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-03 decoder rejects conflicting/device/unknown/malformed envelopes",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-HTTP-MEDIA trusted headers, redirect disposal and stream failure",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-01/02/06 one connection, rescope, pairing publication",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-DIAG-01 redaction, acknowledgement, retention, no recursion",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-DIAG-REDACT bounds collections depth strings and sensitive values",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-STORE-ERROR corrupt snapshots and failed writes preserve prior state",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-CACHE-VALIDATE descriptor validation and successful update bytes",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-CONNECTED initial and auto resubscribe notify once and only after subscriptions",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-CONNECTED-FAIL failures never notify and successful guarded retries do",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-CONNECTED-OBSERVER async parent work may reenter serializer and failures are isolated",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-CONNECTED-CLOSE no success notification when close wins in-flight connect",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-CACHE-REPAIR corruption, missing metadata and changed content repair",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-PENDING close waits for handshake and rejects late success",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-CACHE-STREAM bounded retry cleans partials; disk and integrity errors do not retry",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-CACHE staged partial primary is discarded before verified backup retry",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-ACCUMULATED threshold crosses calls and status never falls through after arming",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-BACKUP redirect is rejected and backup attempts remain bounded",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-GET threshold prefix query explicit credentials and primary recovery",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-TLS only secure failures cross origin within one bounded budget",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-NO-REPLAY POST and diagnostics never retry or alter GET threshold",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-STATUS auth 404 transient statuses redirects malformed data cancellation stay primary",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-CONFIG requires explicit secure base and deduplicates identical base",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-MEDIA before bytes only with bounded primary-first candidates",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-MEDIA-PARTIAL emitted primary bytes are never concatenated with backup",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-FALLBACK-MEDIA-EMPTY early stream error can switch but foreign and prefix-collision URLs cannot",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-DIAG-BOUNDS max file and bytes bounds retain only complete NDJSON",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-DIAG-UPLOAD failure retains original and drops recursive appends",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-DIAG-CORRUPT malformed or mismatched envelope is never uploaded",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-DIAG-HTTP matching acknowledgement and centralized binding headers",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-TIMEOUT unresolved handshake blocks retry and bounded close",
+        "result": "SUCCESS"
+      },
+      {
+        "name": "INF-MQTT-PENDING-ERROR late handshake error is consumed during close",
+        "result": "SUCCESS"
+      }
+    ]
+  },
+  "coveragePassed": true,
+  "lines": {
+    "hit": 764,
+    "total": 770
+  },
+  "branches": {
+    "hit": 339,
+    "total": 359
+  },
+  "sourceHashes": {
+    "packages/tv_infrastructure/lib/src/api_gateway.dart": "d888c64a13ac0d40c602e7599c45ac2ffdc9c9c317e64bcefa473bc40223f2e8",
+    "packages/tv_infrastructure/lib/src/atomic_io.dart": "52524155d0ed7d9ddd0d100cbce74381b466b229f0df527235833d29a717aa17",
+    "packages/tv_infrastructure/lib/src/diagnostic_spool.dart": "2612c73edaef3947f04ccdddd2ea9e9af1c59b543c0e1b14af1d91cd40eb0a4b",
+    "packages/tv_infrastructure/lib/src/json_store.dart": "839a888bc99f8fe2f1b85ce99dd60e9d75ce87e226e08786e80997f4f80fbeb7",
+    "packages/tv_infrastructure/lib/src/media_cache.dart": "2d51b520e270ee1a496ad09b0004201ac088c84927d23d2c554b6b2dd5c0544b",
+    "packages/tv_infrastructure/lib/src/mqtt_transport.dart": "f223a3a3496fb58ee9b6c3a41053fc960df8de83d80dde441c9fb3c5013fde0a",
+    "packages/tv_infrastructure/lib/tv_infrastructure.dart": "632cb693a56f7539a24edea4e691755bf080dc06a1667d3cb69221362fc2bcd9",
+    "packages/tv_infrastructure/test/api_boundary_test.dart": "a482e03b4396e0bfa51e0e57a2c1d95c1f04dc8ff7cf284e6b258f6d59e9cc38",
+    "packages/tv_infrastructure/test/diagnostics_boundary_test.dart": "065b9ad014ce86fce20d6393d70d98b2385f3182fec46a8baf36641b852eb1d5",
+    "packages/tv_infrastructure/test/fallback_test.dart": "b350e43b6aef055c6faea2a42c2d9bb3cc42509c29e9187cbe044e4f30765a19",
+    "packages/tv_infrastructure/test/infrastructure_test.dart": "00f1593b34bf11771b0f02be05ae459fe1558299b7403a34e4f986560064a826",
+    "packages/tv_infrastructure/test/mqtt_boundary_test.dart": "e7a2a914210929febd9767dc93e4e8c26a2d3197e06e0e2f04fcaf05d26f7767",
+    "packages/tv_infrastructure/test/mqtt_connected_test.dart": "09914ba2fc5ac638fd09646e1afb1555247d0397f337d709103484c2fa47b1ea",
+    "packages/tv_infrastructure/test/mqtt_fallback_test.dart": "138053397dbd5f2d41772a269dfcfdb0f624b68dc9128e29c291983b4f7b68ba",
+    "packages/tv_infrastructure/test/mqtt_pending_test.dart": "1141325c40d482157e86566c729fbde50e2d313ceb94e1e7865f1922271e5db2",
+    "packages/tv_infrastructure/test/storage_boundary_test.dart": "aab7bf04474b5b0d0c6bc006b733591c278d94d6a4aa30cc9a56fa3591fd039b"
+  },
+  "noDeviceScope": "Dart IO with fake HTTP/MQTT, explicit loopback HTTP and temporary local filesystem. No real broker, device, TLS handshake, installer, Windows or root build certification."
+}

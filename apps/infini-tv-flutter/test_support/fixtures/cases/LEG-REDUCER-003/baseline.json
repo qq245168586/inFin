@@ -1,0 +1,83 @@
+{
+  "caseId": "LEG-REDUCER-003",
+  "method": "reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mvi/TvReducerTest.java",
+    "snapshot": "test_support/source-snapshots/TvReducerTest.java.json",
+    "startLine": 36,
+    "endLine": 47,
+    "fileSha256": "2c5f6ab8976fa9a9118042007b488dccd0908a4ed58d6b5b57e3fc4e92331799",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface() {\n    TvViewState running =\n        TvReducer.reduce(TvViewState.initial(), new TvIntent.StartPlayback(\"schedule-1\", 42, false));\n\n    TvViewState reduced = TvReducer.reduce(running, new TvIntent.FinishPlayback());\n\n    assertEquals(TvSurface.FINISH, reduced.surface);\n    assertEquals(TvPlaybackStatus.FINISHED, reduced.playbackStatus);\n    assertEquals(\"\", reduced.scheduleId);\n    assertEquals(0, reduced.courseId);\n  }",
+  "methodSha256": "f34ee0ab3ec1d330ea009cca01b80e39ded769c32c9142db96c1339694799252",
+  "inputSource": "@Test\n  public void reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface() {\n    TvViewState running =\n        TvReducer.reduce(TvViewState.initial(), new TvIntent.StartPlayback(\"schedule-1\", 42, false));\n\n    TvViewState reduced = TvReducer.reduce(running, new TvIntent.FinishPlayback());\n\n    assertEquals(TvSurface.FINISH, reduced.surface);\n    assertEquals(TvPlaybackStatus.FINISHED, reduced.playbackStatus);\n    assertEquals(\"\", reduced.scheduleId);\n    assertEquals(0, reduced.courseId);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(TvSurface.FINISH, reduced.surface)",
+      "argumentsSource": [
+        "TvSurface.FINISH",
+        "reduced.surface"
+      ],
+      "semantics": {
+        "expectedSource": "TvSurface.FINISH",
+        "actualSource": "reduced.surface"
+      },
+      "line": 43
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(TvPlaybackStatus.FINISHED, reduced.playbackStatus)",
+      "argumentsSource": [
+        "TvPlaybackStatus.FINISHED",
+        "reduced.playbackStatus"
+      ],
+      "semantics": {
+        "expectedSource": "TvPlaybackStatus.FINISHED",
+        "actualSource": "reduced.playbackStatus"
+      },
+      "line": 44
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"\", reduced.scheduleId)",
+      "argumentsSource": [
+        "\"\"",
+        "reduced.scheduleId"
+      ],
+      "semantics": {
+        "expectedSource": "\"\"",
+        "actualSource": "reduced.scheduleId"
+      },
+      "line": 45
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(0, reduced.courseId)",
+      "argumentsSource": [
+        "0",
+        "reduced.courseId"
+      ],
+      "semantics": {
+        "expectedSource": "0",
+        "actualSource": "reduced.courseId"
+      },
+      "line": 46
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvReducerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "TvSurface.FINISH",
+    "TvPlaybackStatus.FINISHED"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

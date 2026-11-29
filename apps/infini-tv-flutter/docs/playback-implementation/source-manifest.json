@@ -1,0 +1,70 @@
+{
+  "scope": "Read-only working-tree source snapshots, not executable native-baseline or APK evidence",
+  "runtimeDependencyOnLegacyCheckout": false,
+  "files": [
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityBase.java",
+      "sha256": "4284a8d7279c1653c603136f42a031a15ab3bbec1746a89e05541276355ff497"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityTrainingTimelineController.java",
+      "sha256": "23283ed8f64360622cc32c7e1cd6ee986ccc25f732e50177df28b0075cdfad5d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityTrainingStateController.java",
+      "sha256": "0f796bb38892b81e00f01479d258d5875ad18ae2a0adbbd0ef5ccc3be07e7f56"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityTrainingLayoutController.java",
+      "sha256": "4f687a1aa5887179d743e47ee155b8ca0d816e3018021933b52286a6d76fb36b"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityHorizontalWorkTimelineController.java",
+      "sha256": "b8a01354a6630b26e5625d02e7d6032068bd6d4b435c88d83ce2afea780c4032"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityHorizontalScheduleController.java",
+      "sha256": "86e82c6eb7965a9109a0015904b0faac818c777a361951a0aea765c15ca228c1"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityReadyResponsiveController.java",
+      "sha256": "a87fb7a7578dbd83ab2fa663a078fffe26a955cfed5455fe41eb11f1ff30ca7f"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityPreviewTransitionController.java",
+      "sha256": "1a3d8bafb5d4679bfce2e0f04aff93ab3b0607b8ef63e81169109aa728aa009f"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityRemotePlaybackController.java",
+      "sha256": "a1b871abbee709368a027968045e26d8a0b0f47cba491c3171cdbf3c4e7480a2"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityWaterfallPlaybackController.java",
+      "sha256": "904af31e49630b064c90a963a5eb0a1ab79f4b6eb932f6498c2081b5998168e3"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityTrainingCardRendererController.java",
+      "sha256": "f6466b943f0df9f9f95cd26ed3592115a51868f05e4ba1de9e9b398ae21789f9"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityCoursePlanController.java",
+      "sha256": "b017a733de8d6e37b8531238ed832e32031c3b28854cdb14b6415f845e4d8fa5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/MainActivityScreenPlaybackController.java",
+      "sha256": "f62a2748396fe8fce079f361859244890abb77fb1bfbe65d10d4e12d02953de7"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryCourseParser.java",
+      "sha256": "33370a9062c80f12523b31cf7d3605075df26dfa60c0957a0228577689dc4ad8"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryTrainingParser.java",
+      "sha256": "5c58b84644096b219c95829f80ea3f33842e51b259ab0f2045d7e11ba91d3801"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/ai infini/apps/tv-android/app/src/main/java/com/infini/tv/repository/TvScriptRepositoryAppPackages.java",
+      "sha256": "2e07bb169d0305f70c7c22e7f685234c9dc9cafa5745df8ef53269400eea2b0e"
+    }
+  ]
+}

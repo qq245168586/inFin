@@ -1,0 +1,119 @@
+{
+  "caseId": "LEG-HTTP-001",
+  "method": "apiClient_addsBackupCandidatesAfterSecureFailures",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ApiClientTest.java",
+    "snapshot": "test_support/source-snapshots/ApiClientTest.java.json",
+    "startLine": 11,
+    "endLine": 30,
+    "fileSha256": "78db35e27ec3d053e158ff2a127f74e7961a8988093645344104cd155a108ee8",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void apiClient_addsBackupCandidatesAfterSecureFailures() {\n    ApiClient client = new ApiClient(null);\n\n    assertFalse(client.shouldUseHttpBackup());\n    assertEquals(Arrays.asList(ServerConfig.API_BASE_URL), client.apiBaseUrlCandidates());\n\n    client.recordSecureApiFailure();\n    assertFalse(client.shouldUseHttpBackup());\n    assertEquals(Arrays.asList(ServerConfig.API_BASE_URL), client.apiBaseUrlCandidates());\n\n    client.recordSecureApiFailure();\n    assertTrue(client.shouldUseHttpBackup());\n    assertEquals(\n        Arrays.asList(ServerConfig.API_BASE_URL),\n        client.apiBaseUrlCandidates());\n    assertEquals(\n        Arrays.asList(ServerConfig.BASE_URL),\n        client.baseUrlCandidates());\n  }",
+  "methodSha256": "ad78a93008dd3f4d525240b00b7b923a98b4943afb4d45e0ac7c58df19269d79",
+  "inputSource": "@Test\n  public void apiClient_addsBackupCandidatesAfterSecureFailures() {\n    ApiClient client = new ApiClient(null);\n\n    assertFalse(client.shouldUseHttpBackup());\n    assertEquals(Arrays.asList(ServerConfig.API_BASE_URL), client.apiBaseUrlCandidates());\n\n    client.recordSecureApiFailure();\n    assertFalse(client.shouldUseHttpBackup());\n    assertEquals(Arrays.asList(ServerConfig.API_BASE_URL), client.apiBaseUrlCandidates());\n\n    client.recordSecureApiFailure();\n    assertTrue(client.shouldUseHttpBackup());\n    assertEquals(\n        Arrays.asList(ServerConfig.API_BASE_URL),\n        client.apiBaseUrlCandidates());\n    assertEquals(\n        Arrays.asList(ServerConfig.BASE_URL),\n        client.baseUrlCandidates());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(client.shouldUseHttpBackup())",
+      "argumentsSource": [
+        "client.shouldUseHttpBackup()"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "client.shouldUseHttpBackup()"
+      },
+      "line": 15
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(Arrays.asList(ServerConfig.API_BASE_URL), client.apiBaseUrlCandidates())",
+      "argumentsSource": [
+        "Arrays.asList(ServerConfig.API_BASE_URL)",
+        "client.apiBaseUrlCandidates()"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(ServerConfig.API_BASE_URL)",
+        "actualSource": "client.apiBaseUrlCandidates()"
+      },
+      "line": 16
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(client.shouldUseHttpBackup())",
+      "argumentsSource": [
+        "client.shouldUseHttpBackup()"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "client.shouldUseHttpBackup()"
+      },
+      "line": 19
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(Arrays.asList(ServerConfig.API_BASE_URL), client.apiBaseUrlCandidates())",
+      "argumentsSource": [
+        "Arrays.asList(ServerConfig.API_BASE_URL)",
+        "client.apiBaseUrlCandidates()"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(ServerConfig.API_BASE_URL)",
+        "actualSource": "client.apiBaseUrlCandidates()"
+      },
+      "line": 20
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(client.shouldUseHttpBackup())",
+      "argumentsSource": [
+        "client.shouldUseHttpBackup()"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "client.shouldUseHttpBackup()"
+      },
+      "line": 23
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(ServerConfig.API_BASE_URL),\n        client.apiBaseUrlCandidates())",
+      "argumentsSource": [
+        "Arrays.asList(ServerConfig.API_BASE_URL)",
+        "client.apiBaseUrlCandidates()"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(ServerConfig.API_BASE_URL)",
+        "actualSource": "client.apiBaseUrlCandidates()"
+      },
+      "line": 24
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        Arrays.asList(ServerConfig.BASE_URL),\n        client.baseUrlCandidates())",
+      "argumentsSource": [
+        "Arrays.asList(ServerConfig.BASE_URL)",
+        "client.baseUrlCandidates()"
+      ],
+      "semantics": {
+        "expectedSource": "Arrays.asList(ServerConfig.BASE_URL)",
+        "actualSource": "client.baseUrlCandidates()"
+      },
+      "line": 27
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ApiClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "ServerConfig.API_BASE_URL",
+    "ServerConfig.BASE_URL"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

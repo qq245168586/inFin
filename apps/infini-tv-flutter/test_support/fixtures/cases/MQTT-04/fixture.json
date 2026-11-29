@@ -1,0 +1,1091 @@
+{
+  "schemaVersion": 1,
+  "caseId": "MQTT-04",
+  "status": "specified-not-run",
+  "oracle": "authored-literal-specification",
+  "reviewer": null,
+  "boundary": "legacy MQTT parser -> recording listener ONLY, not business execution",
+  "sources": [
+    {
+      "path": "apps/tv-android/app/src/main/java/com/infini/tv/mqtt/TvMqttMessageManager.java",
+      "symbols": [
+        "handleMessage",
+        "getSubscribedTopics",
+        "subscribeToControlTopics"
+      ],
+      "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+      "fileSha256": "fac57e1d325cbf45dbe5b293831da414d9b44a3c352942cdf7e9b7d02fccc836",
+      "excerpts": [
+        {
+          "symbol": "handleMessage",
+          "startLine": 28,
+          "endLine": 148,
+          "text": "\n\n  protected void handleMessage(String topic, String payload) {\n    try {\n      JSONObject json = new JSONObject(payload);\n      String type = json.optString(\"type\");\n      Log.d(TAG, \"MQTT payload type = \" + type);\n      if (\"refresh_checksum\".equals(type)) {\n        if (!shouldHandleAccountScopedMessage(topic, json)) {\n          return;\n        }\n        if (listener != null) {\n          listener.onRefreshRequested();\n        }\n        return;\n      }\n\n      if (\"assign_screen\".equals(type) && listener != null) {\n        listener.onAssignScreenRequested(\n            json.optString(\"deviceId\", \"\"),\n            json.optInt(\"screenNumber\", 0),\n            json.optString(\"venueId\", json.optString(\"accountNamespace\", \"\")));\n        return;\n      }\n\n      if (\"unbind_screen\".equals(type) && listener != null) {\n        listener.onUnbindScreenRequested(json.optString(\"deviceId\", \"\"));\n        return;\n      }\n\n      // When a venue is deleted (or devices are forcibly removed), TV should immediately fall back\n      // to pairing (QR) screen.\n      if (\"venue_deleted\".equals(type) && listener != null) {\n        if (!shouldHandleAccountScopedMessage(topic, json)) {\n          return;\n        }\n        listener.onUnbindScreenRequested(json.optString(\"deviceId\", \"\"));\n        return;\n      }\n\n      if (\"clear_cache\".equals(type) && listener != null) {\n        listener.onClearCacheRequested(json.optString(\"deviceId\", \"\"));\n        return;\n      }\n\n      if (\"install_app_update\".equals(type) && listener != null) {\n        listener.onInstallAppUpdateRequested(\n            json.optString(\"deviceId\", \"\"),\n            json.optInt(\"screenNumber\", 0),\n            json.optString(\"packageId\", \"\"),\n            json.optString(\"version\", \"\"),\n            json.optString(\"downloadUrl\", \"\"),\n            json.optString(\"checksum\", \"\"));\n        return;\n      }\n\n      if (!shouldHandleAccountScopedMessage(topic, json)) {\n        return;\n      }\n\n      if (\"session_updated\".equals(type) && listener != null) {\n        listener.onPlaybackSessionUpdated(\n            json.optString(\"sessionId\", \"\"),\n            json.optInt(\"version\", 0),\n            json.optString(\"state\", \"\"),\n            json.optLong(\"serverNowMs\", 0L));\n        return;\n      }\n\n      String scheduleId = json.optString(\"scheduleId\", \"\");\n      int courseId = json.optInt(\"courseId\", 0);\n      long scheduledStartAtMs = json.optLong(\"scheduledStartAtMs\", 0L);\n      String playbackSessionId = json.optString(\"playbackSessionId\", \"\");\n      String bundleChecksum = json.optString(\"bundleChecksum\", \"\");\n      if (\"show_course_plan\".equals(type) && listener != null) {\n        listener.onShowCoursePlanRequested(\n            scheduleId,\n            courseId,\n            json.optString(\"courseName\", \"\"),\n            playbackSessionId,\n            json.optJSONObject(\"coursePlan\"));\n        return;\n      }\n\n      if (\"preview_course\".equals(type) && listener != null) {\n        listener.onPreviewCourseRequested(\n            scheduleId, courseId, scheduledStartAtMs, playbackSessionId, bundleChecksum);\n        return;\n      }\n\n      if (\"start_course\".equals(type) && listener != null) {\n        listener.onStartCourseRequested(\n            scheduleId,\n            courseId,\n            scheduledStartAtMs,\n            json.optLong(\"playbackStartAtMs\", 0L),\n            json.optLong(\"serverNowMs\", 0L),\n            playbackSessionId,\n            bundleChecksum);\n        return;\n      }\n\n      if (\"pause_course\".equals(type) && listener != null) {\n        listener.onPauseCourseRequested(\n            scheduleId, courseId, json.optLong(\"pausedAtMs\", 0L), playbackSessionId);\n        return;\n      }\n\n      if (\"resume_course\".equals(type) && listener != null) {\n        listener.onResumeCourseRequested(\n            scheduleId, courseId, json.optLong(\"resumedAtMs\", 0L), playbackSessionId);\n        return;\n      }\n\n      if (\"terminate_course\".equals(type) && listener != null) {\n        listener.onTerminateCourseRequested(scheduleId, courseId, playbackSessionId);\n      }\n    } catch (Exception ignored) {\n      Log.w(TAG, \"MQTT payload parse failed\", ignored);\n    }\n  }",
+          "sha256": "20de8562c8735c6b24f948d7b37e85b4f0bbec4735e75e52009aa1d07479e367"
+        },
+        {
+          "symbol": "getSubscribedTopics",
+          "startLine": 268,
+          "endLine": 280,
+          "text": "\n\n  protected synchronized List<String> getSubscribedTopics() {\n    LinkedHashSet<String> topics = new LinkedHashSet<>();\n    if (accountBound && accountNamespace != null && !accountNamespace.trim().isEmpty()) {\n      topics.add(ServerConfig.buildControlTopic(accountNamespace));\n      topics.add(ServerConfig.buildSessionTopic(accountNamespace));\n    } else {\n      topics.add(ServerConfig.buildControlTopic(\"\"));\n      topics.add(ServerConfig.buildSessionTopic(\"\"));\n    }\n    return new ArrayList<>(topics);\n  }",
+          "sha256": "59b8334e753a57661670d2b02fa9ce98dc6f81bf40b03a301f5e03fbc6a3054c"
+        },
+        {
+          "symbol": "subscribeToControlTopics",
+          "startLine": 148,
+          "endLine": 173,
+          "text": "\n\n  protected void subscribeToControlTopics() {\n    if (client == null) {\n      return;\n    }\n\n    try {\n      if (!client.isConnected()) {\n        return;\n      }\n      List<String> topics = getSubscribedTopics();\n      synchronized (this) {\n        subscribedTopics.clear();\n      }\n      for (String topic : topics) {\n        client.subscribe(topic, 1);\n        synchronized (this) {\n          subscribedTopics.add(topic);\n        }\n        Log.d(TAG, \"MQTT subscribed to \" + topic);\n      }\n    } catch (MqttException error) {\n      Log.w(TAG, \"MQTT subscribe failed\", error);\n    }\n  }",
+          "sha256": "d96204fd76d4fdfc0b9d6b159496602602026438e43179b2519c8a3e0f9d546e"
+        }
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "id": "refresh_checksum-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"refresh_checksum\",\"venueId\":\"venue-test\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onRefreshRequested",
+            "args": []
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "refresh_checksum-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"refresh_checksum\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onRefreshRequested",
+            "args": []
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "assign_screen-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"assign_screen\",\"venueId\":\"venue-test\",\"deviceId\":\"TV-TEST-1\",\"screenNumber\":1}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onAssignScreenRequested",
+            "args": [
+              "TV-TEST-1",
+              1,
+              "venue-test"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "assign_screen-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"assign_screen\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onAssignScreenRequested",
+            "args": [
+              "",
+              0,
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "unbind_screen-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"unbind_screen\",\"venueId\":\"venue-test\",\"deviceId\":\"TV-TEST-1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onUnbindScreenRequested",
+            "args": [
+              "TV-TEST-1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "unbind_screen-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"unbind_screen\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onUnbindScreenRequested",
+            "args": [
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "venue_deleted-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"venue_deleted\",\"venueId\":\"venue-test\",\"deviceId\":\"TV-TEST-1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onUnbindScreenRequested",
+            "args": [
+              "TV-TEST-1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "venue_deleted-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"venue_deleted\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onUnbindScreenRequested",
+            "args": [
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "clear_cache-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"clear_cache\",\"venueId\":\"venue-test\",\"deviceId\":\"TV-TEST-1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onClearCacheRequested",
+            "args": [
+              "TV-TEST-1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "clear_cache-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"clear_cache\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onClearCacheRequested",
+            "args": [
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "install_app_update-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"install_app_update\",\"venueId\":\"venue-test\",\"deviceId\":\"TV-TEST-1\",\"screenNumber\":1,\"packageId\":\"pkg-test\",\"version\":\"fixture-2\",\"downloadUrl\":\"https://fixture.invalid/app.apk\",\"checksum\":\"fixture-apk\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onInstallAppUpdateRequested",
+            "args": [
+              "TV-TEST-1",
+              1,
+              "pkg-test",
+              "fixture-2",
+              "https://fixture.invalid/app.apk",
+              "fixture-apk"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "install_app_update-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"install_app_update\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onInstallAppUpdateRequested",
+            "args": [
+              "",
+              0,
+              "",
+              "",
+              "",
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "session_updated-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"session_updated\",\"venueId\":\"venue-test\",\"sessionId\":\"session-test-a\",\"version\":2,\"state\":\"RUNNING\",\"serverNowMs\":100000}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onPlaybackSessionUpdated",
+            "args": [
+              "session-test-a",
+              2,
+              "RUNNING",
+              100000
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "session_updated-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"session_updated\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onPlaybackSessionUpdated",
+            "args": [
+              "",
+              0,
+              "",
+              0
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "show_course_plan-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"show_course_plan\",\"venueId\":\"venue-test\",\"scheduleId\":\"s1\",\"courseId\":101,\"courseName\":\"Fixture\",\"playbackSessionId\":\"ps1\",\"coursePlan\":{\"pods\":[]}}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onShowCoursePlanRequested",
+            "args": [
+              "s1",
+              101,
+              "Fixture",
+              "ps1",
+              {
+                "pods": []
+              }
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "show_course_plan-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"show_course_plan\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onShowCoursePlanRequested",
+            "args": [
+              "",
+              0,
+              "",
+              "",
+              null
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "preview_course-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"preview_course\",\"venueId\":\"venue-test\",\"scheduleId\":\"s1\",\"courseId\":101,\"scheduledStartAtMs\":60000,\"playbackSessionId\":\"ps1\",\"bundleChecksum\":\"sum1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onPreviewCourseRequested",
+            "args": [
+              "s1",
+              101,
+              60000,
+              "ps1",
+              "sum1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "preview_course-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"preview_course\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onPreviewCourseRequested",
+            "args": [
+              "",
+              0,
+              0,
+              "",
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "start_course-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"start_course\",\"venueId\":\"venue-test\",\"scheduleId\":\"s1\",\"courseId\":101,\"scheduledStartAtMs\":60000,\"playbackStartAtMs\":70000,\"serverNowMs\":100000,\"playbackSessionId\":\"ps1\",\"bundleChecksum\":\"sum1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onStartCourseRequested",
+            "args": [
+              "s1",
+              101,
+              60000,
+              70000,
+              100000,
+              "ps1",
+              "sum1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "start_course-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"start_course\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onStartCourseRequested",
+            "args": [
+              "",
+              0,
+              0,
+              0,
+              0,
+              "",
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "pause_course-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"pause_course\",\"venueId\":\"venue-test\",\"scheduleId\":\"s1\",\"courseId\":101,\"pausedAtMs\":90000,\"playbackSessionId\":\"ps1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onPauseCourseRequested",
+            "args": [
+              "s1",
+              101,
+              90000,
+              "ps1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "pause_course-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"pause_course\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onPauseCourseRequested",
+            "args": [
+              "",
+              0,
+              0,
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "resume_course-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"resume_course\",\"venueId\":\"venue-test\",\"scheduleId\":\"s1\",\"courseId\":101,\"resumedAtMs\":95000,\"playbackSessionId\":\"ps1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onResumeCourseRequested",
+            "args": [
+              "s1",
+              101,
+              95000,
+              "ps1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "resume_course-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"resume_course\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onResumeCourseRequested",
+            "args": [
+              "",
+              0,
+              0,
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    },
+    {
+      "id": "terminate_course-valid",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"terminate_course\",\"venueId\":\"venue-test\",\"scheduleId\":\"s1\",\"courseId\":101,\"playbackSessionId\":\"ps1\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onTerminateCourseRequested",
+            "args": [
+              "s1",
+              101,
+              "ps1"
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      }
+    },
+    {
+      "id": "terminate_course-missing-fields",
+      "input": {
+        "accountBound": true,
+        "accountNamespace": "venue-test"
+      },
+      "mqtt": [
+        {
+          "topic": "infini/tv/control/venue-test",
+          "qos": 1,
+          "retain": false,
+          "payload": "{\"type\":\"terminate_course\"}"
+        }
+      ],
+      "http": [],
+      "expected": {
+        "orderedEffects": [
+          {
+            "callback": "onTerminateCourseRequested",
+            "args": [
+              "",
+              0,
+              ""
+            ]
+          }
+        ],
+        "counts": {
+          "listenerCallbacks": 1,
+          "http": 0,
+          "playerStart": 0,
+          "install": 0
+        },
+        "forbiddenEffects": [
+          "remoteVideoPlayback",
+          "productionNetwork",
+          "unlistedBusinessEffect"
+        ]
+      },
+      "observation": "Legacy parser invokes listener with opt* defaults (topic supplies scope). Not proof of safe business validation."
+    }
+  ],
+  "pendingEvidence": [
+    "Business validation of malformed/missing identities must be separately implemented and tested; parser callback is not authorization",
+    "QoS/retain are incoming fixture delivery settings, not a claim about server publish QoS"
+  ],
+  "comparison": {
+    "orderedEffects": "exact order at stated boundary; internal UI calls are outside boundary",
+    "normalizationWhitelist": [],
+    "unspecifiedFields": "not permission to ignore a captured business field"
+  }
+}

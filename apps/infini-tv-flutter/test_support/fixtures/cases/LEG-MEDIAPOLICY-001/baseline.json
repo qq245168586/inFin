@@ -1,0 +1,56 @@
+{
+  "caseId": "LEG-MEDIAPOLICY-001",
+  "method": "infoScreensUseMetadataOnly",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/ScreenMediaResourcePolicyTest.java",
+    "snapshot": "test_support/source-snapshots/ScreenMediaResourcePolicyTest.java.json",
+    "startLine": 9,
+    "endLine": 13,
+    "fileSha256": "7fe54adee61b9692ff1e899b3b5c94feae82e319e9f43579ce441ac54c70a93b",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void infoScreensUseMetadataOnly() {\n    assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(2));\n    assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(4));\n  }",
+  "methodSha256": "f3d789c27e712dff594fefebdc9f427f662c647be8b8484055e6a63684f845dc",
+  "inputSource": "@Test\n  public void infoScreensUseMetadataOnly() {\n    assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(2));\n    assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(4));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(2))",
+      "argumentsSource": [
+        "MediaResourcePolicy.METADATA_ONLY",
+        "ScreenMediaResourcePolicy.forScreen(2)"
+      ],
+      "semantics": {
+        "expectedSource": "MediaResourcePolicy.METADATA_ONLY",
+        "actualSource": "ScreenMediaResourcePolicy.forScreen(2)"
+      },
+      "line": 11
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(4))",
+      "argumentsSource": [
+        "MediaResourcePolicy.METADATA_ONLY",
+        "ScreenMediaResourcePolicy.forScreen(4)"
+      ],
+      "semantics": {
+        "expectedSource": "MediaResourcePolicy.METADATA_ONLY",
+        "actualSource": "ScreenMediaResourcePolicy.forScreen(4)"
+      },
+      "line": 12
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ScreenMediaResourcePolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "MediaResourcePolicy.METADATA_ONLY"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

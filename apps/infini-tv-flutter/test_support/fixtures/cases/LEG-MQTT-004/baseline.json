@@ -1,0 +1,80 @@
+{
+  "caseId": "LEG-MQTT-004",
+  "method": "handleMessage_extractsNamespaceFromTopicWhenPayloadOmitsVenue",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 77,
+    "endLine": 91,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void handleMessage_extractsNamespaceFromTopicWhenPayloadOmitsVenue() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, listener);\n\n    manager.receive(\n        ServerConfig.buildSessionTopic(\"venue-a\"),\n        \"{\\\"type\\\":\\\"session_updated\\\",\\\"sessionId\\\":\\\"session-1\\\",\\\"version\\\":4,\"\n            + \"\\\"state\\\":\\\"RUNNING\\\",\\\"serverNowMs\\\":99}\");\n\n    assertEquals(\"session-1\", listener.sessionId);\n    assertEquals(4, listener.sessionVersion);\n    assertEquals(\"RUNNING\", listener.sessionState);\n    assertEquals(99L, listener.sessionServerNowMs);\n  }",
+  "methodSha256": "625670334a2324e271d2a687d784a85166ceea985993fb862ee5722b8384711c",
+  "inputSource": "@Test\n  public void handleMessage_extractsNamespaceFromTopicWhenPayloadOmitsVenue() {\n    RecordingListener listener = new RecordingListener();\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, listener);\n\n    manager.receive(\n        ServerConfig.buildSessionTopic(\"venue-a\"),\n        \"{\\\"type\\\":\\\"session_updated\\\",\\\"sessionId\\\":\\\"session-1\\\",\\\"version\\\":4,\"\n            + \"\\\"state\\\":\\\"RUNNING\\\",\\\"serverNowMs\\\":99}\");\n\n    assertEquals(\"session-1\", listener.sessionId);\n    assertEquals(4, listener.sessionVersion);\n    assertEquals(\"RUNNING\", listener.sessionState);\n    assertEquals(99L, listener.sessionServerNowMs);\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"session-1\", listener.sessionId)",
+      "argumentsSource": [
+        "\"session-1\"",
+        "listener.sessionId"
+      ],
+      "semantics": {
+        "expectedSource": "\"session-1\"",
+        "actualSource": "listener.sessionId"
+      },
+      "line": 87
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(4, listener.sessionVersion)",
+      "argumentsSource": [
+        "4",
+        "listener.sessionVersion"
+      ],
+      "semantics": {
+        "expectedSource": "4",
+        "actualSource": "listener.sessionVersion"
+      },
+      "line": 88
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"RUNNING\", listener.sessionState)",
+      "argumentsSource": [
+        "\"RUNNING\"",
+        "listener.sessionState"
+      ],
+      "semantics": {
+        "expectedSource": "\"RUNNING\"",
+        "actualSource": "listener.sessionState"
+      },
+      "line": 89
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(99L, listener.sessionServerNowMs)",
+      "argumentsSource": [
+        "99L",
+        "listener.sessionServerNowMs"
+      ],
+      "semantics": {
+        "expectedSource": "99L",
+        "actualSource": "listener.sessionServerNowMs"
+      },
+      "line": 90
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

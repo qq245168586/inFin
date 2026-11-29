@@ -1,0 +1,11 @@
+{
+  "CoursePolicy.defaultRotationType": "REGION",
+  "MediaRetryPolicy.maxBackoffExponent": 4,
+  "TrainingLayoutPolicy.videoAspectWidth": 16,
+  "TrainingLayoutPolicy.videoAspectHeight": 9,
+  "TrainingLayoutPolicy.compactRowThreshold": 5,
+  "TrainingLayoutPolicy.mediumRowThreshold": 3,
+  "TrainingLayoutPolicy.legacySingleColumnCardCount": 3,
+  "TrainingLayoutPolicy.doubleColumnCount": 2,
+  "TimelinePolicy.switchPairCardCount": 2
+}

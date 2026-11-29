@@ -1,0 +1,8 @@
+{
+  "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/ScreenMediaResourcePolicyTest.java",
+  "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc",
+  "sha256": "7fe54adee61b9692ff1e899b3b5c94feae82e319e9f43579ce441ac54c70a93b",
+  "content": "package com.infini.tv.util;\n\nimport static org.junit.Assert.assertEquals;\n\nimport com.infini.tv.repository.MediaResourcePolicy;\nimport org.junit.Test;\n\npublic class ScreenMediaResourcePolicyTest {\n  @Test\n  public void infoScreensUseMetadataOnly() {\n    assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(2));\n    assertEquals(MediaResourcePolicy.METADATA_ONLY, ScreenMediaResourcePolicy.forScreen(4));\n  }\n\n  @Test\n  public void videoScreensRequireCachedMedia() {\n    assertEquals(MediaResourcePolicy.CACHE_REQUIRED, ScreenMediaResourcePolicy.forScreen(1));\n    assertEquals(MediaResourcePolicy.CACHE_REQUIRED, ScreenMediaResourcePolicy.forScreen(3));\n    assertEquals(MediaResourcePolicy.CACHE_REQUIRED, ScreenMediaResourcePolicy.forScreen(5));\n  }\n}\n",
+  "role": "read-only evidence; never imported as production code",
+  "credentialNotice": "Test credential strings are deliberately fictitious redaction/normalization inputs, not usable account secrets. No production ServerConfig.java is captured."
+}

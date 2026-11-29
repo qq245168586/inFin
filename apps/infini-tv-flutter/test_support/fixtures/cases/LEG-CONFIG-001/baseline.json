@@ -1,0 +1,54 @@
+{
+  "caseId": "LEG-CONFIG-001",
+  "method": "normalizeAccountNamespace_trimsAndLowercasesVenueIds",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ServerConfigTest.java",
+    "snapshot": "test_support/source-snapshots/ServerConfigTest.java.json",
+    "startLine": 9,
+    "endLine": 13,
+    "fileSha256": "7b56d6ea0dadc777a1fba58a62aa25001908e43caca0606421e0b4c6cf204eca",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void normalizeAccountNamespace_trimsAndLowercasesVenueIds() {\n    assertEquals(\"venue-abc\", ServerConfig.normalizeAccountNamespace(\"  Venue-ABC  \"));\n    assertEquals(\"\", ServerConfig.normalizeAccountNamespace(null));\n  }",
+  "methodSha256": "ff1f21ee7596d8d3a990072e1e88a3bed6fe399c8890de3de2b2ded873b2a4cc",
+  "inputSource": "@Test\n  public void normalizeAccountNamespace_trimsAndLowercasesVenueIds() {\n    assertEquals(\"venue-abc\", ServerConfig.normalizeAccountNamespace(\"  Venue-ABC  \"));\n    assertEquals(\"\", ServerConfig.normalizeAccountNamespace(null));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"venue-abc\", ServerConfig.normalizeAccountNamespace(\"  Venue-ABC  \"))",
+      "argumentsSource": [
+        "\"venue-abc\"",
+        "ServerConfig.normalizeAccountNamespace(\"  Venue-ABC  \")"
+      ],
+      "semantics": {
+        "expectedSource": "\"venue-abc\"",
+        "actualSource": "ServerConfig.normalizeAccountNamespace(\"  Venue-ABC  \")"
+      },
+      "line": 11
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"\", ServerConfig.normalizeAccountNamespace(null))",
+      "argumentsSource": [
+        "\"\"",
+        "ServerConfig.normalizeAccountNamespace(null)"
+      ],
+      "semantics": {
+        "expectedSource": "\"\"",
+        "actualSource": "ServerConfig.normalizeAccountNamespace(null)"
+      },
+      "line": 12
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ServerConfigTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

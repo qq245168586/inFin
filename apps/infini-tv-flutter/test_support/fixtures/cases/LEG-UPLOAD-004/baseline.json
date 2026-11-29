@@ -1,0 +1,66 @@
+{
+  "caseId": "LEG-UPLOAD-004",
+  "method": "httpFailureReturnsStatusWithoutRetryingOverAnotherOrigin",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/DiagnosticUploadClientTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json",
+    "startLine": 79,
+    "endLine": 84,
+    "fileSha256": "0ceed3c8decce90bddb2f3bc007be09172be89cf781b382fb90b34722eb5f99e",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void httpFailureReturnsStatusWithoutRetryingOverAnotherOrigin() throws Exception {\n    JSONObject record = event(); File file = file(record); AtomicInteger calls = new AtomicInteger();\n    ApiClient transport = client(chain -> { calls.incrementAndGet(); return response(chain, 403, \"{}\"); });\n    assertEquals(403, new DiagnosticUploadClient(transport).upload(file, record, \"credential\"));\n    assertEquals(1, calls.get()); assertFalse(transport.shouldUseHttpBackup());\n  }",
+  "methodSha256": "bf7bb2cd9030e7ee1f4035bf2b6215903d7f2d35796456b517f0469105771dcc",
+  "inputSource": "@Test public void httpFailureReturnsStatusWithoutRetryingOverAnotherOrigin() throws Exception {\n    JSONObject record = event(); File file = file(record); AtomicInteger calls = new AtomicInteger();\n    ApiClient transport = client(chain -> { calls.incrementAndGet(); return response(chain, 403, \"{}\"); });\n    assertEquals(403, new DiagnosticUploadClient(transport).upload(file, record, \"credential\"));\n    assertEquals(1, calls.get()); assertFalse(transport.shouldUseHttpBackup());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(403, new DiagnosticUploadClient(transport).upload(file, record, \"credential\"))",
+      "argumentsSource": [
+        "403",
+        "new DiagnosticUploadClient(transport).upload(file, record, \"credential\")"
+      ],
+      "semantics": {
+        "expectedSource": "403",
+        "actualSource": "new DiagnosticUploadClient(transport).upload(file, record, \"credential\")"
+      },
+      "line": 82
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, calls.get())",
+      "argumentsSource": [
+        "1",
+        "calls.get()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "calls.get()"
+      },
+      "line": 83
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(transport.shouldUseHttpBackup())",
+      "argumentsSource": [
+        "transport.shouldUseHttpBackup()"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "transport.shouldUseHttpBackup()"
+      },
+      "line": 83
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

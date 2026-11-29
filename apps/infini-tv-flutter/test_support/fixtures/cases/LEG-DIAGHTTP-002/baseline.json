@@ -1,0 +1,39 @@
+{
+  "caseId": "LEG-DIAGHTTP-002",
+  "method": "excludesDiagnosticUploadAndCancelledCalls",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticHttpEventsTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticHttpEventsTest.java.json",
+    "startLine": 43,
+    "endLine": 49,
+    "fileSha256": "5a80346d3f5f8dd78e3a908b3759b77afe14799d7e30a28a3c1c92f87138854b",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void excludesDiagnosticUploadAndCancelledCalls() {\n    DiagnosticHttpEvents observer = new DiagnosticHttpEvents((type, code, message, error, context) -> fail(\"recursive event\"));\n    Call upload = call(\"/api/tv/diagnostics\");\n    observer.callFailed(upload, new IOException()); observer.responseHeadersEnd(upload, response(upload, 503));\n    Call cancelled = call(\"/api/tv/daily-bundle\"); cancelled.cancel();\n    observer.callFailed(cancelled, new IOException());\n  }",
+  "methodSha256": "b5f6e74442bfabace1d932a561c5f31c9d818f84c45639d125c6c9e1cf4f1aa9",
+  "inputSource": "@Test public void excludesDiagnosticUploadAndCancelledCalls() {\n    DiagnosticHttpEvents observer = new DiagnosticHttpEvents((type, code, message, error, context) -> fail(\"recursive event\"));\n    Call upload = call(\"/api/tv/diagnostics\");\n    observer.callFailed(upload, new IOException()); observer.responseHeadersEnd(upload, response(upload, 503));\n    Call cancelled = call(\"/api/tv/daily-bundle\"); cancelled.cancel();\n    observer.callFailed(cancelled, new IOException());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "fail",
+      "source": "fail(\"recursive event\")",
+      "argumentsSource": [
+        "\"recursive event\""
+      ],
+      "semantics": {
+        "expectedConstraint": "this-call-must-not-be-reached"
+      },
+      "line": 44
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticHttpEventsTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

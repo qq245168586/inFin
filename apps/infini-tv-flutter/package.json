@@ -1,0 +1,15 @@
+{
+  "name": "infini-tv-flutter-tooling",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.11.0",
+  "scripts": {
+    "test:contracts": "node --test tests/define/*.test.mjs tests/acceptance/*.test.mjs",
+    "generate": "node tools/define/generate.mjs",
+    "generate:check": "node tools/define/generate.mjs --check"
+  },
+  "devDependencies": {
+    "ajv": "8.17.1",
+    "yaml": "2.8.1"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "caseId": "LEG-UPLOAD-001",
+  "method": "productionUploaderCanInitializeWithoutMakingAnyRequest",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/DiagnosticUploadClientTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json",
+    "startLine": 49,
+    "endLine": 51,
+    "fileSha256": "0ceed3c8decce90bddb2f3bc007be09172be89cf781b382fb90b34722eb5f99e",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void productionUploaderCanInitializeWithoutMakingAnyRequest() {\n    assertNotNull(new DiagnosticUploadClient());\n  }",
+  "methodSha256": "961d51d036d3677323646fd141754a320a9c076dc3663483604acb0763a7afc4",
+  "inputSource": "@Test public void productionUploaderCanInitializeWithoutMakingAnyRequest() {\n    assertNotNull(new DiagnosticUploadClient());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertNotNull",
+      "source": "assertNotNull(new DiagnosticUploadClient())",
+      "argumentsSource": [
+        "new DiagnosticUploadClient()"
+      ],
+      "semantics": {
+        "expectedConstraint": "not-null",
+        "actualSource": "new DiagnosticUploadClient()"
+      },
+      "line": 50
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticUploadClientTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

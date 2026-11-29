@@ -1,0 +1,386 @@
+{
+  "phase": "red",
+  "startedAt": "2026-11-19T05:15:07.948Z",
+  "completedAt": "2026-11-19T05:15:15.837Z",
+  "exitCode": 1,
+  "summary": {
+    "total": 38,
+    "passed": 4,
+    "failed": 34,
+    "skipped": 0,
+    "cases": [
+      {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_filtersBlankCardsSoNoActionScreensRemainEmpty",
+        "result": "SUCCESS",
+        "durationMs": 4
+      },
+      {
+        "className": "com.infini.tv.core.course.screen.EffectivePodScreenTest",
+        "methodName": "constructor_keepsPlayableCardsWithActionTextOrMedia",
+        "result": "FAILURE",
+        "durationMs": 4
+      },
+      {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "shouldUseBackup_respectsFailureThresholdBoundary",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.http.policy.ConnectionFallbackPolicyTest",
+        "methodName": "brokerUris_addsMqttBackupOnlyWhenRequested",
+        "result": "FAILURE",
+        "durationMs": 2
+      },
+      {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatCountdownSeconds_formatsMinuteBoundaries",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.playback.format.TimeDisplayFormatterTest",
+        "methodName": "formatClockCountdown_usesStableMinuteSecondWidth",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowGap_compactsDenseLayouts",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.playback.layout.TrainingLayoutCalculatorTest",
+        "methodName": "calculateRowHeights_scalesMixedRowsToFitViewport",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+        "result": "SUCCESS",
+        "durationMs": 2
+      },
+      {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.presentation.TvReducerTest",
+        "methodName": "reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_includesStableTvMediaIdentity",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.sync.http.MediaDownloadRequestHeadersTest",
+        "methodName": "create_omitsUnknownOptionalIdentity",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "rejectsRemoteAndMissingMedia",
+        "result": "SUCCESS",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.sync.policy.LocalVideoPlaybackPolicyTest",
+        "methodName": "acceptsReadableLocalMedia",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "isRetryableStatus_onlyAllowsTemporaryFailures",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.sync.policy.MediaDownloadRetryPolicyTest",
+        "methodName": "delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "videoScreensRequireCachedMedia",
+        "result": "SUCCESS",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.sync.policy.ScreenMediaResourcePolicyTest",
+        "methodName": "infoScreensUseMetadataOnly",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_fallsBackToCourseDefaultForLegacyPod",
+        "result": "FAILURE",
+        "durationMs": 3
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_placesHydrateAfterLongestMaterializedTrainingScreen",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchRoundsRotatePairsAndMoveStationBetweenRounds",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_usesPodEndingSecondsInsteadOfCourseDefault",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_switchPodDisplaysSetRestAsSwitch",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TimelinePlannerTest",
+        "methodName": "build_singleScreenCourseMaterializesWorkForAllThreeScreens",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimeline_skipsRestAndMarksHydrateBreak",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchRoundsDoNotMultiplyByPairCount",
+        "result": "FAILURE",
+        "durationMs": 1
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_reportsRealStartOffsetsAcrossSwitchRest",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "buildHorizontalWorkTimings_switchPairSeparatesRealRestFromWorkProgress",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveFormalTrainingElapsedSeconds_freezesDuringHydrateBreak",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "getFormalTrainingTotalSeconds_excludesHydrateBreaks",
+        "result": "FAILURE",
+        "durationMs": 0
+      },
+      {
+        "className": "com.infini.tv.core.timeline.TrainingProgressCalculatorTest",
+        "methodName": "resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+        "result": "FAILURE",
+        "durationMs": 1
+      }
+    ]
+  },
+  "command": {
+    "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/command.json",
+    "sha256": "7a16c93e69ec60f245b08d83386bdb4eb2654c895355e766aad3d3b50670c75b"
+  },
+  "report": {
+    "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/docs/native-implementation/evidence/red/reports/verification/tests.json",
+    "sha256": "6f3c653949d4de89cf30f28085484d0d05123e6a8070be3aa9b02fdb33739ea9"
+  },
+  "sources": [
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/course/model/CourseScript.java",
+      "sha256": "295340c84f87b5cba161b78bf825815d31691f2871dfd1a9f7704d0f1e9349e6"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/course/model/TvScheduleItem.java",
+      "sha256": "ee17b6f701570962722b48dc50c051ba6486d1d5998f004216e9abc93ec0077f"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/course/screen/EffectivePodScreen.java",
+      "sha256": "4d2d3c54e019559cc170c8c7b386bf8b718780af18fedb7ade5d92b054bcd200"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicy.java",
+      "sha256": "b086bbdec241389fc724c2fcb41a8eaaffc7f4e24dc9c8d4396270192e9fa0a5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/playback/format/TimeDisplayFormatter.java",
+      "sha256": "bab1dd9d797b893f21c66c71237a70b321a8b45bee02b9ad28af0649602b1d53"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculator.java",
+      "sha256": "b337d434301b91b174843442d38ccf288fc3155762cc4bc3628284a4817f99a5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/presentation/TvIntent.java",
+      "sha256": "14d41ef24297380fdfaa4d376846bb0db6632f2761baa35221147ff42d7db14c"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/presentation/TvReducer.java",
+      "sha256": "e9257bf37ec10b2dea4ed63a8e1bfc77e6459e769b034102d6d7076bb17d480d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/presentation/TvViewState.java",
+      "sha256": "68f44c1edfd754c685c680fe7d471523960fec6e3c9275815ad81a7fc2fdc5a7"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/http/MediaDownloadRequestHeaders.java",
+      "sha256": "8f2cb4a7dd6aa5bbb10ee52f4616b978123b59799f52bd2d6d4ba2c105342fd6"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/policy/LocalVideoPlaybackPolicy.java",
+      "sha256": "a894e81b7ed818faf71e7eeb4c933720674b8f249b87683a0d9c824a426aa7c9"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/policy/MediaDownloadRetryPolicy.java",
+      "sha256": "df98ec95a0f26522ad04eb6b27cb6f5eedebd1b0efe878cf8761644e0d9da044"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/sync/policy/ScreenMediaResourcePolicy.java",
+      "sha256": "87462ea905b7d920918335c7eb7b4feb1ac4175b45b29811cee7bf16922424b1"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/LegacyTimelineText.java",
+      "sha256": "85a856896053301a70d174b4476e1db815b06f2cd65767264f8dabf1e5b1101c"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/SwitchPodSequence.java",
+      "sha256": "a49c5fd13ea0cd591a86589c51c26764b3a7178efd01925a8e79e63619448ec2"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/TimelinePlanner.java",
+      "sha256": "50fd8f8f1de7f36287dbac7f20f59c3a93cd59cac30df140c75776b959b5134e"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/TrainingProgressCalculator.java",
+      "sha256": "963fb4fa5e283b9677147266e45a81f4b51960b155a8f4d36912d9117aa0d2fd"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/main/java/com/infini/tv/core/timeline/model/PlaybackStep.java",
+      "sha256": "2462b7e91f598bc68816df4d9c7fdf80460632583a42f6b87db4527c1578b58d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/course/screen/EffectivePodScreenTest.java",
+      "sha256": "ed12cd8783c670488157a3c32c70eb41b41191e8e9f5162de42bd507f2a8be80"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/http/policy/ConnectionFallbackPolicyTest.java",
+      "sha256": "7006eae01a23ef8f4b108406e8d9cc4eba77c987267358d09d5233af7990de7a"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/format/TimeDisplayFormatterTest.java",
+      "sha256": "a4ab675a63df414357b565288a39ca1cd971871e2d37a7fe67bf2459ecaf2312"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/playback/layout/TrainingLayoutCalculatorTest.java",
+      "sha256": "05af7774b377b87655e78f18f6aef1500a71f9ee2ada314888fea7a7341c7e59"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/presentation/TvReducerTest.java",
+      "sha256": "920a3d32d34487de1e230016a0a4060ac763629308613114546ff1508b906965"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/http/MediaDownloadRequestHeadersTest.java",
+      "sha256": "527f82adf7c2415b94133abd21dfd9a27e723c42fd2d9d92db51c5d7c38639b0"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/LocalVideoPlaybackPolicyTest.java",
+      "sha256": "b3d8a4c57e24994f40f99b0c5b0369659f8f6838ee5bb04d004b804bb3031c9d"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/MediaDownloadRetryPolicyTest.java",
+      "sha256": "9ac038a58573fb028fa0e7be82aa5da0f434fe1ff504507c2efd98d3e288d327"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/sync/policy/ScreenMediaResourcePolicyTest.java",
+      "sha256": "418050773e36ea5b110c16d89c30aa5279f348679b707f7468269d657684dae5"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/testutil/CourseScriptFixtures.java",
+      "sha256": "30adc4fd2413c8a29266baa0374c50e0a6c63ade159c080af01da0a4fb8564d0"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/testutil/LegacyCase.java",
+      "sha256": "6cd72fa6b92e2ddba06f5ae232ce710d757e4d0dd77c31d38e43ab1c3d285c38"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TimelinePlannerTest.java",
+      "sha256": "3e1d58d8f14b85f89ff3b7c059a02e9f14f8194aad17ed4ae2ebcc7d120a7fbe"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/native/tv-core/src/test/java/com/infini/tv/core/timeline/TrainingProgressCalculatorTest.java",
+      "sha256": "81dca7e924be0fbc1372658ac07b5a3325c7b68060ac1ee8c588096d1047c6d4"
+    }
+  ],
+  "generated": [
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/contracts/generated/java/com/infini/tv/contracts/ApiDeclarations.java",
+      "sha256": "4b2e541b6c31569d0c44a510cabf2e9f307b0cc7aab2a657e7a3909c284dbb11"
+    },
+    {
+      "path": "/Users/chenruixin/Documents/project/infini-tv-flutter/contracts/generated/java/com/infini/tv/contracts/TvDefine.java",
+      "sha256": "f5c18591abb8982b1eb81b5c758dc25e10d5e57411e5bf834d11d44c16e93ae0"
+    }
+  ]
+}

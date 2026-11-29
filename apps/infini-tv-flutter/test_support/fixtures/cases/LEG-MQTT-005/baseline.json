@@ -1,0 +1,64 @@
+{
+  "caseId": "LEG-MQTT-005",
+  "method": "accountScope_rejectsUnboundOrUnmatchedMessages",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 93,
+    "endLine": 107,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void accountScope_rejectsUnboundOrUnmatchedMessages() throws Exception {\n    TestMqttManager unbound = new TestMqttManager(\"venue-a\", false, new RecordingListener());\n    TestMqttManager bound = new TestMqttManager(\"venue-a\", true, new RecordingListener());\n\n    assertFalse(\n        unbound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-a\\\"}\")));\n    assertFalse(\n        bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-b\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-b\\\"}\")));\n    assertTrue(\n        bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{}\")));\n  }",
+  "methodSha256": "3284cc140640ad760c709f46d49fe3c89e2482708f2ff911a91597f79da61b85",
+  "inputSource": "@Test\n  public void accountScope_rejectsUnboundOrUnmatchedMessages() throws Exception {\n    TestMqttManager unbound = new TestMqttManager(\"venue-a\", false, new RecordingListener());\n    TestMqttManager bound = new TestMqttManager(\"venue-a\", true, new RecordingListener());\n\n    assertFalse(\n        unbound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-a\\\"}\")));\n    assertFalse(\n        bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-b\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-b\\\"}\")));\n    assertTrue(\n        bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{}\")));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(\n        unbound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-a\\\"}\")))",
+      "argumentsSource": [
+        "unbound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-a\\\"}\"))"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "unbound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-a\\\"}\"))"
+      },
+      "line": 98
+    },
+    {
+      "kind": "assertFalse",
+      "source": "assertFalse(\n        bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-b\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-b\\\"}\")))",
+      "argumentsSource": [
+        "bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-b\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-b\\\"}\"))"
+      ],
+      "semantics": {
+        "expectedLiteral": false,
+        "actualSource": "bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-b\"), new JSONObject(\"{\\\"venueId\\\":\\\"venue-b\\\"}\"))"
+      },
+      "line": 101
+    },
+    {
+      "kind": "assertTrue",
+      "source": "assertTrue(\n        bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{}\")))",
+      "argumentsSource": [
+        "bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{}\"))"
+      ],
+      "semantics": {
+        "expectedLiteral": true,
+        "actualSource": "bound.shouldHandleAccountScopedMessage(\n            ServerConfig.buildControlTopic(\"venue-a\"), new JSONObject(\"{}\"))"
+      },
+      "line": 104
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

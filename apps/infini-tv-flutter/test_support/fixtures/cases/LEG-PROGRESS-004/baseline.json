@@ -1,0 +1,84 @@
+{
+  "caseId": "LEG-PROGRESS-004",
+  "method": "resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/TrainingProgressCalculatorTest.java",
+    "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json",
+    "startLine": 47,
+    "endLine": 55,
+    "fileSha256": "7f6d8e2b548abce2eb07af869df858bd73fd290da2d204bc200a30a54cd16d0c",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    assertEquals(20, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 25));\n    assertEquals(20, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 30));\n    assertEquals(30, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 40));\n    assertEquals(140, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 10_000));\n  }",
+  "methodSha256": "7d15b9ccbb906bf49ac9569b32f7094960ea88ab4fba5cb7e5c1b83b864de7e2",
+  "inputSource": "@Test\n  public void resolveHorizontalWorkElapsedSeconds_freezesDuringRestAndClampsAfterEnd() {\n    CourseScript course = CourseScriptFixtures.singleScreenHydrateCourse();\n\n    assertEquals(20, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 25));\n    assertEquals(20, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 30));\n    assertEquals(30, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 40));\n    assertEquals(140, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 10_000));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(20, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 25))",
+      "argumentsSource": [
+        "20",
+        "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 25)"
+      ],
+      "semantics": {
+        "expectedSource": "20",
+        "actualSource": "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 25)"
+      },
+      "line": 51
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(20, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 30))",
+      "argumentsSource": [
+        "20",
+        "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 30)"
+      ],
+      "semantics": {
+        "expectedSource": "20",
+        "actualSource": "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 30)"
+      },
+      "line": 52
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(30, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 40))",
+      "argumentsSource": [
+        "30",
+        "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 40)"
+      ],
+      "semantics": {
+        "expectedSource": "30",
+        "actualSource": "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 40)"
+      },
+      "line": 53
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(140, TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 10_000))",
+      "argumentsSource": [
+        "140",
+        "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 10_000)"
+      ],
+      "semantics": {
+        "expectedSource": "140",
+        "actualSource": "TrainingProgressCalculator.resolveHorizontalWorkElapsedSeconds(course, 10_000)"
+      },
+      "line": 54
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TrainingProgressCalculatorTest.java.json"
+    },
+    {
+      "kind": "course-input-builders",
+      "snapshot": "test_support/source-snapshots/CourseScriptFixtures.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

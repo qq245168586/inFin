@@ -1,0 +1,276 @@
+{
+  "client": "course-web",
+  "sourceRoot": "apps/course-web",
+  "routes": [
+    {
+      "id": "CW-AUTH-01",
+      "method": "POST",
+      "path": "/api/browser-auth/course-web/login",
+      "callSite": "packages/shared/src/browser-session.ts (course-web/src/providers/AuthProvider.tsx)",
+      "input": "username/password; same-origin; X-Infini-Client=course-web",
+      "expected": "200 data.token_type=Session, HttpOnly course cookie"
+    },
+    {
+      "id": "CW-AUTH-02",
+      "method": "POST",
+      "path": "/api/browser-auth/course-web/refresh",
+      "callSite": "packages/shared/src/browser-session.ts (course-web/src/providers/AuthProvider.tsx)",
+      "input": "bound course cookie and X-Infini-Session",
+      "expected": "200 data.access_token retains public session identifier"
+    },
+    {
+      "id": "CW-AUTH-03",
+      "method": "POST",
+      "path": "/api/browser-auth/course-web/logout",
+      "callSite": "packages/shared/src/browser-session.ts (course-web/src/providers/AuthProvider.tsx)",
+      "input": "bound course cookie",
+      "expected": "200 ok; subsequent /api/meta returns 401 SESSION_EXPIRED"
+    },
+    {
+      "id": "CW-AUTH-04",
+      "method": "GET",
+      "path": "/api/user/info",
+      "callSite": "src/services/api/auth.ts#fetchProfile (retained adapter)",
+      "input": "bound course cookie",
+      "expected": "200 data.username matches logged-in fixture"
+    },
+    {
+      "id": "CW-META-01",
+      "method": "GET",
+      "path": "/api/meta",
+      "callSite": "src/services/api/meta.ts#fetchMeta; providers/MetaProvider.tsx; app/AppRoot.tsx",
+      "input": "coursePackageId=1, includeSchedules=0, includeActions=0, includeTemplates=0",
+      "expected": "200 plain summary object; courses preserve id, names; no scripts; empty disabled sections"
+    },
+    {
+      "id": "CW-META-02",
+      "method": "GET",
+      "path": "/api/meta",
+      "callSite": "src/services/api/meta.ts#fetchMeta",
+      "input": "coursePackageId=1, courseId=101, courseDetail=full, includeSchedules=0",
+      "expected": "200 mixed with requested script, accessible actions, four template groups"
+    },
+    {
+      "id": "CW-TYPE-01",
+      "method": "POST",
+      "path": "/api/action-types",
+      "callSite": "src/app/AppRoot.tsx#confirmTypeDialog; pages/actions/ActionsRoute.tsx",
+      "input": "name + coursePackageIds, X-Course-Package-Id=1",
+      "expected": "201 data.id/name/coursePackageIds; duplicate returns existing id"
+    },
+    {
+      "id": "CW-TYPE-02",
+      "method": "POST",
+      "path": "/api/lesson-types",
+      "callSite": "src/app/AppRoot.tsx#confirmTypeDialog",
+      "input": "name and coursePackageIds, X-Course-Package-Id=1",
+      "expected": "201 data.id/name/coursePackageIds; blank name 400"
+    },
+    {
+      "id": "CW-COURSE-01",
+      "method": "POST",
+      "path": "/api/courses",
+      "callSite": "src/viewmodels/courses/useCourseCrudVm.ts#saveCourse",
+      "input": "coursePackageId=1 with X-Course-Package-Id, multilingual fixture",
+      "expected": "201 data with script, numerical id and package"
+    },
+    {
+      "id": "CW-COURSE-02",
+      "method": "GET",
+      "path": "/api/courses/:id",
+      "callSite": "src/services/api/courses.ts#fetchCourseDetail",
+      "input": "coursePackageId=1 with X-Course-Package-Id, multilingual fixture",
+      "expected": "200 data.script, name and version; missing course 404"
+    },
+    {
+      "id": "CW-COURSE-03",
+      "method": "PUT",
+      "path": "/api/courses/:id",
+      "callSite": "src/viewmodels/courses/useCourseCrudVm.ts#saveCourse",
+      "input": "coursePackageId=1 with X-Course-Package-Id, multilingual fixture",
+      "expected": "200 stable id, changed metadata"
+    },
+    {
+      "id": "CW-COURSE-04",
+      "method": "DELETE",
+      "path": "/api/courses/:id",
+      "callSite": "src/viewmodels/courses/useCourseCrudVm.ts#removeCourse",
+      "input": "coursePackageId=1 with X-Course-Package-Id, multilingual fixture",
+      "expected": "200 ok; subsequent detail 404; future scheduled course returns 409"
+    },
+    {
+      "id": "CW-ACTION-01",
+      "method": "POST",
+      "path": "/api/actions",
+      "callSite": "src/pages/actions/ActionsRoute.tsx#saveAction",
+      "input": "name, description, typeIds, courseTags, coursePackageIds, media",
+      "expected": "201 data contains created action"
+    },
+    {
+      "id": "CW-ACTION-02",
+      "method": "PUT",
+      "path": "/api/actions/:id",
+      "callSite": "src/pages/actions/ActionsRoute.tsx#saveAction",
+      "input": "edited description",
+      "expected": "200 data retains id, changes description"
+    },
+    {
+      "id": "CW-ACTION-03",
+      "method": "DELETE",
+      "path": "/api/actions/:id",
+      "callSite": "src/pages/actions/ActionsRoute.tsx#removeAction",
+      "input": "id of action",
+      "expected": "200 ok for unused action; 409 ok=false for action referenced in a course"
+    },
+    {
+      "id": "CW-ACTION-04",
+      "method": "GET",
+      "path": "/api/actions/:id/thumbnail",
+      "callSite": "src/services/actionThumbnails.ts#fetchActionThumbnailBlob",
+      "input": "Accept: image/jpeg",
+      "expected": "404 for action without video; UI falls back to no thumbnail"
+    },
+    {
+      "id": "CW-MEDIA-01",
+      "method": "POST",
+      "path": "/api/upload/image",
+      "callSite": "src/services/uploadBinary.ts#uploadBinary",
+      "input": "binary file and URL-encoded filename, Content-Type",
+      "expected": "201 data with kind, size, filename, checksum and resource URL"
+    },
+    {
+      "id": "CW-MEDIA-02",
+      "method": "POST",
+      "path": "/api/upload/video",
+      "callSite": "src/services/uploadBinary.ts#uploadBinary",
+      "input": "binary file and URL-encoded filename, Content-Type",
+      "expected": "201 data with kind, size, filename, checksum and resource URL"
+    },
+    {
+      "id": "CW-TEMPLATE-01",
+      "method": "POST",
+      "path": "/api/templates",
+      "callSite": "src/viewmodels/templates/useTemplatesVm.ts#saveTemplate",
+      "input": "kind=warmup/cooldown/training/course, type-specific content and selected package",
+      "expected": "201 data; /api/meta returns same template in typed collection"
+    },
+    {
+      "id": "CW-TEMPLATE-02",
+      "method": "PUT",
+      "path": "/api/templates/:id",
+      "callSite": "src/viewmodels/templates/useTemplatesVm.ts#saveTemplate",
+      "input": "kind=warmup/cooldown/training/course, type-specific content and selected package",
+      "expected": "200 stable id and renamed template"
+    },
+    {
+      "id": "CW-TEMPLATE-03",
+      "method": "DELETE",
+      "path": "/api/templates/:id",
+      "callSite": "src/viewmodels/templates/useTemplatesVm.ts#removeTemplate",
+      "input": "kind=warmup/cooldown/training/course, type-specific content and selected package",
+      "expected": "200 ok; subsequent meta excludes id"
+    },
+    {
+      "id": "CW-SCHEDULE-01",
+      "method": "GET",
+      "path": "/api/schedules/week",
+      "callSite": "src/services/api/schedules.ts#fetchWeekSchedules",
+      "input": "date, coursePackageId",
+      "expected": "200 data.weekStart/weekEnd, lightweight schedule array without scripts; omitted date defaults to current Shanghai week"
+    },
+    {
+      "id": "CW-SCHEDULE-02",
+      "method": "POST",
+      "path": "/api/schedules",
+      "callSite": "src/services/api/schedules.ts#createSchedule",
+      "input": "courseId, coursePackageId, version, date, beginTime, duration",
+      "expected": "201 returned row and matching weekly calendar entry; missing course/date rejected"
+    },
+    {
+      "id": "CW-SCHEDULE-03",
+      "method": "POST",
+      "path": "/api/schedules/copy-week",
+      "callSite": "src/services/api/schedules.ts#copyWeekSchedules",
+      "input": "sourceWeekStart, targetWeekStart, coursePackageId, replaceExisting",
+      "expected": "200 copies; 409 on occupied target without replace, target retained until explicit overwrite"
+    },
+    {
+      "id": "CW-SCHEDULE-04",
+      "method": "DELETE",
+      "path": "/api/schedules/:id",
+      "callSite": "src/services/api/schedules.ts#deleteSchedule",
+      "input": "id from week response",
+      "expected": "200 ok; week excludes id"
+    },
+    {
+      "id": "CW-SCHEDULE-05",
+      "method": "POST",
+      "path": "/api/schedules/copy-last-week",
+      "callSite": "src/services/api/schedules.ts#copyLastWeekSchedules (retained adapter)",
+      "input": "coursePackageId",
+      "expected": "200 copy from previous week to remaining dates in current week"
+    },
+    {
+      "id": "CW-SCOPE-01",
+      "method": "GET",
+      "path": "/api/meta",
+      "callSite": "src/services/api/meta.ts#fetchMeta",
+      "input": "coursePackageId=1 (PACKAGE_ONLY) or 2 (GLOBAL)",
+      "expected": "200 GLOBAL sees actions owned by either package; package 1 excludes package 2-only actions"
+    },
+    {
+      "id": "CW-SCOPE-02",
+      "method": "PUT",
+      "path": "/api/actions/:id",
+      "callSite": "src/pages/actions/ActionsRoute.tsx#saveAction",
+      "input": "GLOBAL editing package 1 action with X-Course-Package-Id=2",
+      "expected": "200 preserves original coursePackageIds=[1]"
+    },
+    {
+      "id": "CW-MEDIA-03",
+      "method": "GET",
+      "path": "/api/media/:filename",
+      "callSite": "src/services/uploadBinary.ts#uploadBinary (URL used by browser media elements)",
+      "input": "returned local media URL",
+      "expected": "200 response bytes match the upload"
+    }
+  ],
+  "unmountedAdminModules": {
+    "source": [
+      "src/pages/venues/api.ts",
+      "src/pages/appVersions/AppVersionsPage.tsx",
+      "src/AccountsPage.tsx"
+    ],
+    "reason": "AppRoot and navigation currently mount Home, Courses, Actions, Templates only. These capabilities belong to admin-web coverage.",
+    "routes": [
+      "GET /api/admin/venues",
+      "POST /api/admin/venues",
+      "DELETE /api/admin/venues/:id",
+      "GET /api/admin/users",
+      "POST /api/admin/users",
+      "POST /api/admin/users/:id/unbind",
+      "GET /api/admin/venues/:id/users",
+      "GET /api/admin/venues/:id/screens",
+      "GET /api/admin/course-packages",
+      "POST /api/admin/course-packages",
+      "PATCH /api/admin/course-packages/:id",
+      "DELETE /api/admin/course-packages/:id",
+      "GET /api/admin/venues/:id/course-packages",
+      "POST /api/admin/venues/:id/course-packages",
+      "DELETE /api/admin/venues/:id/course-packages/:packageId",
+      "POST /api/admin/venues/:id/active-course-package",
+      "PUT /api/admin/users/:id/course-packages",
+      "POST /api/admin/venues/:id/bind-user",
+      "POST /api/admin/tv-control",
+      "GET /api/app-packages",
+      "POST /api/app-packages/scan",
+      "POST /api/app-packages/upload",
+      "GET /api/tv/screens",
+      "POST /api/tv/screens/install-package"
+    ]
+  },
+  "limits": [
+    "Upload contracts exercise local temporary files, not OSS or real video transcoding.",
+    "Current copy-week request has no revision field. Rechecking a newer target revision on confirmed replacement is not an established legacy expectation."
+  ]
+}

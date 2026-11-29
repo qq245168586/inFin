@@ -1,0 +1,67 @@
+{
+  "caseId": "LEG-LOCALVIDEO-001",
+  "method": "rejectsRemoteAndMissingMedia",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/util/LocalVideoPlaybackPolicyTest.java",
+    "snapshot": "test_support/source-snapshots/LocalVideoPlaybackPolicyTest.java.json",
+    "startLine": 11,
+    "endLine": 16,
+    "fileSha256": "efa708d67c8ba0ce8be1b88479b09b7d7f5890857b5ec44250e5d2f54a90f772",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void rejectsRemoteAndMissingMedia() {\n    assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"https://example.com/video.mp4\"));\n    assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"http://example.com/video.mp4\"));\n    assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"/missing/video.mp4\"));\n  }",
+  "methodSha256": "116b1b6c7d7fec826717db5cbabc927ab6c878d0363fc36527aa60f470a656c9",
+  "inputSource": "@Test\n  public void rejectsRemoteAndMissingMedia() {\n    assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"https://example.com/video.mp4\"));\n    assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"http://example.com/video.mp4\"));\n    assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"/missing/video.mp4\"));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"https://example.com/video.mp4\"))",
+      "argumentsSource": [
+        "\"\"",
+        "LocalVideoPlaybackPolicy.resolvePlayablePath(\"https://example.com/video.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"\"",
+        "actualSource": "LocalVideoPlaybackPolicy.resolvePlayablePath(\"https://example.com/video.mp4\")"
+      },
+      "line": 13
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"http://example.com/video.mp4\"))",
+      "argumentsSource": [
+        "\"\"",
+        "LocalVideoPlaybackPolicy.resolvePlayablePath(\"http://example.com/video.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"\"",
+        "actualSource": "LocalVideoPlaybackPolicy.resolvePlayablePath(\"http://example.com/video.mp4\")"
+      },
+      "line": 14
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"\", LocalVideoPlaybackPolicy.resolvePlayablePath(\"/missing/video.mp4\"))",
+      "argumentsSource": [
+        "\"\"",
+        "LocalVideoPlaybackPolicy.resolvePlayablePath(\"/missing/video.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"\"",
+        "actualSource": "LocalVideoPlaybackPolicy.resolvePlayablePath(\"/missing/video.mp4\")"
+      },
+      "line": 15
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/LocalVideoPlaybackPolicyTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

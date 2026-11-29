@@ -1,0 +1,28 @@
+{
+  "mqttTypes": ["refresh_checksum", "assign_screen", "unbind_screen", "venue_deleted", "clear_cache", "install_app_update", "session_updated", "show_course_plan", "preview_course", "start_course", "pause_course", "resume_course", "terminate_course", "tv_pairing_presence", "tv_unbound"],
+  "topics": {"Control": "infini/tv/control/{namespace}", "Session": "infini/tv/session/{namespace}", "Pairing": "infini/tv/pairing", "ControlUnbound": "infini/tv/control/__unbound__", "SessionUnbound": "infini/tv/session/__unbound__"},
+  "states": {
+    "ServerSessionState": ["PREVIEW", "RUNNING", "PAUSED", "ENDED", "TERMINATED"],
+    "HeartbeatPlaybackState": ["IDLE", "PREVIEW", "RUNNING", "PAUSED"],
+    "LocalPlaybackStatus": ["IDLE", "PREVIEW", "RUNNING", "PAUSED", "FINISHED"],
+    "TvSurface": ["SELECTOR", "VERTICAL_SCHEDULE", "HORIZONTAL_SCHEDULE", "PLAYBACK", "SETTINGS", "UPDATE", "COURSE_PLAN", "FINISH"],
+    "TimelineStage": ["WARMUP_WATERFALL", "POD_WORK", "POD_REST", "POD_HYDRATE", "POD_MOVE_ZONE", "POD_FINISH", "COOLDOWN_WATERFALL"],
+    "TransitionCue": ["SWITCH", "MOVE_STATION", "MOVE_ZONE", "BREAK", "CONGRATULATE", "HYDRATE", "REST"],
+    "PodEnding": ["HYDRATE", "MOVE_ZONE"],
+    "StationFlow": ["NORMAL", "SWITCH"],
+    "MediaPolicy": ["CACHE_REQUIRED", "METADATA_ONLY"],
+    "DiagnosticType": ["PLAYBACK_ERROR", "NETWORK_ERROR", "API_ERROR", "DOWNLOAD_ERROR", "CRASH", "MQTT_ERROR"]
+  },
+  "apis": {
+    "DailyBundle": ["GET", "/tv/daily-bundle", ["date", "timeZone", "accountNamespace", "deviceId", "screenNumber"]],
+    "DailyChecksum": ["GET", "/tv/daily-checksum", ["date", "timeZone", "accountNamespace", "deviceId", "screenNumber"]],
+    "ScheduleBundle": ["GET", "/tv/schedule-bundle", ["scheduleId"]],
+    "CurrentSession": ["GET", "/tv/playback-sessions/current", ["accountNamespace", "deviceId", "screenNumber"]],
+    "BindScreen": ["POST", "/tv/screens/bind", []],
+    "ScreenHeartbeat": ["POST", "/tv/screens/heartbeat", []],
+    "AppPackages": ["GET", "/app-packages", ["platform"]],
+    "Diagnostics": ["POST", "/tv/diagnostics", []]
+  },
+  "headers": ["X-Infini-Client", "X-Infini-App-Version", "X-Infini-Device-Id", "X-Infini-Screen-Number", "X-Infini-Media-Intent", "X-Infini-Media-Checksum", "X-Infini-Namespace", "X-Infini-Pair-Token", "X-Infini-Log-Id"],
+  "policies": {"CurrentSessionPolicy.minIntervalMs": 800, "CurrentSessionPolicy.errorBackoffMs": 2000, "MqttPolicy.connectTimeoutSeconds": 8, "MqttPolicy.keepAliveSeconds": 60, "MqttPolicy.cleanSession": true, "MqttPolicy.automaticReconnect": true, "SecureFallback.failureThreshold": 2, "MediaRetryPolicy.maxAttemptsPerUrl": 3, "MediaRetryPolicy.maxDelayMs": 30000, "MediaRetryPolicy.baseDelayMs": 1000, "MediaRetryPolicy.retryableStatuses": [408,425,429,500,502,503,504], "DiagnosticPolicy.retentionMs": 864000000, "DiagnosticPolicy.maxFiles": 128, "DiagnosticPolicy.maxBytes": 2097152}
+}

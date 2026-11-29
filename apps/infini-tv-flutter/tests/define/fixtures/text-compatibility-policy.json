@@ -1,0 +1,19 @@
+{
+  "symbol": "TextCompatibilityPolicy.maxTrimmedCodeUnit",
+  "value": 32,
+  "unit": "utf16CodeUnit",
+  "source": "Java String.trim() UTF-16 <= U+0020 semantics; apps/tv-android/app/src/main/java/com/infini/tv/EffectivePodScreen.java:hasText; model/CourseScript.java:Metadata and VideoCard",
+  "rationale": "Language compatibility for legacy text trimming and blankness, not Unicode whitespace classification or network policy. Only leading/trailing UTF-16 code units from U+0000 through U+0020 are removed.",
+  "cases": [
+    {"name": "empty", "input": [], "expected": []},
+    {"name": "NUL is trimmed", "input": [0], "expected": []},
+    {"name": "space is trimmed", "input": [32], "expected": []},
+    {"name": "inclusive boundary", "input": [0, 9, 31, 32, 33, 32, 31, 0], "expected": [33]},
+    {"name": "NBSP remains nonblank", "input": [160], "expected": [160]},
+    {"name": "controls around NBSP", "input": [0, 32, 160, 32, 0], "expected": [160]},
+    {"name": "EM SPACE remains nonblank", "input": [8195], "expected": [8195]},
+    {"name": "BOM remains nonblank", "input": [65279], "expected": [65279]},
+    {"name": "interior NUL preserved", "input": [32, 97, 0, 98, 32], "expected": [97, 0, 98]},
+    {"name": "surrogate pair preserved", "input": [32, 55357, 56832, 0], "expected": [55357, 56832]}
+  ]
+}

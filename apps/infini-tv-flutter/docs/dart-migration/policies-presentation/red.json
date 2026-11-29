@@ -1,0 +1,287 @@
+{
+  "phase": "red",
+  "startedAt": "2026-11-19T08:45:58.819Z",
+  "command": [
+    "/Users/chenruixin/flutter/bin/dart",
+    "test",
+    "--reporter=json",
+    "test/playback",
+    "test/sync",
+    "test/http",
+    "test/presentation"
+  ],
+  "cwd": "/Users/chenruixin/Documents/project/infini-tv-flutter/packages/tv_core",
+  "exitCode": 1,
+  "counts": {
+    "total": 33,
+    "passed": 3,
+    "failed": 30,
+    "skipped": 0
+  },
+  "cases": [
+    {
+      "candidateTest": "LEG-FORMAT-001 formatCountdownSeconds_clampsNegativeAndKeepsSubMinuteCompact",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LAYOUT-001 normalizeRowLayouts_usesLegacySingleColumnForThreeCards",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-FORMAT-002 formatCountdownSeconds_formatsMinuteBoundaries",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LAYOUT-002 normalizeRowLayouts_respectsProvidedSingleAndDoubleRowsUntilCardsConsumed",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-FORMAT-003 formatClockCountdown_usesStableMinuteSecondWidth",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-MEDIAHEADERS-001 create_includesStableTvMediaIdentity",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LAYOUT-003 calculateVideoRowHeights_preservesSixteenByNineForWideAndGridRows",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-MEDIAHEADERS-002 create_omitsUnknownOptionalIdentity",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LAYOUT-004 calculateRowHeights_scalesMixedRowsToFitViewport",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_HEADERS_001_nullIdentityOmittedAndSuppliedIdentityTrimmed",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LAYOUT-005 calculateRowGap_compactsDenseLayouts",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_LAYOUT_001_emptyAndLegacyOddCardFallbacks",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LOCALVIDEO-001 rejectsRemoteAndMissingMedia",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_LAYOUT_002_fitHeightUsesExplicitViewportAndMinimumInputs",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-LOCALVIDEO-002 acceptsReadableLocalMedia",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_LAYOUT_003_emptyNaturalAndOverflowRowsRetainLegacyFloors",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-RETRY-001 isRetryableStatus_onlyAllowsTemporaryFailures",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-RETRY-002 delayMs_prefersRetryAfterAndBoundsExponentialDelay",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-MEDIAPOLICY-001 infoScreensUseMetadataOnly",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-MEDIAPOLICY-002 videoScreensRequireCachedMedia",
+      "result": "success",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_RETRY_001_exponentCapIsSixteenSecondsWithoutRetryAfter",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_CACHE_001_localUriRequiresNonemptyRegularFile",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_CACHE_002_unknownScreenKeepsLegacyCacheRequiredFallback",
+      "result": "success",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-FALLBACK-001 shouldUseBackup_respectsFailureThresholdBoundary",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-REDUCER-001 reduce_unknownIntentKeepsNoActionScreenStateUnchanged",
+      "result": "success",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-FALLBACK-002 resolveMediaUrlCandidates_keepsPrimaryOnlyBeforeFallback",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-FALLBACK-003 resolveMediaUrlCandidates_rewritesRelativeAndAbsolutePrimaryUrlsForFallback",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-REDUCER-002 reduce_startPreviewMovesToPlaybackWithoutLosingScreenNumber",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-FALLBACK-004 brokerUris_addsMqttBackupOnlyWhenRequested",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_HTTP_001_candidatesDeduplicateAndOmitMissingOrigins",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "LEG-REDUCER-003 reduce_finishPlaybackClearsActiveCourseAndShowsFinishSurface",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_REDUCER_001_nullInitialAndEveryIntentPreserveUnrelatedFields",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    },
+    {
+      "candidateTest": "G1_HTTP_002_absoluteExternalAndIndependentApiOriginsKeepLegacyOrdering",
+      "result": "failure",
+      "skipped": false,
+      "hidden": false
+    }
+  ],
+  "snapshot": [
+    {
+      "path": "packages/tv_core/lib/src/playback/format/time_display_formatter.dart",
+      "sha256": "245257a3771fa8ad8a41c0133901f22bbecd50ea58e616300a9d51522cfd9657"
+    },
+    {
+      "path": "packages/tv_core/lib/src/playback/layout/training_layout_calculator.dart",
+      "sha256": "38c02cef5d4530b8cea9243a14bd3faab83ef7ed58f0f45fbbc35b0c2ad2dee1"
+    },
+    {
+      "path": "packages/tv_core/lib/src/sync/http/media_download_request_headers.dart",
+      "sha256": "c7793a34366c63562cd8e6130ad63bc433dddff56fc08c665c4c48bffc5a9a3b"
+    },
+    {
+      "path": "packages/tv_core/lib/src/sync/policy/local_video_playback_policy.dart",
+      "sha256": "e3672b5fbec866c2c15d991d1be19f2b2c2b02db105ead2a4a66f35e0b705b94"
+    },
+    {
+      "path": "packages/tv_core/lib/src/sync/policy/media_download_retry_policy.dart",
+      "sha256": "39261554728c35c74165fa995d68039adf56a3131113877f93012f39f57f7ed3"
+    },
+    {
+      "path": "packages/tv_core/lib/src/sync/policy/screen_media_resource_policy.dart",
+      "sha256": "403e57707faeb3ae641fcd48d7f65be918b7ed8da19334daba29b4d9e4df2877"
+    },
+    {
+      "path": "packages/tv_core/lib/src/http/policy/connection_fallback_policy.dart",
+      "sha256": "1a759b6b1390a5dcc31c23a3cd8ab91b17195e1f80eabbde7268050efaaf2673"
+    },
+    {
+      "path": "packages/tv_core/lib/src/presentation/tv_intent.dart",
+      "sha256": "cdc0ad4ac2ccba6f2d01e43ea54d8cc7cea924912d89f90119d5a6e0416a12fd"
+    },
+    {
+      "path": "packages/tv_core/lib/src/presentation/tv_reducer.dart",
+      "sha256": "0f3ae79d8323a37d3288f24925f2f83c6c9e7dd5dab39445aa98e822874decfb"
+    },
+    {
+      "path": "packages/tv_core/lib/src/presentation/tv_view_state.dart",
+      "sha256": "e8ac8878a5b14340c172c1a11c8daea54685c18cee2ea711b95aab15b14c4e78"
+    },
+    {
+      "path": "packages/tv_core/test/playback/format/time_display_formatter_test.dart",
+      "sha256": "04bf9e055caa3f1f124f1399847bca7d7d5612a3f3e5e35485b456efef1fdf3f"
+    },
+    {
+      "path": "packages/tv_core/test/playback/layout/training_layout_calculator_test.dart",
+      "sha256": "62c32e1351ca5aeeb78ae42eda8c4780420acd7143c4844093609acb9c4f3d1c"
+    },
+    {
+      "path": "packages/tv_core/test/sync/http/media_download_request_headers_test.dart",
+      "sha256": "61b1658e651572eab631e891f4e2ce152d031959d1f2d479f494d404e7cab45f"
+    },
+    {
+      "path": "packages/tv_core/test/sync/policy/media_policies_test.dart",
+      "sha256": "c82ce2e240c76b38e7ce4618d3bb599e8e24adfa5adb49e6cd5be77c50df8b6c"
+    },
+    {
+      "path": "packages/tv_core/test/http/policy/connection_fallback_policy_test.dart",
+      "sha256": "ba109b23d0342d22eff5893cd5be4b4a3d1197fd14137edfad383111d416a8c3"
+    },
+    {
+      "path": "packages/tv_core/test/presentation/tv_reducer_test.dart",
+      "sha256": "fae7bc265324ffe1b19f461bff9b32fb9b37253e7bf2a2bb83343be1fc9814c9"
+    }
+  ]
+}

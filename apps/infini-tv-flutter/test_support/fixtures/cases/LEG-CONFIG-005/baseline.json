@@ -1,0 +1,121 @@
+{
+  "caseId": "LEG-CONFIG-005",
+  "method": "normalizeRemoteUrl_upgradesLegacyProductionHttpUrls",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/ServerConfigTest.java",
+    "snapshot": "test_support/source-snapshots/ServerConfigTest.java.json",
+    "startLine": 37,
+    "endLine": 60,
+    "fileSha256": "7b56d6ea0dadc777a1fba58a62aa25001908e43caca0606421e0b4c6cf204eca",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void normalizeRemoteUrl_upgradesLegacyProductionHttpUrls() {\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"http://8.130.65.113:80/api/media/example.mp4\"));\n    assertEquals(\n        \"https://cdn.example.test/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"http://cdn.example.test/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://api.infintraining.work/api/media/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://114.215.185.184/api/media/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://course.infintraining.work/api/media/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"/infini/api/media/example.mp4\"));\n    assertEquals(\n        \"https://cdn.example.test:8443/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://cdn.example.test:8443/example.mp4\"));\n  }",
+  "methodSha256": "3852fa0b4830e1ef13df0eab5dff017a87ab0601c1ffd99623a1afbf316236e4",
+  "inputSource": "@Test\n  public void normalizeRemoteUrl_upgradesLegacyProductionHttpUrls() {\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"http://8.130.65.113:80/api/media/example.mp4\"));\n    assertEquals(\n        \"https://cdn.example.test/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"http://cdn.example.test/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://api.infintraining.work/api/media/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://114.215.185.184/api/media/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://course.infintraining.work/api/media/example.mp4\"));\n    assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"/infini/api/media/example.mp4\"));\n    assertEquals(\n        \"https://cdn.example.test:8443/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://cdn.example.test:8443/example.mp4\"));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"http://8.130.65.113:80/api/media/example.mp4\"))",
+      "argumentsSource": [
+        "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"http://8.130.65.113:80/api/media/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"http://8.130.65.113:80/api/media/example.mp4\")"
+      },
+      "line": 39
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        \"https://cdn.example.test/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"http://cdn.example.test/example.mp4\"))",
+      "argumentsSource": [
+        "\"https://cdn.example.test/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"http://cdn.example.test/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"https://cdn.example.test/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"http://cdn.example.test/example.mp4\")"
+      },
+      "line": 42
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://api.infintraining.work/api/media/example.mp4\"))",
+      "argumentsSource": [
+        "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"https://api.infintraining.work/api/media/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"https://api.infintraining.work/api/media/example.mp4\")"
+      },
+      "line": 45
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://114.215.185.184/api/media/example.mp4\"))",
+      "argumentsSource": [
+        "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"https://114.215.185.184/api/media/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"https://114.215.185.184/api/media/example.mp4\")"
+      },
+      "line": 48
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://course.infintraining.work/api/media/example.mp4\"))",
+      "argumentsSource": [
+        "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"https://course.infintraining.work/api/media/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"https://course.infintraining.work/api/media/example.mp4\")"
+      },
+      "line": 51
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        ServerConfig.BASE_URL + \"/api/media/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"/infini/api/media/example.mp4\"))",
+      "argumentsSource": [
+        "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"/infini/api/media/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "ServerConfig.BASE_URL + \"/api/media/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"/infini/api/media/example.mp4\")"
+      },
+      "line": 54
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\n        \"https://cdn.example.test:8443/example.mp4\",\n        ServerConfig.normalizeRemoteUrl(\"https://cdn.example.test:8443/example.mp4\"))",
+      "argumentsSource": [
+        "\"https://cdn.example.test:8443/example.mp4\"",
+        "ServerConfig.normalizeRemoteUrl(\"https://cdn.example.test:8443/example.mp4\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"https://cdn.example.test:8443/example.mp4\"",
+        "actualSource": "ServerConfig.normalizeRemoteUrl(\"https://cdn.example.test:8443/example.mp4\")"
+      },
+      "line": 57
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/ServerConfigTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "ServerConfig.BASE_URL"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

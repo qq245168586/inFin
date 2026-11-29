@@ -1,0 +1,12 @@
+import { spawnSync } from 'node:child_process';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const phase = process.argv[2];
+if (!/^(red|green)(-[a-z0-9]+)?$/.test(phase)) throw new Error('Expected red or green phase');
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const result = spawnSync(process.execPath, ['--test', 'tests/define/define.test.mjs'], { cwd: root, encoding: 'utf8', env: process.env });
+const output = (result.stdout + result.stderr).replaceAll(root, '<PROJECT>/').replaceAll('/Users/chenruixin', '<HOME>');
+await mkdir(new URL('./evidence/', import.meta.url), { recursive: true });
+await writeFile(new URL(`./evidence/${phase}.log`, import.meta.url), `phase=${phase}\ncommand=node --test tests/define/define.test.mjs\nexit=${result.status}\n${output}`);
+process.stdout.write(output);
+process.exitCode = phase.startsWith('red') ? (result.status === 0 ? 1 : 0) : result.status ?? 1;

@@ -1,0 +1,145 @@
+{
+  "caseId": "LEG-MQTT-006",
+  "method": "publishPresenceEvents_normalizeIdentifiersAndClampScreenNumber",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/mqtt/TvMqttMessageManagerTest.java",
+    "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json",
+    "startLine": 109,
+    "endLine": 128,
+    "fileSha256": "6241493a5c79411b9c684bc5d05ea09b71037c435532539dd6b8085cab3b30fa",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void publishPresenceEvents_normalizeIdentifiersAndClampScreenNumber() throws Exception {\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, new RecordingListener());\n\n    manager.publishPairingPresence(\" tv-1 \", \" pair \");\n    manager.publishUnboundEvent(\" tv-2 \", \" Venue-A \", -3, \" token \");\n\n    assertEquals(2, manager.publishedPayloads.size());\n    JSONObject pairing = new JSONObject(manager.publishedPayloads.get(0));\n    assertEquals(\"tv_pairing_presence\", pairing.optString(\"type\"));\n    assertEquals(\"TV-1\", pairing.optString(\"deviceId\"));\n    assertEquals(\"PAIR\", pairing.optString(\"pairToken\"));\n\n    JSONObject unbound = new JSONObject(manager.publishedPayloads.get(1));\n    assertEquals(\"tv_unbound\", unbound.optString(\"type\"));\n    assertEquals(\"TV-2\", unbound.optString(\"deviceId\"));\n    assertEquals(\"venue-a\", unbound.optString(\"venueId\"));\n    assertEquals(0, unbound.optInt(\"screenNumber\"));\n    assertEquals(\"TOKEN\", unbound.optString(\"pairToken\"));\n  }",
+  "methodSha256": "0ed3a25f4f7526f6fdce46c693678752fcf7d4b92697bdae73d460f5fdf02008",
+  "inputSource": "@Test\n  public void publishPresenceEvents_normalizeIdentifiersAndClampScreenNumber() throws Exception {\n    TestMqttManager manager = new TestMqttManager(\"venue-a\", true, new RecordingListener());\n\n    manager.publishPairingPresence(\" tv-1 \", \" pair \");\n    manager.publishUnboundEvent(\" tv-2 \", \" Venue-A \", -3, \" token \");\n\n    assertEquals(2, manager.publishedPayloads.size());\n    JSONObject pairing = new JSONObject(manager.publishedPayloads.get(0));\n    assertEquals(\"tv_pairing_presence\", pairing.optString(\"type\"));\n    assertEquals(\"TV-1\", pairing.optString(\"deviceId\"));\n    assertEquals(\"PAIR\", pairing.optString(\"pairToken\"));\n\n    JSONObject unbound = new JSONObject(manager.publishedPayloads.get(1));\n    assertEquals(\"tv_unbound\", unbound.optString(\"type\"));\n    assertEquals(\"TV-2\", unbound.optString(\"deviceId\"));\n    assertEquals(\"venue-a\", unbound.optString(\"venueId\"));\n    assertEquals(0, unbound.optInt(\"screenNumber\"));\n    assertEquals(\"TOKEN\", unbound.optString(\"pairToken\"));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2, manager.publishedPayloads.size())",
+      "argumentsSource": [
+        "2",
+        "manager.publishedPayloads.size()"
+      ],
+      "semantics": {
+        "expectedSource": "2",
+        "actualSource": "manager.publishedPayloads.size()"
+      },
+      "line": 116
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"tv_pairing_presence\", pairing.optString(\"type\"))",
+      "argumentsSource": [
+        "\"tv_pairing_presence\"",
+        "pairing.optString(\"type\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"tv_pairing_presence\"",
+        "actualSource": "pairing.optString(\"type\")"
+      },
+      "line": 118
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"TV-1\", pairing.optString(\"deviceId\"))",
+      "argumentsSource": [
+        "\"TV-1\"",
+        "pairing.optString(\"deviceId\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"TV-1\"",
+        "actualSource": "pairing.optString(\"deviceId\")"
+      },
+      "line": 119
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"PAIR\", pairing.optString(\"pairToken\"))",
+      "argumentsSource": [
+        "\"PAIR\"",
+        "pairing.optString(\"pairToken\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"PAIR\"",
+        "actualSource": "pairing.optString(\"pairToken\")"
+      },
+      "line": 120
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"tv_unbound\", unbound.optString(\"type\"))",
+      "argumentsSource": [
+        "\"tv_unbound\"",
+        "unbound.optString(\"type\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"tv_unbound\"",
+        "actualSource": "unbound.optString(\"type\")"
+      },
+      "line": 123
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"TV-2\", unbound.optString(\"deviceId\"))",
+      "argumentsSource": [
+        "\"TV-2\"",
+        "unbound.optString(\"deviceId\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"TV-2\"",
+        "actualSource": "unbound.optString(\"deviceId\")"
+      },
+      "line": 124
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"venue-a\", unbound.optString(\"venueId\"))",
+      "argumentsSource": [
+        "\"venue-a\"",
+        "unbound.optString(\"venueId\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"venue-a\"",
+        "actualSource": "unbound.optString(\"venueId\")"
+      },
+      "line": 125
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(0, unbound.optInt(\"screenNumber\"))",
+      "argumentsSource": [
+        "0",
+        "unbound.optInt(\"screenNumber\")"
+      ],
+      "semantics": {
+        "expectedSource": "0",
+        "actualSource": "unbound.optInt(\"screenNumber\")"
+      },
+      "line": 126
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"TOKEN\", unbound.optString(\"pairToken\"))",
+      "argumentsSource": [
+        "\"TOKEN\"",
+        "unbound.optString(\"pairToken\")"
+      ],
+      "semantics": {
+        "expectedSource": "\"TOKEN\"",
+        "actualSource": "unbound.optString(\"pairToken\")"
+      },
+      "line": 127
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/TvMqttMessageManagerTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}

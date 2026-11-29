@@ -1,0 +1,5 @@
+{
+  "command": "dart test test/course test/timeline --reporter=expanded --concurrency=1",
+  "exitCode": 0,
+  "timestamp": "2026-11-19T08:59:09.842Z"
+}

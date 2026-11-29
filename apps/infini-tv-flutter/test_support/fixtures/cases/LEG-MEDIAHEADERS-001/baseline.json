@@ -1,0 +1,99 @@
+{
+  "caseId": "LEG-MEDIAHEADERS-001",
+  "method": "create_includesStableTvMediaIdentity",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/repository/MediaDownloadRequestHeadersTest.java",
+    "snapshot": "test_support/source-snapshots/MediaDownloadRequestHeadersTest.java.json",
+    "startLine": 10,
+    "endLine": 20,
+    "fileSha256": "5eef100079757a746209934bf8835661a26ffa808c95a9f2101a9faf0035d349",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test\n  public void create_includesStableTvMediaIdentity() {\n    Map<String, String> headers =\n        MediaDownloadRequestHeaders.create(\"TV-ABC123\", 3, \"checksum-1\", \"1.0.69\");\n\n    assertEquals(\"cache\", headers.get(MediaDownloadRequestHeaders.HEADER_INTENT));\n    assertEquals(\"TV-ABC123\", headers.get(MediaDownloadRequestHeaders.HEADER_DEVICE_ID));\n    assertEquals(\"3\", headers.get(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER));\n    assertEquals(\"checksum-1\", headers.get(MediaDownloadRequestHeaders.HEADER_CHECKSUM));\n    assertEquals(\"1.0.69\", headers.get(MediaDownloadRequestHeaders.HEADER_APP_VERSION));\n  }",
+  "methodSha256": "b925a28584b23952a04c4a2e031c7f55c06a5018deac00e9dad63924982df5d9",
+  "inputSource": "@Test\n  public void create_includesStableTvMediaIdentity() {\n    Map<String, String> headers =\n        MediaDownloadRequestHeaders.create(\"TV-ABC123\", 3, \"checksum-1\", \"1.0.69\");\n\n    assertEquals(\"cache\", headers.get(MediaDownloadRequestHeaders.HEADER_INTENT));\n    assertEquals(\"TV-ABC123\", headers.get(MediaDownloadRequestHeaders.HEADER_DEVICE_ID));\n    assertEquals(\"3\", headers.get(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER));\n    assertEquals(\"checksum-1\", headers.get(MediaDownloadRequestHeaders.HEADER_CHECKSUM));\n    assertEquals(\"1.0.69\", headers.get(MediaDownloadRequestHeaders.HEADER_APP_VERSION));\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"cache\", headers.get(MediaDownloadRequestHeaders.HEADER_INTENT))",
+      "argumentsSource": [
+        "\"cache\"",
+        "headers.get(MediaDownloadRequestHeaders.HEADER_INTENT)"
+      ],
+      "semantics": {
+        "expectedSource": "\"cache\"",
+        "actualSource": "headers.get(MediaDownloadRequestHeaders.HEADER_INTENT)"
+      },
+      "line": 15
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"TV-ABC123\", headers.get(MediaDownloadRequestHeaders.HEADER_DEVICE_ID))",
+      "argumentsSource": [
+        "\"TV-ABC123\"",
+        "headers.get(MediaDownloadRequestHeaders.HEADER_DEVICE_ID)"
+      ],
+      "semantics": {
+        "expectedSource": "\"TV-ABC123\"",
+        "actualSource": "headers.get(MediaDownloadRequestHeaders.HEADER_DEVICE_ID)"
+      },
+      "line": 16
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"3\", headers.get(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER))",
+      "argumentsSource": [
+        "\"3\"",
+        "headers.get(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER)"
+      ],
+      "semantics": {
+        "expectedSource": "\"3\"",
+        "actualSource": "headers.get(MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER)"
+      },
+      "line": 17
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"checksum-1\", headers.get(MediaDownloadRequestHeaders.HEADER_CHECKSUM))",
+      "argumentsSource": [
+        "\"checksum-1\"",
+        "headers.get(MediaDownloadRequestHeaders.HEADER_CHECKSUM)"
+      ],
+      "semantics": {
+        "expectedSource": "\"checksum-1\"",
+        "actualSource": "headers.get(MediaDownloadRequestHeaders.HEADER_CHECKSUM)"
+      },
+      "line": 18
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(\"1.0.69\", headers.get(MediaDownloadRequestHeaders.HEADER_APP_VERSION))",
+      "argumentsSource": [
+        "\"1.0.69\"",
+        "headers.get(MediaDownloadRequestHeaders.HEADER_APP_VERSION)"
+      ],
+      "semantics": {
+        "expectedSource": "\"1.0.69\"",
+        "actualSource": "headers.get(MediaDownloadRequestHeaders.HEADER_APP_VERSION)"
+      },
+      "line": 19
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/MediaDownloadRequestHeadersTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [
+    "MediaDownloadRequestHeaders.HEADER_INTENT",
+    "MediaDownloadRequestHeaders.HEADER_DEVICE_ID",
+    "MediaDownloadRequestHeaders.HEADER_SCREEN_NUMBER",
+    "MediaDownloadRequestHeaders.HEADER_CHECKSUM",
+    "MediaDownloadRequestHeaders.HEADER_APP_VERSION"
+  ],
+  "independentOracleStatus": "needs-literal-oracle-review; original constants are evidence only",
+  "executionStatus": "not-run"
+}

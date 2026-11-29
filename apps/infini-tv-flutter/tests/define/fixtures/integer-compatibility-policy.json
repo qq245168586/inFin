@@ -1,0 +1,22 @@
+{
+  "definitions": {
+    "IntegerCompatibilityPolicy.signedIntBits": 32,
+    "IntegerCompatibilityPolicy.signedLongBits": 64
+  },
+  "unit": "bits",
+  "consumer": "MediaDownloadRetryPolicy",
+  "rationale": "Explicit legacy retry numeric conversion only: Java int subtraction and long parse/multiply wrapping. Not a text threshold or a global width for ordinary course time accumulation, which remains wider.",
+  "signedIntCases": [
+    {"input": 2147483647, "expected": 2147483647},
+    {"input": 2147483648, "expected": -2147483648},
+    {"input": -2147483649, "expected": 2147483647},
+    {"input": 4294967295, "expected": -1}
+  ],
+  "signedLongCases": [
+    {"input": "9223372036854775807", "expected": "9223372036854775807"},
+    {"input": "9223372036854775808", "expected": "-9223372036854775808"},
+    {"input": "-9223372036854775809", "expected": "9223372036854775807"},
+    {"input": "18446744073709551615", "expected": "-1"}
+  ],
+  "signedLongMagnitudeLimit": "9223372036854775808"
+}

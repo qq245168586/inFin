@@ -1,0 +1,76 @@
+{
+  "caseId": "LEG-DIAGQUEUE-010",
+  "method": "crashHandlerWritesBeforeDelegatingEvenWhenLogWriteFails",
+  "source": {
+    "path": "apps/tv-android/app/src/test/java/com/infini/tv/diagnostics/DiagnosticQueueTest.java",
+    "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json",
+    "startLine": 146,
+    "endLine": 157,
+    "fileSha256": "9ceb61cc30204b91824115e4e9a7758f05d43dc5051a87227618345db6a081ed",
+    "commit": "503ce5ae47802228cb4c6a4d2170ccb3d0b927fc"
+  },
+  "methodSource": "@Test public void crashHandlerWritesBeforeDelegatingEvenWhenLogWriteFails() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get);\n    AtomicInteger delegates = new AtomicInteger();\n    Throwable fatal = new IllegalStateException(\"decoder failed\");\n    DiagnosticCrashHandler handler = new DiagnosticCrashHandler((thread, error) -> {\n      try { queue.save(event()); } catch (Exception ignored) { fail(); }\n    }, (thread, error) -> { assertSame(fatal, error); assertEquals(1, queue.pending().size()); delegates.incrementAndGet(); });\n    handler.uncaughtException(Thread.currentThread(), fatal);\n    new DiagnosticCrashHandler((thread, error) -> { throw new RuntimeException(\"disk failed\"); },\n        (thread, error) -> delegates.incrementAndGet()).uncaughtException(Thread.currentThread(), fatal);\n    assertEquals(2, delegates.get());\n  }",
+  "methodSha256": "548eed5b9da41f7e939065cc7f7637440d59f03277ab6567a75e85b25cb627d6",
+  "inputSource": "@Test public void crashHandlerWritesBeforeDelegatingEvenWhenLogWriteFails() throws Exception {\n    DiagnosticOutbox queue = new DiagnosticOutbox(temp.newFolder(), now::get);\n    AtomicInteger delegates = new AtomicInteger();\n    Throwable fatal = new IllegalStateException(\"decoder failed\");\n    DiagnosticCrashHandler handler = new DiagnosticCrashHandler((thread, error) -> {\n      try { queue.save(event()); } catch (Exception ignored) { fail(); }\n    }, (thread, error) -> { assertSame(fatal, error); assertEquals(1, queue.pending().size()); delegates.incrementAndGet(); });\n    handler.uncaughtException(Thread.currentThread(), fatal);\n    new DiagnosticCrashHandler((thread, error) -> { throw new RuntimeException(\"disk failed\"); },\n        (thread, error) -> delegates.incrementAndGet()).uncaughtException(Thread.currentThread(), fatal);\n    assertEquals(2, delegates.get());\n  }",
+  "inputRepresentation": "lossless-java-method-with-helper-snapshots; not a claim of portable executable JSON input",
+  "assertions": [
+    {
+      "kind": "fail",
+      "source": "fail()",
+      "argumentsSource": [],
+      "semantics": {
+        "expectedConstraint": "this-call-must-not-be-reached"
+      },
+      "line": 151
+    },
+    {
+      "kind": "assertSame",
+      "source": "assertSame(fatal, error)",
+      "argumentsSource": [
+        "fatal",
+        "error"
+      ],
+      "semantics": {
+        "expectedSource": "fatal",
+        "actualSource": "error"
+      },
+      "line": 152
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(1, queue.pending().size())",
+      "argumentsSource": [
+        "1",
+        "queue.pending().size()"
+      ],
+      "semantics": {
+        "expectedSource": "1",
+        "actualSource": "queue.pending().size()"
+      },
+      "line": 152
+    },
+    {
+      "kind": "assertEquals",
+      "source": "assertEquals(2, delegates.get())",
+      "argumentsSource": [
+        "2",
+        "delegates.get()"
+      ],
+      "semantics": {
+        "expectedSource": "2",
+        "actualSource": "delegates.get()"
+      },
+      "line": 156
+    }
+  ],
+  "implicitAssertions": [],
+  "dependencies": [
+    {
+      "kind": "same-class-fields-helpers-and-listeners",
+      "snapshot": "test_support/source-snapshots/DiagnosticQueueTest.java.json"
+    }
+  ],
+  "productionConstantReferences": [],
+  "independentOracleStatus": "literal-source-assertions-captured; adapter-pending",
+  "executionStatus": "not-run"
+}
