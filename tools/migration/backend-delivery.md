@@ -4,6 +4,13 @@ This repository delivers a **JSON-compatible backend runtime**. MySQL checks are
 
 The no-argument `workbench-deploy-server.sh` and obsolete `apply-json-release.sh` remain fail-closed. Package creation now requires an explicit full commit. `production-release.mjs` is a separate, operator-invoked first-cutover runner for the inspected ECS topology, not automatic CD or an environment-variable bypass. Its final review, hosted CI and live release receipt are required before calling a release complete.
 
+The first JSON-compatible cutover was accepted for `97df2ff` on 2026-11-29.
+See the [release report](../../docs/architecture/backend-compat-release-20261129.md)
+for actual CI, PID/cwd, authenticated health and recovery evidence. The initial
+topology runner deliberately rejects a second cutover from a versioned runtime;
+do not bypass this check for a later release. Future upgrades need a reviewed
+previous-version path. This is not automatic CD or a MySQL business-store release.
+
 ## Local Verification
 
 Use Node 22, pnpm 10.11.0 and a dedicated disposable MySQL 8 instance. Set `INFINI_MYSQL_SOCKET` or `INFINI_MYSQL_HOST` (and optional `INFINI_MYSQL_PORT`), `INFINI_MYSQL_USER` and, when needed, `INFINI_MYSQL_PASSWORD`. The test identity must create/drop `infini_rehearsal_ci_*` databases on that isolated instance. Never point these variables at production. Tests create separate databases and random rehearsal encryption keys and clean up the test databases.
@@ -34,7 +41,7 @@ bash tools/migration/workbench-deploy-server.sh --package-only /tmp/infini-runti
 
 The output file must not already exist. This mode exits before Workbench calls. The archive packages runtime code, not production JSON, assets or credentials. Audit source and archive contents before public upload; code-only selection is not proof that source files contain no secrets.
 
-## Four Open P1 Release Gates
+## Original P1 Release Gates
 
 | Gate | Confirmed gap and required evidence |
 | --- | --- |
@@ -43,7 +50,7 @@ The output file must not already exist. This mode exits before Workbench calls. 
 | Approved commit/artifact binding | Local rebuild is not enforced as the approved final commit/artifact. A clean checkout instruction or uploaded checksum alone does not bind authorization to those bytes. Require an audited immutable commit/artifact binding and fail-closed mismatch tests. |
 | Complete recovery | JSON and systemd drop-in snapshots are not a full recovery rehearsal. Validate protected configuration, assets/media, binaries, authoritative data and service recovery together; preserve legitimate writes and demonstrate rollback health. |
 
-These findings led to `preserve-runtime-config`, `runtime-preflight`, `release-artifact`, `release-recovery`, `production-host` and `production-release`. Their local tests do not by themselves close live acceptance. The deployment receipt must record final hashes, actual PID/cwd/configuration, isolated restoration and authenticated readiness. No environment flag bypasses those checks.
+These historical findings led to `preserve-runtime-config`, `runtime-preflight`, `release-artifact`, `release-recovery`, `production-host` and `production-release`. Their local tests alone did not close live acceptance; the `97df2ff` release report records final hashes, actual PID/cwd/configuration, isolated restoration and authenticated readiness. Basic identity preservation is recorded separately from the unavailable read-only Basic probe. No environment flag bypasses those checks.
 
 ## Reviewed Operator Flow
 

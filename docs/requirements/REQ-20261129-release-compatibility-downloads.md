@@ -2,11 +2,13 @@
 
 ## Status
 
-In Progress. User authorized testing, GitHub delivery and release. The Course web
-simulator has been deployed. The first backend attempt stopped before runtime
-cutover; the original services and proxy configuration were restored without
-restoring or overwriting business data. Backend release acceptance remains pending.
-This is a JSON-compatible release, not a completed MySQL business-store cutover.
+Released / Awaiting UAT. The Course web simulator and JSON-compatible backend
+have been deployed. The accepted backend runtime is `97df2ff`, verified at
+2026-11-29 22:24:15 Asia/Shanghai. Earlier pre-cutover failures were recovered
+without restoring or overwriting business data. See the
+[release report](../architecture/backend-compat-release-20261129.md).
+This is not a completed MySQL business-store cutover. The user's specific course
+still needs production simulator acceptance; fixture decoding is not that proof.
 
 ## Requirement And Context
 

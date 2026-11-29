@@ -21,7 +21,7 @@
 | [HTTP 契约](../apps/server/tests/contracts/)、[回放统计](../apps/server/scripts/contracts/replay-coverage.mjs)、[MQTT 测试](../apps/mqtt-client/tests/) | 客户端实际请求及协议基线；112/112 method/path 命中不等于完整业务、授权或事务覆盖。 |
 | [统一门禁](../tools/migration/verify-backend.sh)、[GitHub 工作流](../.github/workflows/backend.yml) | hosted 验证与 main-only JSON 制品/人工审批，无自动 CD、生产 secrets 或 self-hosted 作业；配置及首次 hosted 实测尚未完成。 |
 
-具体代码/测试证据与四项发布阻断见[阶段验收](architecture/backend-migration-acceptance-20261129.md)。root coverage 整轮 9/9 已通过；socket/TCP 配置适配已实现，hosted TCP 实测另行记录。线上仍依赖旧源码默认 Basic/MQTT 值，必须在服务器受保护配置内保留现有有效值；当前两个部署入口均失败关闭。目标模型及退出条件见[迁移设计](architecture/backend-mysql-migration.md)、[CI 配置](../tools/migration/github-actions.md)和[JSON 兼容交付](../tools/migration/backend-delivery.md)。用户已授权分阶段发布，当前阻断是工程门禁未满足，不是缺少停机授权。
+早期代码/测试证据与四项发布阻断见[阶段验收](architecture/backend-migration-acceptance-20261129.md)。2026-11-29 的 JSON 兼容版本 `97df2ff` 已通过 hosted CI 和实际发布验收，Basic/MQTT 原身份已迁入服务器受保护配置，完整备份恢复已验证；最新证据见[发布报告](architecture/backend-compat-release-20261129.md)。无参入口和旧 apply 草稿仍失败关闭，正式切换使用显式人工入口。生产仍为 JSON，完整 MySQL 业务写入及切库没有完成。目标模型及退出条件见[迁移设计](architecture/backend-mysql-migration.md)、[CI 配置](../tools/migration/github-actions.md)和[JSON 兼容交付](../tools/migration/backend-delivery.md)。
 
 ## Flutter TV
 
