@@ -98,11 +98,16 @@ export function sendFile(
   const extraHeaders = options.headers || {};
 
   if (rangeHeader) {
-    const match = /bytes=(\d*)-(\d*)/.exec(rangeHeader);
-    const start = match?.[1] ? Number(match[1]) : 0;
-    const end = match?.[2] ? Number(match[2]) : totalSize - 1;
+    const match = typeof rangeHeader === "string" ? /^bytes=(\d*)-(\d*)$/.exec(rangeHeader) : null;
+    const suffix = match && !match[1] && match[2] ? Number(match[2]) : null;
+    const requestedEnd = match?.[2] ? Number(match[2]) : totalSize - 1;
+    const start = suffix !== null ? Math.max(0, totalSize - suffix) : match?.[1] ? Number(match[1]) : NaN;
+    // Bound the advertised length to bytes the stream can actually deliver.
+    const end = suffix !== null ? totalSize - 1 : Math.min(requestedEnd, totalSize - 1);
 
-    if (!Number.isFinite(start) || !Number.isFinite(end) || start > end || start >= totalSize) {
+    if (!match || !Number.isSafeInteger(start) || !Number.isSafeInteger(requestedEnd)
+      || (suffix !== null && (!Number.isSafeInteger(suffix) || suffix <= 0))
+      || start > end || start >= totalSize) {
       response.writeHead(
         416,
         corsHeaders({

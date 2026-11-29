@@ -1,5 +1,5 @@
 import { requestBlobWithMeta, RequestJsonError, type RequestBlobResult } from "./api.ts";
-import { reportDiagnostic } from "./diagnostics.ts";
+import { redact, reportDiagnostic } from "./diagnostics.ts";
 import { resolvePublicUrl } from "./runtime.ts";
 import type { CourseRecord, VideoCard, WaterfallItem } from "./types.ts";
 
@@ -137,13 +137,13 @@ function createDiagnostic({
     index,
     total,
     name,
-    url,
+    url: redact(url, 2048),
     origin: urlOrigin(url),
     durationMs,
     bytes,
     speedKbps: seconds > 0 && bytes > 0 ? Math.round((bytes / 1024 / seconds) * 10) / 10 : 0,
     httpStatus,
-    error
+    error: redact(error, 1024)
   };
 }
 
@@ -260,6 +260,7 @@ async function cacheOneResource({
   try {
     result = await requestBlobWithMeta(download.url, { signal });
     await validateVideoBlob(resource, result.blob, result.contentType);
+    if (signal?.aborted) throw abortError();
 
     const durationMs = Math.max(1, nowMs() - startAt);
     const objectUrl = URL.createObjectURL(result.blob);
@@ -352,6 +353,12 @@ export async function cacheCourseMedia(
     return { course, objectUrls: [] };
   }
 
+  // Own cancellation for this batch without aborting the caller's controller.
+  const batch = new AbortController();
+  const cancelBatch = () => batch.abort();
+  if (signal?.aborted) cancelBatch();
+  else signal?.addEventListener("abort", cancelBatch, { once: true });
+
   const cachedUrlBySource = new Map<string, string>();
   const objectUrls: string[] = [];
   const cachedResources: CachedResource[] = [];
@@ -370,7 +377,7 @@ export async function cacheCourseMedia(
           index: index + 1,
           record,
           resource,
-          signal,
+          signal: batch.signal,
           total,
           courseId: course.id
         });
@@ -379,12 +386,19 @@ export async function cacheCourseMedia(
         completed += 1;
         emitProgress("downloading", resource.name);
       } catch (error) {
-        firstError = error;
+        if (!firstError) {
+          firstError = error;
+          batch.abort();
+        }
       }
     }
   };
 
-  await Promise.all(Array.from({ length: Math.min(MEDIA_CACHE_CONCURRENCY, total) }, () => worker()));
+  try {
+    await Promise.all(Array.from({ length: Math.min(MEDIA_CACHE_CONCURRENCY, total) }, () => worker()));
+  } finally {
+    signal?.removeEventListener("abort", cancelBatch);
+  }
 
   if (firstError) {
     revokeCachedObjectUrls(objectUrls);

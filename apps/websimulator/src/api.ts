@@ -50,6 +50,14 @@ export async function requestBlobWithMeta(path: string, options: RequestInit = {
     throw error;
   }
 
+  // The cache consumes complete files, never a range fragment of an MP4.
+  if (response.status === 206 || response.headers.has("content-range")) {
+    await response.body?.cancel().catch(() => {});
+    const error = new RequestJsonError(response.status, "资源未完整下载：服务器返回了部分内容 (partial response)");
+    error.contentType = response.headers.get("content-type") || "";
+    throw error;
+  }
+
   const blob = await response.blob();
   return {
     blob,

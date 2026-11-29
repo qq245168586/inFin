@@ -14,9 +14,9 @@ test.each(["/app/login","/api/app/login","/app/refresh","/api/app/refresh"])("le
   }
 });
 
-test.each(["/user/insert","/api/user/insert"])("legacy account insert %s rejects an incomplete record", async route => {
+test.each(["/user/insert","/api/user/insert"])("legacy account insert %s rejects anonymous writes before parsing", async route => {
   const res = await api.request(route,{method:"POST",body:"{}",headers:{"content-type":"application/json"}});
-  expect(res.status).toBe(400);
+  expect(res.status).toBe(403);
   expect(await res.json()).toMatchObject({message:expect.any(String)});
 });
 

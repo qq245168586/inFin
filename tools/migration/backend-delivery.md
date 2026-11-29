@@ -2,7 +2,7 @@
 
 This repository delivers a **JSON-compatible backend runtime**. MySQL checks are isolated import/readback and asset-catalog rehearsals. They do not implement or certify production business-write migration, transaction coverage, a single-writer handoff or database cutover. Production remains JSON until a separately reviewed migration is explicitly authorized and verified.
 
-**Production release is currently blocked in code at both entry points.** The no-argument `workbench-deploy-server.sh` exits nonzero before building or contacting a host; `apply-json-release.sh` also exits early before service changes. Only `--package-only NEW_ARCHIVE` remains available. No environment flag or CI approval bypasses these blocks. The user has authorized Infini downtime and phased release; unmet engineering gates, not missing user authorization, prevent deployment.
+The no-argument `workbench-deploy-server.sh` and obsolete `apply-json-release.sh` remain fail-closed. Package creation now requires an explicit full commit. `production-release.mjs` is a separate, operator-invoked first-cutover runner for the inspected ECS topology, not automatic CD or an environment-variable bypass. Its final review, hosted CI and live release receipt are required before calling a release complete.
 
 ## Local Verification
 
@@ -29,7 +29,7 @@ This supersedes the old Gitea/private-submodule/release-tag workflow. Do not con
 After setting the isolated test database variables, this command rebuilds from code-only inputs in an empty temporary directory, installs frozen dependencies, reruns the backend gate and creates a new archive:
 
 ```bash
-bash tools/migration/workbench-deploy-server.sh --package-only /tmp/infini-runtime.tgz
+bash tools/migration/workbench-deploy-server.sh --package-only /tmp/infini-runtime.tgz --expected-commit FULL_40_CHARACTER_SHA
 ```
 
 The output file must not already exist. This mode exits before Workbench calls. The archive packages runtime code, not production JSON, assets or credentials. Audit source and archive contents before public upload; code-only selection is not proof that source files contain no secrets.
@@ -43,7 +43,39 @@ The output file must not already exist. This mode exits before Workbench calls. 
 | Approved commit/artifact binding | Local rebuild is not enforced as the approved final commit/artifact. A clean checkout instruction or uploaded checksum alone does not bind authorization to those bytes. Require an audited immutable commit/artifact binding and fail-closed mismatch tests. |
 | Complete recovery | JSON and systemd drop-in snapshots are not a full recovery rehearsal. Validate protected configuration, assets/media, binaries, authoritative data and service recovery together; preserve legitimate writes and demonstrate rollback health. |
 
-All four remain open. Closing them requires implementation, independent review and recorded rehearsal, followed by a release decision within the user's authorized phased rollout. Do not remove either block for convenience, invent an ENV unlock flag, execute the unreachable upload tail, or invoke the internal apply draft as an alternative. No production deployment is enabled or performed in this round because the engineering gates are unmet, not because the user withheld authorization.
+These findings led to `preserve-runtime-config`, `runtime-preflight`, `release-artifact`, `release-recovery`, `production-host` and `production-release`. Their local tests do not by themselves close live acceptance. The deployment receipt must record final hashes, actual PID/cwd/configuration, isolated restoration and authenticated readiness. No environment flag bypasses those checks.
+
+## Reviewed Operator Flow
+
+1. Commit with the full hook, scan public history/staged files, push and require the
+   hosted run to pass. Build the exact clean SHA and retain its paired provenance.
+2. Verify the archive with `release-artifact.mjs`, upload to a new `/var/tmp/infini-*.tgz`
+   path, compare SHA-256 again, then extract only that validated archive into its new
+   `/srv/infini-releases/RELEASE_ID` directory. Install frozen production dependencies.
+3. Run the hash-bound operator entry from that staged release:
+   `node tools/migration/production-release.mjs --apply RELEASE_ID FULL_SHA /var/tmp/infini-runtime.tgz ARCHIVE_SHA256`.
+   This initially supports only the observed old runtime `/srv/infini-platform`.
+4. The runner preserves existing credentials in memory, checks idle playback and
+   space, locks deployment, and fences only the two Infini API Nginx locations.
+   Nginx is tested and reloaded, not restarted. EMQX's internal 3100 auth route and
+   TMY route configuration are not changed. Stop only the two Infini writer units.
+5. Copy actual JSON/media/APK/runtime/env/unit bytes and restore them into isolation.
+   Save the unchanged credential overlay root-only. Run the candidate against a
+   copied JSON on loopback 13100 with MQTT destinations disabled, then stop it.
+6. Set owned systemd drop-ins, start API then gateway under external maintenance,
+   verify actual cwd and credentials, MQTT-connected status and allow/deny probes.
+   Reopen external API only after acceptance. No live venue control messages are sent.
+7. On ordinary failure, stop candidate services and restore owned runtime/config
+   pointers. **Never restore the old JSON/media/APK over current business writes.**
+   Failure to prove recovery leaves maintenance in place and records manual recovery.
+
+Private receipts are under `/var/lib/infini/deploy-backups/RELEASE_ID` and
+`RELEASE_ID-operator`; do not upload them to GitHub. A host kill/power loss requires
+reviewing the durable phase and systemd drop-ins before reopening traffic. Retained
+runtime and original env files remain the rollback source; do not delete backups.
+Basic acceptance is static identity preservation plus isolated contract tests:
+there is no side-effect-free successful Basic endpoint, explicitly reported as
+`notProbed`. Gateway token probes use malformed bodies that never reach publishing.
 
 ## Internal Apply Draft
 

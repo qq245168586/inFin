@@ -4,6 +4,9 @@
   "type": "module",
   "packageManager": "pnpm@10.11.0",
   "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser-download.mjs",
+    "test:contracts": "node ../server/node_modules/vitest/vitest.mjs run --config tests/legacy-contract.config.mjs",
     "dev": "vite",
     "build": "vite build",
     "deploy": "bash scripts/deploy.sh",

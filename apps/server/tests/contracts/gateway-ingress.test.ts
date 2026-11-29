@@ -42,11 +42,11 @@ test("GW-BOOTSTRAP-01 both editor bootstrap aliases honor filters and return the
   });
 });
 
-test.each(["/user/list", "/api/user/list"])("GW-USERS-01 legacy %s has the original success envelope", async endpoint => {
+test.each(["/user/list", "/api/user/list"])("GW-USERS-01 legacy %s rejects anonymous account enumeration", async endpoint => {
   const res = await fixture.request(endpoint);
-  expect(res.status).toBe(200);
+  expect(res.status).toBe(403);
   expect(await res.json()).toMatchObject({
-    code: 200, message: "success", msg: "success", data: expect.arrayContaining([expect.objectContaining({ username: "coach" })])
+    code: 403, message: expect.any(String)
   });
 });
 

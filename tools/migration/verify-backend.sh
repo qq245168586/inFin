@@ -8,6 +8,8 @@ if [[ -z "${INFINI_MYSQL_SOCKET:-}${INFINI_MYSQL_HOST:-}" ]]; then
 fi
 node --test "$root/tools/migration/check-idle.test.mjs"
 node --test "$root/tools/migration/release-gate.test.mjs"
+node --test "$root/tools/migration/preserve-runtime-config.test.mjs" "$root/tools/migration/runtime-preflight.test.mjs" "$root/tools/migration/release-artifact.test.mjs" "$root/tools/migration/release-recovery.test.mjs"
+node --test "$root/tools/migration/production-host.test.mjs" "$root/tools/migration/production-release.test.mjs"
 cd "$root/apps/server"
 [[ "$(pnpm --version)" == 10.11.0 ]] || { echo 'Use pnpm 10.11.0 from package.json.' >&2; exit 1; }
 trace="$(mktemp -d)"

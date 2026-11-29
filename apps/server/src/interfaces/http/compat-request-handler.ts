@@ -2405,11 +2405,13 @@ export async function handleCompatRequest(request, response) {
     }
 
     if (request.method === "GET" && (url.pathname === "/user/list" || url.pathname === "/api/user/list")) {
+      if (!requireSuperAdmin(request, response)) return;
       sendCompatSuccess(response, listUsers());
       return;
     }
 
     if (request.method === "POST" && (url.pathname === "/user/insert" || url.pathname === "/api/user/insert")) {
+      if (!requireSuperAdmin(request, response)) return;
       const payload = await readJsonBody(request);
 
       try {

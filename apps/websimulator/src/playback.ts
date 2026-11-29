@@ -42,9 +42,10 @@ function text(value: unknown): string {
 function normalizeMediaUrl(url: unknown): string {
   const raw = text(url);
   if (!raw) return "";
+  if (raw.startsWith("blob:") || raw.startsWith("data:")) return raw;
   if (/^https?:\/\//i.test(raw)) return resolvePublicUrl(raw);
   if (raw.startsWith("//")) {
-    return `${globalThis.location?.protocol || "https:"}${raw}`;
+    return resolvePublicUrl(`${globalThis.location?.protocol || "https:"}${raw}`);
   }
   if (raw.startsWith("/")) return resolvePublicUrl(raw);
   return resolvePublicUrl(raw.startsWith("api/") ? `/${raw}` : `/api/${raw}`);

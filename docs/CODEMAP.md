@@ -227,11 +227,15 @@ TV APK 下载页：
 - API 和 Web 使用新 ECS 已有 IP SAN 证书，`tmy-certificate-renew.timer` 自动续期并验证/reload Nginx。
 - API Base 为 `https://114.215.185.184/infini`，MQTT 为 `wss://114.215.185.184/infini/mqtt`；TV 1.0.77 和所有 Web 重建到该地址。
 - `src/utils/public-resource-url.ts` 在 Server JSON/MQTT 输出边界转换资源链接，不修改数据库中的媒体记录。Web request/upload/SSE 使用统一 resolver，模拟器和 Course 共用独立的 `infini-course-web-auth` 登录缓存。
-- `tools/migration/workbench-deploy-web.sh` 是独立 Web 发布入口；`workbench-deploy-server.sh --package-only` 仅构建验证后的 JSON 兼容制品。服务端无参数入口及内部 apply 草稿均已阻断，不会执行远程切换；CI 人工审批不是自动 CD。详见[交付说明](../tools/migration/backend-delivery.md)。
+- `tools/migration/workbench-deploy-web.sh` 是独立 Web 发布入口；`workbench-deploy-server.sh --package-only` 要求完整 commit SHA。无参入口及旧 apply 草稿保持阻断。`production-release.mjs` 是针对已盘点拓扑的显式人工切换入口，校验制品/配置、备份恢复、隔离启动及实际健康后才开放 Infini API；CI 人工审批不是自动 CD。详见[交付说明](../tools/migration/backend-delivery.md)。
 - `1.0.35` 之前的 TV 包已清理。
 - 公开仓库统一审查和提交；应用按模块构建，不再按旧私有子仓库分别 push。GitHub main/codex/** push 与 PR 到 main 运行 hosted 验证，仅 main 可打 runtime 制品/请求人工审批；hosted 实际通过及环境保护配置尚未验收，不自动推 tag 或部署。
 
 ## Requirement Maintenance
+
+- `tools/migration/preserve-runtime-config.mjs` 从运行中服务只读提取现有认证配置，以服务端私有 overlay 保留兼容身份，不将凭据带回仓库。
+- `tools/migration/runtime-preflight.mjs` 验证有效配置及 API/MQTT 健康；`release-artifact.mjs` 绑定干净提交与制品内容；`release-recovery.mjs` 提供隔离恢复演练和失败恢复契约，不能单凭 mock 测试视为已部署。
+- `apps/server/src/utils/http.ts` 统一文件响应和单段 Range 校验；`apps/websimulator/src/mediaCache.ts` 管理完整 Blob 下载，`playback.ts` 必须保留 blob URL，不转换为 API 路径。
 
 - 新需求先写 `docs/requirements/REQ-YYYYMMDD-short-slug.md`。
 - 如果需求改变了系统边界、数据流、部署方式或端职责，需要同步更新本代码地图。
