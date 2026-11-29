@@ -3,6 +3,7 @@ import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module.js";
 import { createCompatRequestHandler } from "./runtime/http-request-runtime.js";
 import { configuredSecret } from "./config/runtime-secrets.js";
+import { rejectStaleProxyRequest } from "./interfaces/http/release-generation.js";
 
 const host = process.env.HOST || "127.0.0.1";
 const port = Number(process.env.PORT || 3100);
@@ -62,6 +63,7 @@ async function bootstrap() {
   const compatRequestHandler = await createCompatRequestHandler();
 
   app.use((request, response) => {
+    if (rejectStaleProxyRequest(request, response, process.env.INFINI_RELEASE_GENERATION)) return;
     if (request.method === "POST" && request.url?.split("?")[0] === "/api/mqtt/auth") {
       void handleMqttHttpAuth(request, response);
       return;

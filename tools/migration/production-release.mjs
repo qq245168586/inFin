@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { createHash } from "node:crypto";
+import { createHash, randomBytes } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
@@ -14,19 +14,64 @@ const nginxFile = "/etc/nginx/snippets/infini-routes.conf";
 const units = ["infini-platform", "infini-mqtt-client"];
 const hash = value => createHash("sha256").update(value).digest("hex");
 const demand = (condition, code) => { if (!condition) throw new Error(code); };
+const safeFailure = error => /^[A-Z][A-Z0-9_]+$/.test(error?.message || "") ? error.message : "OPERATION_FAILED";
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 function command(program, args) {
   // Command output can include runtime secrets. Keep it in memory, never inherit stdout.
   return execFileSync(program, args, { encoding: "utf8", timeout: 60000, maxBuffer: 16 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
 }
 
-export function maintenanceConfiguration(source) {
+export function maintenanceConfiguration(source, generation) {
+  demand(/^[a-f0-9]{64}$/.test(generation || ""), "RELEASE_GENERATION");
   const guard = `\n  if (-f ${flag}) { return 503; }`;
+  const existingHeaders = [...source.matchAll(/proxy_set_header X-Infini-Release ([^;]+);/g)];
+  demand(existingHeaders.length <= 2 && existingHeaders.every(match => match[1] === generation), "EXISTING_PROXY_GENERATION");
   for (const marker of ["location = /infini/api/ops/mqtt/stream {", "location ^~ /infini/api/ {"]) {
     demand(source.split(marker).length === 2, "NGINX_TOPOLOGY");
     if (!source.includes(marker + guard)) source = source.replace(marker, marker + guard);
+    const tagged = `${marker}${guard}\n  proxy_set_header X-Infini-Release ${generation};`;
+    if (!source.includes(tagged)) {
+      source = source.replace(marker + guard, tagged);
+    }
   }
   return source;
+}
+
+export function assertDataRoot(env, expected, canonical = fs.realpathSync) {
+  const root = env.INFINI_DATA_ROOT;
+  demand(typeof root === "string" && path.isAbsolute(root) && canonical(root) === expected, "DATA_ROOT_MISMATCH");
+}
+
+function logicalBytes(root) {
+  const stat = fs.lstatSync(root);
+  if (stat.isSymbolicLink()) return 0;
+  if (stat.isDirectory()) return fs.readdirSync(root).reduce((sum, name) => sum + logicalBytes(path.join(root, name)), 0);
+  demand(stat.isFile(), "BACKUP_SPECIAL_FILE");
+  return stat.size;
+}
+
+function processIdentity(pid) {
+  try {
+    const stat = fs.readFileSync(`/proc/${pid}/stat`, "utf8");
+    return stat.slice(stat.lastIndexOf(")") + 2).split(" ")[19];
+  } catch (error) { if (error.code === "ENOENT") return null; throw error; }
+}
+
+async function drainBeforeOldRuntime() {
+  const master = command("systemctl", ["show", "nginx", "--property=MainPID", "--value"]).trim();
+  demand(/^[1-9]\d*$/.test(master), "NGINX_MASTER");
+  const identity = processIdentity(master);
+  const children = fs.readFileSync(`/proc/${master}/task/${master}/children`, "utf8").trim().split(/\s+/).filter(Boolean);
+  const workers = children.filter(pid => fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").includes("nginx: worker process"))
+    .map(pid => ({ pid, identity: processIdentity(pid) }));
+  demand(identity && workers.length && workers.every(worker => worker.identity), "NGINX_WORKERS");
+  command("systemctl", ["reload", "nginx"]);
+  for (let attempt = 0; attempt < 60; attempt++) {
+    demand(processIdentity(master) === identity, "NGINX_MASTER_CHANGED");
+    if (workers.every(worker => processIdentity(worker.pid) !== worker.identity)) return;
+    await pause(1000);
+  }
+  throw new Error("ROLLBACK_PROXY_DRAIN_REQUIRED");
 }
 
 export function validateReleaseArguments(args) {
@@ -93,11 +138,15 @@ async function applyRelease(args) {
   demand(!fs.existsSync(plan.backupDirectory), "EXISTING_BACKUP");
   const captured = captureRuntimeValues();
   demand(captured.api.cwd === `${plan.oldRuntime}/apps/server` && captured.mqtt.cwd === `${plan.oldRuntime}/apps/mqtt-client`, "INITIAL_TOPOLOGY_REQUIRED");
-  const effective = { serverEnv: { ...captured.api.env, ...captured.values }, gatewayEnv: { ...captured.mqtt.env, ...captured.values }, serverBaseUrl: "http://127.0.0.1:3100" };
+  const generation = randomBytes(32).toString("hex");
+  const overlayValues = { ...captured.values, INFINI_RELEASE_GENERATION: generation };
+  const effective = { serverEnv: { ...captured.api.env, ...overlayValues }, gatewayEnv: { ...captured.mqtt.env, ...overlayValues }, serverBaseUrl: "http://127.0.0.1:3100" };
+  assertDataRoot(effective.serverEnv, plan.data); assertDataRoot(effective.gatewayEnv, plan.data);
   demand(validateRuntimeConfig(effective).ok, "CONFIG_INVALID");
   demand(!hasActiveSession(JSON.parse(fs.readFileSync(`${plan.data}/db.json`, "utf8"))), "ACTIVE_PLAYBACK_SESSION");
   const stat = fs.statfsSync(plan.data);
-  demand(Number(stat.bavail) * Number(stat.bsize) > 4 * 1024 ** 3, "BACKUP_SPACE_REQUIRED");
+  const backupBytes = [plan.oldRuntime, `${plan.data}/media`, `${plan.data}/app-packages`, `${plan.data}/db.json`].reduce((sum, root) => sum + logicalBytes(root), 0);
+  demand(Number(stat.bavail) * Number(stat.bsize) > 3 * backupBytes + 512 * 1024 ** 2, "BACKUP_SPACE_REQUIRED");
   fs.mkdirSync("/run/infini-release.lock", { mode: 0o700 });
   const operator = `${plan.backupDirectory}-operator`;
   fs.mkdirSync(operator, { mode: 0o700 });
@@ -122,7 +171,7 @@ async function applyRelease(args) {
       demand(response.status === 503, "EXTERNAL_WRITES_NOT_FENCED");
       return { externalWritesBlocked: true, writersQuiesced: true, emqxAuthRoutePreserved: true, tmyUnaffected: true };
     },
-    assertOverlay: async () => ({ identitiesPreserved: fs.readFileSync(plan.overlay, "utf8") === encodeEnvironment(captured.values), rootOwned: fs.statSync(plan.overlay).uid === 0 })
+    assertOverlay: async () => ({ identitiesPreserved: fs.readFileSync(plan.overlay, "utf8") === encodeEnvironment(overlayValues), rootOwned: fs.statSync(plan.overlay).uid === 0 })
   } });
   async function stopCandidate() {
     if (!candidate) return;
@@ -169,7 +218,7 @@ async function applyRelease(args) {
   try {
     checkpoint("fence-intent");
     durableWrite(flag, "Infini release maintenance\n", 0o644); fenced = true;
-    durableWrite(nginxFile, maintenanceConfiguration(originalNginx), 0o644);
+    durableWrite(nginxFile, maintenanceConfiguration(originalNginx, generation), 0o644);
     command("nginx", ["-t"]); command("systemctl", ["reload", "nginx"]);
     checkpoint("stop-intent");
     stopped = true;
@@ -177,7 +226,7 @@ async function applyRelease(args) {
     demand(stoppedProof(), "WRITERS_NOT_STOPPED");
     const receipt = await host.prepare(plan);
     checkpoint("backup-and-isolated-restore-verified");
-    durableWrite(plan.overlay, encodeEnvironment(captured.values));
+    durableWrite(plan.overlay, encodeEnvironment(overlayValues));
 
     const isolated = `${operator}/candidate-data`;
     fs.mkdirSync(isolated, { mode: 0o700 });
@@ -192,12 +241,15 @@ async function applyRelease(args) {
     candidate.on("error", () => {});
     await waitHealthy("http://127.0.0.1:13100");
     for (const route of ["/api/meta?includeSchedules=0&includeActions=0&includeTemplates=0", "/api/courses/options"]) {
-      demand((await readJson(`http://127.0.0.1:13100${route}`)).status === 200, "CANDIDATE_READ_FAILED");
+      demand((await readJson(`http://127.0.0.1:13100${route}`, {"X-Infini-Release":generation})).status === 200, "CANDIDATE_READ_FAILED");
     }
-    demand((await readJson("http://127.0.0.1:13100/api/user/list")).status === 403, "CANDIDATE_ANONYMOUS_ADMIN");
-    const tv = await readJson("http://127.0.0.1:13100/api/tv/daily-checksum", { "X-Infini-Client": "tv-android" });
+    demand((await readJson("http://127.0.0.1:13100/api/meta")).status === 503, "CANDIDATE_STALE_PROXY");
+    demand((await readJson("http://127.0.0.1:13100/api/user/list", {"X-Infini-Release":generation})).status === 403, "CANDIDATE_ANONYMOUS_ADMIN");
+    const tv = await readJson("http://127.0.0.1:13100/api/tv/daily-checksum", { "X-Infini-Client": "tv-android", "X-Infini-Release":generation });
     demand(tv.status === 200, "CANDIDATE_TV_HEADER");
     await stopCandidate();
+    demand(isDeepStrictEqual(JSON.parse(fs.readFileSync(`${isolated}/db.json`, "utf8")),
+      JSON.parse(fs.readFileSync(`${receipt.snapshot.snapshotDirectory}/payload/database`, "utf8"))), "CANDIDATE_DATA_REWRITTEN");
     demand(hash(fs.readFileSync(`${plan.data}/db.json`)) === hash(fs.readFileSync(`${receipt.snapshot.snapshotDirectory}/payload/database`)), "LIVE_DATA_CHANGED");
     checkpoint("isolated-candidate-accepted");
     configured = true;
@@ -205,9 +257,10 @@ async function applyRelease(args) {
     checkpoint("start-candidate-under-maintenance");
     await startServices();
     const api = runningService(`${units[0]}.service`), mqtt = runningService(`${units[1]}.service`);
+    assertDataRoot(api.env, plan.data); assertDataRoot(mqtt.env, plan.data);
     demand(api.cwd === `${runtime}/apps/server` && mqtt.cwd === `${runtime}/apps/mqtt-client`, "WRONG_RUNTIME");
     for (const [env, expected] of [[api.env, effective.serverEnv], [mqtt.env, effective.gatewayEnv]]) {
-      for (const key of [...Object.keys(captured.values), "MQTT_CLIENT_HTTP_TOKEN"]) demand(env[key] === expected[key], "INSTALLED_CONFIG_MISMATCH");
+      for (const key of [...Object.keys(overlayValues), "MQTT_CLIENT_HTTP_TOKEN"]) demand(env[key] === expected[key], "INSTALLED_CONFIG_MISMATCH");
     }
     const health = await liveProbe();
     checkpoint("authenticated-candidate-accepted");
@@ -215,11 +268,15 @@ async function applyRelease(args) {
     await waitHealthy("https://114.215.185.184/infini");
     const publicHealth = await readJson("https://114.215.185.184/infini/api/health");
     demand(publicHealth.status === 200 && publicHealth.body.ok === true, "PUBLIC_HEALTH_FAILED");
+    const publicTv = await readJson("https://114.215.185.184/infini/api/tv/daily-checksum", {"X-Infini-Client":"tv-android","X-Infini-Release":"untrusted-client-value"});
+    demand(publicTv.status === 200, "PUBLIC_PROXY_GENERATION_FAILED");
+    demand((await readJson("https://114.215.185.184/infini/api/user/list")).status === 403, "PUBLIC_ADMIN_GUARD_FAILED");
     const tmy = await fetch("https://114.215.185.184/", { redirect: "manual", signal: AbortSignal.timeout(5000) });
     demand(tmy.status === initialTmy, "SHARED_SITE_CHANGED"); await tmy.arrayBuffer();
     checkpoint("accepted");
     console.log(JSON.stringify({ released: true, commit: approved.commit, apiPid: api.pid, mqttPid: mqtt.pid, health, backupVerified: receipt.rehearsal.verified, databaseMigrated: false }));
-  } catch {
+  } catch (error) {
+    durableWrite(`${operator}/failure.json`, JSON.stringify({ reason: safeFailure(error), at: new Date().toISOString() }));
     interrupted = false;
     await stopCandidate();
     try {
@@ -231,6 +288,9 @@ async function applyRelease(args) {
           if (["configuring", "configured"].includes(receipt.phase)) await host.rollback(plan);
         }
         await proveOldDataCompatible();
+        // Old code cannot reject stale proxy generations. Never restart it until every
+        // pre-rollback worker has drained; shared long-lived connections require review.
+        await drainBeforeOldRuntime();
         await startServices();
         demand(runningService(`${units[0]}.service`).cwd === captured.api.cwd && runningService(`${units[1]}.service`).cwd === captured.mqtt.cwd, "ROLLBACK_RUNTIME");
         await liveProbe();
@@ -259,5 +319,5 @@ async function applyRelease(args) {
 
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   try { await applyRelease(process.argv.slice(2)); }
-  catch { console.error("Release preflight failed; no cutover was attempted."); process.exitCode = 1; }
+  catch (error) { console.error(`Release preflight failed (${safeFailure(error)}); no cutover was attempted.`); process.exitCode = 1; }
 }

@@ -99,7 +99,7 @@ async function fileDigest(filename, output) {
       size += bytesRead;
     }
     const after = await source.stat({ bigint: true });
-    demand(before.dev === after.dev && before.ino === after.ino && before.size === after.size && before.mtimeNs === after.mtimeNs && before.ctimeNs === after.ctimeNs && BigInt(size) === after.size, "RECOVERY_SOURCE_CHANGED");
+    demand(before.dev === after.dev && before.ino === after.ino && before.nlink === after.nlink && before.size === after.size && before.mtimeNs === after.mtimeNs && before.ctimeNs === after.ctimeNs && BigInt(size) === after.size, "RECOVERY_SOURCE_CHANGED");
     if (target) await target.sync();
     return { size, sha256: hash.digest("hex") };
   } finally {
@@ -108,7 +108,7 @@ async function fileDigest(filename, output) {
   }
 }
 
-async function walk(root, relative, boundary, entries) {
+async function walk(root, relative, boundary, entries, allowSourceHardlinks = false) {
   demand(entries.length < 200000, "RECOVERY_INVENTORY_LIMIT");
   const stat = await fs.lstat(root);
   const entry = { path: relative, mode: stat.mode & 0o777, uid: stat.uid, gid: stat.gid };
@@ -121,10 +121,10 @@ async function walk(root, relative, boundary, entries) {
     entries.push({ ...entry, type: "directory" });
     for (const name of (await fs.readdir(root)).sort()) {
       demand(!name.includes("\\") && !name.includes("\0"), "RECOVERY_UNSAFE_SOURCE");
-      await walk(path.join(root, name), `${relative}/${name}`, boundary, entries);
+      await walk(path.join(root, name), `${relative}/${name}`, boundary, entries, allowSourceHardlinks);
     }
   } else {
-    demand(stat.isFile() && stat.nlink === 1 && (stat.mode & 0o7000) === 0, "RECOVERY_UNSAFE_SOURCE");
+    demand(stat.isFile() && (allowSourceHardlinks || stat.nlink === 1) && (stat.mode & 0o7000) === 0, "RECOVERY_UNSAFE_SOURCE");
     entries.push({ ...entry, type: "file", ...await fileDigest(root) });
   }
 }
@@ -136,7 +136,7 @@ async function scanSources(inventory) {
     const stat = await fs.lstat(source.path);
     const directory = ["media", "apk", "runtime"].includes(source.kind);
     demand(directory ? stat.isDirectory() : stat.isFile(), "RECOVERY_UNSAFE_SOURCE");
-    await walk(source.path, `payload/${source.id}`, source.path, entries);
+    await walk(source.path, `payload/${source.id}`, source.path, entries, true);
   }
   for (const pointer of inventory.runtimePointers) {
     demand((await fs.stat(pointer.workingDirectory)).isDirectory() && (await fs.stat(pointer.entrypoint)).isFile(), "RECOVERY_INVENTORY");

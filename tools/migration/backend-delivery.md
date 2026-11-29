@@ -55,10 +55,14 @@ These findings led to `preserve-runtime-config`, `runtime-preflight`, `release-a
 3. Run the hash-bound operator entry from that staged release:
    `node tools/migration/production-release.mjs --apply RELEASE_ID FULL_SHA /var/tmp/infini-runtime.tgz ARCHIVE_SHA256`.
    This initially supports only the observed old runtime `/srv/infini-platform`.
-4. The runner preserves existing credentials in memory, checks idle playback and
-   space, locks deployment, and fences only the two Infini API Nginx locations.
+4. The runner preserves existing credentials in memory, verifies explicit canonical
+   data roots, checks idle playback and space for three expanded backup copies,
+   locks deployment, and fences only the two Infini API Nginx locations.
    Nginx is tested and reloaded, not restarted. EMQX's internal 3100 auth route and
    TMY route configuration are not changed. Stop only the two Infini writer units.
+   New proxy workers overwrite a private deployment-generation header; the new
+   API rejects stale/missing generations with 503 before reading request bodies.
+   This fences buffered old-worker uploads without disconnecting shared WSS.
 5. Copy actual JSON/media/APK/runtime/env/unit bytes and restore them into isolation.
    Save the unchanged credential overlay root-only. Run the candidate against a
    copied JSON on loopback 13100 with MQTT destinations disabled, then stop it.
@@ -68,6 +72,12 @@ These findings led to `preserve-runtime-config`, `runtime-preflight`, `release-a
 7. On ordinary failure, stop candidate services and restore owned runtime/config
    pointers. **Never restore the old JSON/media/APK over current business writes.**
    Failure to prove recovery leaves maintenance in place and records manual recovery.
+   Old code lacks the generation fence: it is restarted only after pre-rollback
+   Nginx workers drain. Long-lived shared connections can prevent this; the runner
+   then keeps writers stopped for operator recovery rather than killing shared workers.
+
+Source pnpm hardlinks are copied as independent bytes; snapshot/restore hardlinks
+remain forbidden. Metadata/content checks and outside-tree symlink rejection remain.
 
 Private receipts are under `/var/lib/infini/deploy-backups/RELEASE_ID` and
 `RELEASE_ID-operator`; do not upload them to GitHub. A host kill/power loss requires

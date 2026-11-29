@@ -1,5 +1,6 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import mysql from "mysql2/promise";
 import { assessRehearsal, collections, key, links, loadBackupEvidence, rehearsalScope, versionFingerprint } from "./audit-snapshot.mjs";
@@ -268,7 +269,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       else throw new Error("args");
     }
     if (!file || file.startsWith("--")) throw new Error("args");
-    const source = JSON.parse(await readFile(file, "utf8"));
+    // Child-process stdin is a socket on Linux; opening /dev/stdin may return ENXIO.
+    const source = JSON.parse(file === "/dev/stdin" || file === "-" ? readFileSync(0, "utf8") : await readFile(file, "utf8"));
     const proof = backupDir ? await loadBackupEvidence(backupDir) : undefined;
     const manifest = manifestFile ? JSON.parse(await readFile(manifestFile, "utf8")) : undefined;
     const cutoff = manifest === undefined ? Date.now() : Date.parse(manifest?.cutoff);

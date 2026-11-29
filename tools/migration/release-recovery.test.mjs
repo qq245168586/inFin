@@ -66,6 +66,26 @@ test("snapshot contains actual JSON/media/APK/config/runtime bytes and restores 
   assert.equal(await fs.readFile(f.database, "utf8"), '{"writes":0}');
 });
 
+test("pnpm source hardlinks become independent snapshot bytes; snapshot hardlinks remain forbidden", async t => {
+  const f = await fixture(t);
+  const source = path.join(f.live, "runtime-0", "main.js");
+  await fs.link(source, path.join(f.live, "runtime-0", "duplicate.js"));
+  await fs.link(source, path.join(f.root, "outside-store.js"));
+  const snapshot = await createRecoverySnapshot(f);
+  const a = path.join(f.snapshotDirectory, "payload/runtime-0/main.js");
+  const b = path.join(f.snapshotDirectory, "payload/runtime-0/duplicate.js");
+  assert.equal((await fs.stat(a)).nlink, 1);
+  assert.equal((await fs.stat(b)).nlink, 1);
+  assert.notEqual((await fs.stat(a)).ino, (await fs.stat(b)).ino);
+  await rehearseRecovery({ ...f, manifestSha256: snapshot.manifestSha256 });
+  const restored = path.join(f.restoreDirectory, "payload/runtime-0/main.js");
+  assert.equal((await fs.stat(restored)).nlink, 1);
+  await fs.writeFile(restored, "changed isolated copy");
+  assert.equal(await fs.readFile(a, "utf8"), await fs.readFile(source, "utf8"));
+  await fs.unlink(b); await fs.link(a, b);
+  await assert.rejects(rehearseRecovery({ ...f, restoreDirectory:path.join(f.root,"restore-again"), manifestSha256:snapshot.manifestSha256 }), /RECOVERY_INTEGRITY/);
+});
+
 test("snapshot requires both Infini units, complete config mappings and retained runtime roots", async t => {
   const f = await fixture(t);
   for (const change of [

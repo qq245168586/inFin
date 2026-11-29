@@ -236,6 +236,7 @@ TV APK 下载页：
 - `tools/migration/preserve-runtime-config.mjs` 从运行中服务只读提取现有认证配置，以服务端私有 overlay 保留兼容身份，不将凭据带回仓库。
 - `tools/migration/runtime-preflight.mjs` 验证有效配置及 API/MQTT 健康；`release-artifact.mjs` 绑定干净提交与制品内容；`release-recovery.mjs` 提供隔离恢复演练和失败恢复契约，不能单凭 mock 测试视为已部署。
 - `apps/server/src/utils/http.ts` 统一文件响应和单段 Range 校验；`apps/websimulator/src/mediaCache.ts` 管理完整 Blob 下载，`playback.ts` 必须保留 blob URL，不转换为 API 路径。
+- `apps/server/src/interfaces/http/release-generation.ts` 是启用部署代号时的最外层请求围栏，拒绝旧代理缓冲请求，先于上传/业务解析；代号只由生产代理覆盖注入，不要求客户端升级，不取代用户鉴权。
 
 - 新需求先写 `docs/requirements/REQ-YYYYMMDD-short-slug.md`。
 - 如果需求改变了系统边界、数据流、部署方式或端职责，需要同步更新本代码地图。
