@@ -258,6 +258,7 @@ async function applyRelease(args) {
     throw new Error("AUTHENTICATED_HEALTH_FAILED");
   }
   try {
+    await host.preflight(plan);
     checkpoint("fence-intent");
     durableWrite(flag, "Infini release maintenance\n", 0o644); fenced = true;
     durableWrite(nginxFile, maintenanceConfiguration(originalNginx, generation), 0o644);

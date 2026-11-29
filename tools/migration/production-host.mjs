@@ -86,7 +86,7 @@ export function createProductionHost({ fixtureRoot, run, gates, executeLocally =
   async function save(plan, receipt) {
     await write(local(`${plan.backupDirectory}/receipt.json`), JSON.stringify(receipt));
   }
-  async function inspect(plan) {
+  async function inspect(plan, capture = true) {
     const sources = [
       { id: "database", kind: "database", path: local(`${plan.data}/db.json`) },
       { id: "media", kind: "media", path: local(`${plan.data}/media`) },
@@ -95,7 +95,7 @@ export function createProductionHost({ fixtureRoot, run, gates, executeLocally =
     ];
     const configuration = [], runtimePointers = [], configurations = [], nodeBinaries = [];
     for (const [index, unit] of INFINI_UNITS.entries()) {
-      const shown = await command("systemctl", ["show", unit, "--no-pager"]);
+      const shown = await command("systemctl", ["show", unit, "--no-pager", "--all"]);
       const cat = await command("systemctl", ["cat", unit, "--no-pager"]);
       const properties = new Map(shown.split("\n").filter(line => line.includes("=")).map(line => [line.slice(0, line.indexOf("=")), line.slice(line.indexOf("=") + 1)]));
       const fragment = properties.get("FragmentPath"), drops = properties.get("DropInPaths")?.split(" ").filter(Boolean);
@@ -111,7 +111,7 @@ export function createProductionHost({ fixtureRoot, run, gates, executeLocally =
         (start.match(/\{/g) || []).length === 1 && (start.match(/\}/g) || []).length === 1, "EXEC_TOPOLOGY");
       nodeBinaries.push(node);
       const effective = local(`${plan.backupDirectory}/effective-${index}`);
-      await write(effective, `${cat}\n# systemctl show\n${shown}`, true);
+      if (capture) await write(effective, `${cat}\n# systemctl show\n${shown}`, true);
       const files = [[`unit-${index}`, "systemd", fragment], [`env-${index}`, "environment", plan.environmentFiles[index]],
         ...drops.map((file, drop) => [`drop-${index}-${drop}`, "systemd", file])];
       for (const [id, kind, name] of files) {
@@ -146,6 +146,12 @@ export function createProductionHost({ fixtureRoot, run, gates, executeLocally =
     }
   };
   return {
+    preflight: guard(async plan => {
+      await artifact(plan);
+      await privateDirectory(local(path.dirname(plan.backupDirectory)));
+      await inspect(plan, false);
+      return { validated: true };
+    }),
     prepare: guard(async plan => {
       await maintenance("prepare");
       await artifact(plan);

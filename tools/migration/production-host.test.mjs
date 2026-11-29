@@ -42,7 +42,9 @@ async function fixture(t, overrides = {}, topology = {}) {
     if (args[0] === "cat") return "# full effective unit\n[Service]\nUser=infini\n";
     assert.equal(args[0], "show");
     const index = units.indexOf(unit);
-    return `FragmentPath=/etc/systemd/system/${unit}.service\nDropInPaths=/etc/systemd/system/${unit}.service.d/10-original.conf${topology.existingDropIn ? " " + plan.dropIns[index] : ""}\nEnvironmentFiles=/etc/infini/${app}.env (ignore_errors=${topology.optionalEnv ? "yes" : "no"})\nWorkingDirectory=/srv/infini-platform/apps/${app}\nExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node ${topology.relativeEntry ? entry : `/srv/infini-platform/apps/${app}/${entry}`} ; ignore_errors=no ; }\n`;
+    const dropIns = topology.noDropIns ? (args.includes("--all") ? "DropInPaths=\n" : "")
+      : `DropInPaths=/etc/systemd/system/${unit}.service.d/10-original.conf${topology.existingDropIn ? " " + plan.dropIns[index] : ""}\n`;
+    return `FragmentPath=/etc/systemd/system/${unit}.service\n${dropIns}EnvironmentFiles=/etc/infini/${app}.env (ignore_errors=${topology.optionalEnv ? "yes" : "no"})\nWorkingDirectory=/srv/infini-platform/apps/${app}\nExecStart={ path=/usr/bin/node ; argv[]=/usr/bin/node ${topology.relativeEntry ? entry : `/srv/infini-platform/apps/${app}/${entry}`} ; ignore_errors=no ; }\n`;
   };
   const events = [];
   const gates = {
@@ -127,6 +129,16 @@ test("observed optional env files and relative node entrypoints are equivalent t
   await f.host.cutover(f.plan);
   const text = await fs.readFile(f.resolve(f.plan.dropIns[0]), "utf8");
   assert.ok(text.includes(`ExecStart=/usr/bin/node ${f.plan.releaseDirectory}/apps/server/dist/main.js`));
+});
+
+test("units without drop-ins are inspected read-only before downtime", async t => {
+  const f = await fixture(t, {}, {noDropIns:true, optionalEnv:true, relativeEntry:true});
+  assert.deepEqual(await f.host.preflight(f.plan), {validated:true});
+  await assert.rejects(fs.stat(f.resolve(f.plan.backupDirectory)), {code:"ENOENT"});
+  assert.deepEqual(f.events, []);
+  const receipt = await f.host.prepare(f.plan);
+  assert.equal(receipt.phase, "prepared");
+  assert.ok(f.calls.filter(([,args])=>args[0]==="show").every(([,args])=>args.includes("--all")));
 });
 
 test("rollback restores a previous owned drop-in byte-for-byte with its original mode", async t => {

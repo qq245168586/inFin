@@ -56,6 +56,8 @@ These findings led to `preserve-runtime-config`, `runtime-preflight`, `release-a
    with mode 0700 before invoking the runner. This precondition is checked before
    maintenance. Maintenance probes use fresh TLS connections and must observe 503
    before writers stop; pooled connections may still reach pre-reload proxy workers.
+   The runner also validates actual systemd unit/config topology before maintenance.
+   `systemctl show --all` preserves empty properties such as `DropInPaths`.
 3. Run the hash-bound operator entry from that staged release:
    `node tools/migration/production-release.mjs --apply RELEASE_ID FULL_SHA /var/tmp/infini-runtime.tgz ARCHIVE_SHA256`.
    This initially supports only the observed old runtime `/srv/infini-platform`.

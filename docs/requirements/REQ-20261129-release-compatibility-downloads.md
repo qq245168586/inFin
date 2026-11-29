@@ -108,3 +108,9 @@ backup parent before downtime and probe maintenance with fresh TLS connections
 before stopping writers. The generic original error does not prove which check
 failed; parent mode 0755 was independently confirmed and is incompatible with
 the required 0700. No claim of a completed backend deployment follows from CI.
+
+A second pre-cutover attempt reported `PRODUCTION_HOST_DROPIN_TOPOLOGY`:
+`systemctl show` omitted an empty `DropInPaths` property. The original runtime
+was restored again, without a database restore. The adapter now requests `--all`,
+tests services with no drop-ins, and performs the entire read-only unit/config
+inspection before maintenance. Empty is supported; unsupported paths remain rejected.
