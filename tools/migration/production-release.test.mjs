@@ -1,6 +1,39 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { maintenanceConfiguration, validateReleaseArguments, assertRollbackSnapshot, assertDataRoot } from "./production-release.mjs";
+import { EventEmitter } from "node:events";
+import { maintenanceConfiguration, validateReleaseArguments, assertRollbackSnapshot, assertDataRoot, assertBackupParent, assertMaintenanceReady, readFreshHttps } from "./production-release.mjs";
+
+test("self HTTPS probes never reuse proxy sockets or follow redirects and cap response bytes", async () => {
+  const mock = (size, status) => (_url, options, callback) => {
+    assert.equal(options.agent, false);
+    assert.equal(options.headers.Connection, "close");
+    assert.notEqual(options.rejectUnauthorized, false);
+    const request = new EventEmitter();
+    request.destroy = error => request.emit("error", error);
+    request.end = () => { const response = new EventEmitter(); response.statusCode = status; callback(response); response.emit("data", Buffer.alloc(size)); response.emit("end"); };
+    return request;
+  };
+  assert.equal((await readFreshHttps("https://fixture.invalid", {}, mock(0, 302))).status, 302);
+  await assert.rejects(readFreshHttps("https://fixture.invalid", {}, mock(1024*1024+1, 200)), /HTTPS_PROBE_TOO_LARGE/);
+});
+
+test("backup parent must be private before maintenance or stopping writers", () => {
+  const directory = { isDirectory: () => true, uid: 0, mode: 0o700 };
+  assert.doesNotThrow(() => assertBackupParent("/backup", () => directory, value => value));
+  for (const changes of [{mode:0o755}, {uid:1000}, {isDirectory:()=>false}]) {
+    assert.throws(() => assertBackupParent("/backup", () => ({...directory,...changes}), value => value), /BACKUP_PARENT/);
+  }
+  assert.throws(() => assertBackupParent("/backup", () => directory, () => "/elsewhere"), /BACKUP_PARENT/);
+});
+
+test("maintenance verification waits for a fresh proxy response and fails closed", async () => {
+  const statuses = [200, 502, 503];
+  let calls = 0;
+  await assertMaintenanceReady(async () => { calls++; return statuses.shift(); }, async () => {});
+  assert.equal(calls, 3);
+  await assert.rejects(assertMaintenanceReady(async () => 200, async () => {}), /EXTERNAL_WRITES_NOT_FENCED/);
+  await assert.rejects(assertMaintenanceReady(async () => {throw Error("network");}, async () => {}), /EXTERNAL_WRITES_NOT_FENCED/);
+});
 
 test("maintenance touches only the two Infini API locations", () => {
   const input = 'location /api/ { proxy_pass http://tmy; }\nlocation = /infini/api/ops/mqtt/stream {\n proxy_pass http://127.0.0.1:3100/api/ops/mqtt/stream;\n}\nlocation ^~ /infini/api/ {\n proxy_pass http://127.0.0.1:3100/api/;\n}\n';

@@ -2,9 +2,11 @@
 
 ## Status
 
-In Progress. User authorized testing, GitHub delivery and release. Production has not
-yet been changed by this work. This is a JSON-compatible release, not a completed
-MySQL business-store cutover.
+In Progress. User authorized testing, GitHub delivery and release. The Course web
+simulator has been deployed. The first backend attempt stopped before runtime
+cutover; the original services and proxy configuration were restored without
+restoring or overwriting business data. Backend release acceptance remains pending.
+This is a JSON-compatible release, not a completed MySQL business-store cutover.
 
 ## Requirement And Context
 
@@ -92,3 +94,17 @@ Simulator request/cache/proxy 12/12, server-side simulator contracts 17/17,
 Chrome full download/playback scenarios 4/4 passed. ADB device inventory is empty;
 no physical-device installation or control is claimed. Final commit hook and
 hosted CI are additional gates, not implied by this local integration result.
+
+Final local hook for `b07359e`: 15/15 suites, Server 311/311, Course 33/33,
+Coach Web 25/25, Android business units 72/72, iOS 21/21. GitHub main CI run
+`46269608890` passed, including the clean package rebuild. The simulator bundle
+`index-kupUCA_E.js` was verified byte-for-byte over production HTTPS.
+
+The first backend release retained maintenance after a pre-backup failure and an
+old-worker drain timeout. No runtime pointers were changed; isolated old-runtime
+startup preserved the latest JSON. Operators verified these conditions before
+restoring the original services. Follow-up release guards validate the root-only
+backup parent before downtime and probe maintenance with fresh TLS connections
+before stopping writers. The generic original error does not prove which check
+failed; parent mode 0755 was independently confirmed and is incompatible with
+the required 0700. No claim of a completed backend deployment follows from CI.

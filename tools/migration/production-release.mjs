@@ -4,6 +4,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isDeepStrictEqual } from "node:util";
+import { request as httpsRequest } from "node:https";
 import { planRelease, createProductionHost } from "./production-host.mjs";
 import { captureRuntimeValues, runningService, encodeEnvironment } from "./preserve-runtime-config.mjs";
 import { validateRuntimeConfig, probeRuntime } from "./runtime-preflight.mjs";
@@ -40,6 +41,44 @@ export function maintenanceConfiguration(source, generation) {
 export function assertDataRoot(env, expected, canonical = fs.realpathSync) {
   const root = env.INFINI_DATA_ROOT;
   demand(typeof root === "string" && path.isAbsolute(root) && canonical(root) === expected, "DATA_ROOT_MISMATCH");
+}
+
+export function assertBackupParent(directory, stat = fs.lstatSync, canonical = fs.realpathSync) {
+  const metadata = stat(directory);
+  demand(metadata.isDirectory() && metadata.uid === 0 && (metadata.mode & 0o777) === 0o700
+    && canonical(directory) === directory, "BACKUP_PARENT_PRIVATE_REQUIRED");
+}
+
+export function readFreshHttps(url, headers = {}, requestImpl = httpsRequest) {
+  // A pooled connection can stay attached to a pre-reload Nginx worker.
+  return new Promise((resolve, reject) => {
+    let timer;
+    const fail = error => { clearTimeout(timer); reject(error); };
+    const request = requestImpl(url, {
+      agent: false, headers: { ...headers, Connection: "close" }
+    }, response => {
+      const chunks = []; let size = 0;
+      response.on("data", chunk => {
+        size += chunk.length;
+        if (size > 1024 * 1024) request.destroy(new Error("HTTPS_PROBE_TOO_LARGE"));
+        else chunks.push(chunk);
+      });
+      response.once("error", fail);
+      response.once("aborted", () => fail(new Error("HTTPS_PROBE_ABORTED")));
+      response.once("end", () => { clearTimeout(timer); resolve({status:response.statusCode, text:Buffer.concat(chunks).toString("utf8")}); });
+    });
+    timer = setTimeout(() => request.destroy(new Error("HTTPS_PROBE_TIMEOUT")), 5000);
+    request.once("error", fail);
+    request.end();
+  });
+}
+
+export async function assertMaintenanceReady(probe = async () => (await readFreshHttps("https://114.215.185.184/infini/api/health")).status, wait = pause) {
+  for (let attempt = 0; attempt < 5; attempt++) {
+    try { if (await probe() === 503) return; } catch { /* A reload can briefly reject a new connection. */ }
+    if (attempt < 4) await wait(250);
+  }
+  throw new Error("EXTERNAL_WRITES_NOT_FENCED");
 }
 
 function logicalBytes(root) {
@@ -96,6 +135,10 @@ function durableWrite(file, bytes, mode = 0o600) {
 }
 
 async function readJson(url, headers = {}) {
+  if (url.startsWith("https://")) {
+    const response = await readFreshHttps(url, headers);
+    return { status: response.status, body: JSON.parse(response.text) };
+  }
   const response = await fetch(url, { headers, redirect: "error", signal: AbortSignal.timeout(5000) });
   return { status: response.status, body: await response.json() };
 }
@@ -136,6 +179,7 @@ async function applyRelease(args) {
   verifyArtifact();
   demand(!fs.existsSync(flag), "EXISTING_MAINTENANCE");
   demand(!fs.existsSync(plan.backupDirectory), "EXISTING_BACKUP");
+  assertBackupParent(path.dirname(plan.backupDirectory));
   const captured = captureRuntimeValues();
   demand(captured.api.cwd === `${plan.oldRuntime}/apps/server` && captured.mqtt.cwd === `${plan.oldRuntime}/apps/mqtt-client`, "INITIAL_TOPOLOGY_REQUIRED");
   const generation = randomBytes(32).toString("hex");
@@ -147,13 +191,13 @@ async function applyRelease(args) {
   const stat = fs.statfsSync(plan.data);
   const backupBytes = [plan.oldRuntime, `${plan.data}/media`, `${plan.data}/app-packages`, `${plan.data}/db.json`].reduce((sum, root) => sum + logicalBytes(root), 0);
   demand(Number(stat.bavail) * Number(stat.bsize) > 3 * backupBytes + 512 * 1024 ** 2, "BACKUP_SPACE_REQUIRED");
+  const originalNginx = fs.readFileSync(nginxFile, "utf8");
+  const initialTmy = (await readFreshHttps("https://114.215.185.184/")).status;
   fs.mkdirSync("/run/infini-release.lock", { mode: 0o700 });
   const operator = `${plan.backupDirectory}-operator`;
   fs.mkdirSync(operator, { mode: 0o700 });
-  const originalNginx = fs.readFileSync(nginxFile, "utf8");
   fs.writeFileSync(`${operator}/nginx.conf`, originalNginx, { flag: "wx", mode: 0o600 });
   const oldNginxHash = hash(originalNginx);
-  const initialTmy = (await fetch("https://114.215.185.184/", { redirect: "manual", signal: AbortSignal.timeout(5000) })).status;
   let fenced = false, stopped = false, configured = false, candidate, interrupted = false;
   const interrupt = () => { interrupted = true; };
   process.once("SIGTERM", interrupt); process.once("SIGINT", interrupt);
@@ -166,9 +210,7 @@ async function applyRelease(args) {
     assertArtifact: async () => verifyArtifact(),
     assertMaintenance: async () => {
       demand(fenced && fs.existsSync(flag) && stoppedProof(), "WRITERS_NOT_STOPPED");
-      const response = await fetch("https://114.215.185.184/infini/api/health", { redirect: "error", signal: AbortSignal.timeout(5000) });
-      await response.arrayBuffer();
-      demand(response.status === 503, "EXTERNAL_WRITES_NOT_FENCED");
+      await assertMaintenanceReady();
       return { externalWritesBlocked: true, writersQuiesced: true, emqxAuthRoutePreserved: true, tmyUnaffected: true };
     },
     assertOverlay: async () => ({ identitiesPreserved: fs.readFileSync(plan.overlay, "utf8") === encodeEnvironment(overlayValues), rootOwned: fs.statSync(plan.overlay).uid === 0 })
@@ -220,6 +262,7 @@ async function applyRelease(args) {
     durableWrite(flag, "Infini release maintenance\n", 0o644); fenced = true;
     durableWrite(nginxFile, maintenanceConfiguration(originalNginx, generation), 0o644);
     command("nginx", ["-t"]); command("systemctl", ["reload", "nginx"]);
+    await assertMaintenanceReady();
     checkpoint("stop-intent");
     stopped = true;
     command("systemctl", ["stop", ...units]);
@@ -271,8 +314,8 @@ async function applyRelease(args) {
     const publicTv = await readJson("https://114.215.185.184/infini/api/tv/daily-checksum", {"X-Infini-Client":"tv-android","X-Infini-Release":"untrusted-client-value"});
     demand(publicTv.status === 200, "PUBLIC_PROXY_GENERATION_FAILED");
     demand((await readJson("https://114.215.185.184/infini/api/user/list")).status === 403, "PUBLIC_ADMIN_GUARD_FAILED");
-    const tmy = await fetch("https://114.215.185.184/", { redirect: "manual", signal: AbortSignal.timeout(5000) });
-    demand(tmy.status === initialTmy, "SHARED_SITE_CHANGED"); await tmy.arrayBuffer();
+    const tmy = await readFreshHttps("https://114.215.185.184/");
+    demand(tmy.status === initialTmy, "SHARED_SITE_CHANGED");
     checkpoint("accepted");
     console.log(JSON.stringify({ released: true, commit: approved.commit, apiPid: api.pid, mqttPid: mqtt.pid, health, backupVerified: receipt.rehearsal.verified, databaseMigrated: false }));
   } catch (error) {

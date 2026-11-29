@@ -52,6 +52,10 @@ These findings led to `preserve-runtime-config`, `runtime-preflight`, `release-a
 2. Verify the archive with `release-artifact.mjs`, upload to a new `/var/tmp/infini-*.tgz`
    path, compare SHA-256 again, then extract only that validated archive into its new
    `/srv/infini-releases/RELEASE_ID` directory. Install frozen production dependencies.
+   Provision `/var/lib/infini/deploy-backups` as a root-owned, non-symlink directory
+   with mode 0700 before invoking the runner. This precondition is checked before
+   maintenance. Maintenance probes use fresh TLS connections and must observe 503
+   before writers stop; pooled connections may still reach pre-reload proxy workers.
 3. Run the hash-bound operator entry from that staged release:
    `node tools/migration/production-release.mjs --apply RELEASE_ID FULL_SHA /var/tmp/infini-runtime.tgz ARCHIVE_SHA256`.
    This initially supports only the observed old runtime `/srv/infini-platform`.

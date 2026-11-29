@@ -140,7 +140,10 @@ export function createProductionHost({ fixtureRoot, run, gates, executeLocally =
   }
   const guard = operation => async plan => {
     try { checkPlan(plan); return await operation(plan); }
-    catch (error) { fail(error.message?.startsWith("PRODUCTION_HOST_") ? error.message.slice(16) : "OPERATION_FAILED"); }
+    catch (error) {
+      const code = error.message?.startsWith("PRODUCTION_HOST_") ? error.message.slice(16) : error.message;
+      fail(/^[A-Z][A-Z0-9_]+$/.test(code || "") ? code : "OPERATION_FAILED");
+    }
   };
   return {
     prepare: guard(async plan => {
