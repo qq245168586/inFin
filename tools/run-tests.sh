@@ -69,6 +69,7 @@ run_step "websimulator-contracts" "$ROOT_DIR/apps/websimulator" pnpm run test:co
 
 run_step "mqtt-client" "$ROOT_DIR/apps/mqtt-client" pnpm test || overall=1
 run_step "migration-policy" "$ROOT_DIR/apps/server" node --test scripts/migration/test/import-policy.test.mjs || overall=1
+run_step "postgres-services-and-migration" "$ROOT_DIR" bash tools/migration/verify-postgres.sh || overall=1
 
 if [[ "$MODE" == "coverage" ]]; then
   run_vitest_step "server" "$ROOT_DIR/apps/server" test:coverage || overall=1

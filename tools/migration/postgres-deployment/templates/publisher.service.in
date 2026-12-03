@@ -1,0 +1,20 @@
+[Unit]
+Description=Infini sole MQTT publisher (manual authority reconciliation)
+After=network-online.target infini-owner@coach.service infini-owner@device.service
+
+[Service]
+Type=simple
+User=infini-publisher
+Group=infini-publisher
+WorkingDirectory=/opt/infini/current/apps/server
+EnvironmentFile=/etc/infini/owners/publisher.env
+ExecStart=/usr/bin/node dist/services/coach-control/publisher-main.js
+# A DB advisory lock is not Broker fencing. Never restart/fail over automatically.
+Restart=no
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077

@@ -1,11 +1,15 @@
 # REQ-20261129-backend-microservices-mysql: 后端微服务与 MySQL 迁移
 
+> 2026-12-03：用户将数据库改为 PostgreSQL。本文 MySQL 技术选型已被
+> [PostgreSQL 需求](REQ-20261203-backend-postgresql.md) 替代；业务边界和完整 E2E 完成目标继续有效。
+> 下方历史 MySQL 测试不代表 PostgreSQL 已验证或上线。
+
 ## Status
 
 - Status: In Progress
 - Owner: 待评审后确定
 - Created: 2026-11-29
-- Updated: 2026-11-29
+- Updated: 2026-12-03
 - 当前阶段：公开单仓已集成请求契约、离线迁移演练、APK 只读影子与安全修复；目标微服务和完整业务 MySQL 未落地，未生产切库。本文档集成本身不执行部署或迁移。
 - 架构与图：[后端微服务设计](../architecture/backend-microservices-mysql.md)
 - 数据安全与实施：[MySQL 迁移及回滚](../architecture/backend-mysql-migration.md)
@@ -14,6 +18,25 @@
 - CI 与制品：[GitHub Actions](../../tools/migration/github-actions.md)；发布边界：[仅 JSON 兼容交付](../../tools/migration/backend-delivery.md)。
 
 ## Requirement Summary
+
+### Completion Contract (2026-12-03)
+
+用户再次明确：目标是完整 MySQL 微服务，不是 Flutter APK，也不是 JSON 兼容包。
+本任务只有在业务 MySQL 读写、独立服务、事务消息、迁移恢复和最终制品 End-to-End
+全部验收后才能结束；离线导入、单元测试、112 路径命中均不能替代最终验收。
+保留现有公开 API、Cookie、旧 APP 和 MQTT 协议，当前实现不得修改生产权威数据源。
+
+实施顺序和退出条件：
+
+1. 异步存储/服务边界、MySQL 事务基础、课程包真实关系存储和 outbox；先测试再实现。
+2. 身份、课程/排课、场馆控制、设备、资源各域 repository 接入，消除运行路径 JSON 写入。
+3. 独立服务启动和兼容网关，最小权限 schema；控制消息仅由提交后的唯一发布通路发送。
+4. 实际制品启动的隔离 E2E：各端登录/续期、CRUD、切包、复制排课、设备绑定、
+   预览/开始/终止、媒体下载、诊断；增加依赖失败、并发、重启读回和回滚验证。
+5. 真实快照迁移逐字段/资源校验、最终提交 CI、制品哈希及运行说明，之后交用户测试。
+
+当前新增基础模块未接入所有业务时仍标 In Progress，不以这些模块存在宣布微服务完成。
+2026-11-29 JSON 发布的配置/恢复门禁已关闭，见兼容发布报告；它没有关闭上述 MySQL 门禁。
 
 将当前后端按课程、教练控制、管理、TV/APP 接入、设备管理等业务职责拆为可独立部署的服务。业务主数据迁移到 MySQL，明确场馆、课程包、账号、设备、动作、课程和排课的关系。完整迁移现有数据，保持已经发布的 Web、Android、Flutter TV、Coach iOS 客户端所依赖的 HTTP/MQTT 协议兼容，不要求用户为了本次后端迁移安装新包。
 

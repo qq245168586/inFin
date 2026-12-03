@@ -1,0 +1,38 @@
+# Replace ONLY the pre-existing API routing include in the existing TLS server.
+# No server/listen/root/certificate/static-app/MQTT/internal-media definitions here.
+# Preserve /mqtt on public 443 and the existing internal /_infini_media/ alias.
+location ^~ /internal/ { return 404; }
+location ^~ /infini/internal/ { return 404; }
+location /infini/api/ {
+  proxy_pass http://127.0.0.1:@@GATEWAY_PORT@@/api/;
+  proxy_http_version 1.1;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_connect_timeout 5s;
+  proxy_read_timeout 3600s;
+  proxy_send_timeout 300s;
+  proxy_buffering off;
+  client_max_body_size 4g;
+}
+location /api/ {
+  proxy_pass http://127.0.0.1:@@GATEWAY_PORT@@;
+  proxy_http_version 1.1;
+  proxy_set_header Host $host;
+  proxy_set_header X-Forwarded-Proto $scheme;
+  proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  proxy_set_header X-Real-IP $remote_addr;
+  proxy_connect_timeout 5s;
+  proxy_read_timeout 3600s;
+  proxy_send_timeout 300s;
+  proxy_buffering off;
+  client_max_body_size 4g;
+  # Nginx must process, not ignore, the upstream X-Accel-Redirect header.
+}
+location = /app/login { include /etc/nginx/snippets/infini-pg-legacy-api.conf; }
+location = /app/refresh { include /etc/nginx/snippets/infini-pg-legacy-api.conf; }
+location = /user/info { include /etc/nginx/snippets/infini-pg-legacy-api.conf; }
+location = /user/list { include /etc/nginx/snippets/infini-pg-legacy-api.conf; }
+location = /user/insert { include /etc/nginx/snippets/infini-pg-legacy-api.conf; }
+# The /apps/, /coach/, /course/, /admin/, download and simulator static roots stay unchanged.

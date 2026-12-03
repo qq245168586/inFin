@@ -1,0 +1,16 @@
+export { PostgresBrowserSessionAdapter } from './postgres-browser-session.js';
+export { PostgresConsoleAuthAdapter } from './postgres-console-auth.js';
+export { PostgresLegacySessionImporter } from './postgres-legacy-import.js';
+export { AesGcmProtectedFields } from './protected-fields.js';
+export type * from './ports.js';
+export type { LegacyPlatformSnapshot } from './postgres-legacy-import.js';
+export type { ProtectedFieldCodec, ProtectedEnvelope, FieldAddress } from './protected-fields.js';
+export { PostgresAccountRepository } from './postgres-accounts.js';
+export { PostgresVenueRepository, PostgresVenueProfileAdapter, PostgresPlatformLifecycleOutbox } from './postgres-venues.js';
+export { PlatformAccountError } from './account-ports.js';
+export type { PlatformActor, CoachVenueProfilePort, CoachVenuePackageProfile, CoursePackageCatalogPort, PlatformLifecyclePort } from './account-ports.js';
+export { createPlatformHttpHandler, createPlatformInternalHandler, createPlatformIdentityPort } from './http.js';
+export type { PlatformHttpDependencies, PlatformHttpHandler } from './http.js';
+export { createPlatformOwner } from './owner.js';
+export { PLATFORM_DEPENDENCY_RPC } from './dependency-rpc.js';
+export { PostgresPlatformLifecycleDispatcher, PlatformLifecyclePending, PLATFORM_LIFECYCLE_RPC } from './lifecycle.js';

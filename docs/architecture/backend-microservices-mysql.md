@@ -1,5 +1,8 @@
 # 后端微服务设计与交互图
 
+> 2026-12-03 数据库选型改为 PostgreSQL；业务服务边界保留，数据库细节以
+> [当前迁移设计](backend-postgresql-migration.md) 为准。下文 MySQL 证据为历史记录。
+
 > 2026-11-29 · In Progress · 目标架构仍待实施，当前已集成契约、离线导入和 APK 目录只读影子模块，未完成业务 MySQL 写库或生产切换。入口：[需求与影响范围](../requirements/REQ-20261129-backend-microservices-mysql.md)；配套：[数据模型、迁移与回滚](backend-mysql-migration.md)、[阶段验收记录](backend-migration-acceptance-20261129.md)。
 
 ## 当前实现与目标边界

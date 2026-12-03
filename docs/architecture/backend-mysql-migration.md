@@ -1,5 +1,8 @@
 # MySQL 关系模型、迁移与验收
 
+> Superseded database choice (2026-12-03): use [PostgreSQL migration](backend-postgresql-migration.md).
+> MySQL results below remain historical, not PostgreSQL acceptance.
+
 > 2026-11-29 · In Progress · 逻辑模型与生产切换仍是设计；离线审计、隔离导入/读回及 APK 目录影子模块已集成。不是可执行的生产迁移方案。关联：[需求](../requirements/REQ-20261129-backend-microservices-mysql.md)、[服务架构与交互图](backend-microservices-mysql.md)、[阶段验收与未决门禁](backend-migration-acceptance-20261129.md)。
 
 ## 当前离线实现范围

@@ -1,0 +1,22 @@
+[Unit]
+Description=Infini compatibility API gateway
+After=network-online.target
+
+[Service]
+Type=simple
+User=infini-gateway
+Group=infini-gateway
+WorkingDirectory=/opt/infini/current/apps/server
+EnvironmentFile=/etc/infini/owners/gateway.env
+ExecStart=/usr/bin/node dist/services/compat-gateway/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

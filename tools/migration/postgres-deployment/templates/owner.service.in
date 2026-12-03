@@ -1,0 +1,25 @@
+[Unit]
+Description=Infini PostgreSQL owner %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=infini-%i
+Group=infini-%i
+WorkingDirectory=/opt/infini/current/apps/server
+EnvironmentFile=/etc/infini/owners/%i.env
+ExecStart=/usr/bin/node dist/services/service-runtime/main.js
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/infini/%i
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

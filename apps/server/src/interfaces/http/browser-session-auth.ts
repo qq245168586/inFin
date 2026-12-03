@@ -1,8 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import {
-  isBrowserClient, loginBrowserSession, logoutBrowserSession, resolveBrowserSession,
-  type BrowserClient
-} from "../../data/json-store/browser-session-store.js";
+  isBrowserClient, type BrowserClient, type BrowserSessionPort
+} from "../../domain/browser-session.js";
 import { readJsonBody, sendJson } from "../../utils/http.js";
 
 export function cookieName(client: BrowserClient) { return `infini-session-${client}`; }
@@ -44,7 +43,7 @@ const androidTvRequests = new Set([
 ]);
 
 /** All browser authentication runs before route handlers or writes; legacy/TV Bearer is untouched. */
-export async function handleBrowserAuthentication(request: IncomingMessage, response: ServerResponse, url: URL): Promise<boolean> {
+export async function handleBrowserAuthentication(request: IncomingMessage, response: ServerResponse, url: URL, sessionPort?: BrowserSessionPort): Promise<boolean> {
   const route = url.pathname.match(/^\/api\/browser-auth\/([^/]+)\/(login|refresh|logout)$/);
   const selected = request.headers["x-infini-client"] ||
     (url.pathname === "/api/ops/mqtt/stream" && request.method === "GET" ? url.searchParams.get("browserClient") : "");
@@ -58,10 +57,14 @@ export async function handleBrowserAuthentication(request: IncomingMessage, resp
   if (!sameOriginBrowserRequest(request)) {
     fail(response, 403, "CSRF_REJECTED", "Cross-origin session request rejected."); return true;
   }
+  // Keep the compatibility default lazy: an injected remote/SQL port never loads JSON storage.
+  const sessions = sessionPort ?? await import("../../data/json-store/browser-session-store.js").then(store => ({
+    login: store.loginBrowserSession, resolve: store.resolveBrowserSession, logout: store.logoutBrowserSession
+  }));
   const token = browserCookie(request, client);
   if (route?.[2] === "login") {
     const body = await readJsonBody(request);
-    const result = loginBrowserSession(client, body?.username, body?.password, token);
+    const result = await sessions.login(client, body?.username, body?.password, token);
     if (!result || "denied" in result) {
       fail(response, 403, result ? "FORBIDDEN" : "INVALID_CREDENTIALS", result ? "当前账号不能登录这个端口。" : "用户名或密码错误。"); return true;
     }
@@ -69,18 +72,18 @@ export async function handleBrowserAuthentication(request: IncomingMessage, resp
     sendJson(response, 200, { data: result.data }); return true;
   }
   // Check public identity before refresh/logout as well, so a stale tab cannot revoke a new login.
-  const resolved = resolveBrowserSession(client, token, false);
+  const resolved = await sessions.resolve(client, token, false);
   const expected = String(request.headers["x-infini-session"] || "");
-  const identity = "data" in resolved ? resolved : resolveBrowserSession(client, token, false, true);
+  const identity = "data" in resolved ? resolved : await sessions.resolve(client, token, false, true);
   if (expected && "data" in identity && expected !== identity.data.access_token) {
     fail(response, 409, "SESSION_CHANGED", "Session changed; reload before retrying."); return true;
   }
   if (route?.[2] === "logout") {
-    logoutBrowserSession(client, token);
+    await sessions.logout(client, token);
     // Revocation is sufficient. A delayed deletion header could erase a newer login's cookie.
     sendJson(response, 200, { ok: true }); return true;
   }
-  const result = route?.[2] === "refresh" ? resolveBrowserSession(client, token, true) : resolved;
+  const result = route?.[2] === "refresh" ? await sessions.resolve(client, token, true) : resolved;
   if ("error" in result) {
     fail(response, 401, result.error, "登录已失效，请重新登录。"); return true;
   }

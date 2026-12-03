@@ -8,6 +8,7 @@
 
 | ID | Title | Status | Apps | Owner Notes |
 | --- | --- | --- | --- | --- |
+| [REQ-20261203-backend-postgresql](REQ-20261203-backend-postgresql.md) | PostgreSQL 完整微服务迁移 | In Progress | `server`, MQTT, gateway, migration, CI | 替代 MySQL 选型；保留客户端协议，完成标准是真库与最终服务 E2E，未切换生产。 |
 | [REQ-20261129-release-compatibility-downloads](REQ-20261129-release-compatibility-downloads.md) | 全端接口兼容验收与模拟器下载 | Released / Awaiting UAT | `server`, `websimulator`, release tooling | 后端 `97df2ff` 与网页模拟器已发布；保留 JSON 和旧客户端认证，备份恢复与在线验收通过；不等于 MySQL 切库。 |
 | [REQ-20261129-backend-microservices-mysql](REQ-20261129-backend-microservices-mysql.md) | 后端微服务与 MySQL 迁移 | In Progress / 离线阶段 | `server`, `mqtt-client`, `shared`, 各客户端契约, CI | Server 263/263、MQTT 21/21、MySQL 1/1、影子 4/4、policy 3/3、发布阻断 2/2 通过；112 路径 hit 非完整业务覆盖。root coverage 9/9 通过；四项发布门禁未满足，业务 MySQL/切库未完成，见[阶段验收](../architecture/backend-migration-acceptance-20261129.md)。 |
 | [REQ-20261119-tv-flutter-application-integration](REQ-20261119-tv-flutter-application-integration.md) | Flutter TV 应用集成 | In Progress | `infini-tv-flutter` | 独立应用，不替换原生 TV；20/20 检查通过，本轮真机 not-run。 |

@@ -4,13 +4,8 @@ import {
   cleanupExpiredSessions, ACCESS_TOKEN_TTL_SECONDS, REFRESH_TOKEN_TTL_SECONDS
 } from "./core.js";
 
-export const BROWSER_CLIENTS = ["course-web", "admin-web", "coach-web", "ops-web"] as const;
-export type BrowserClient = typeof BROWSER_CLIENTS[number];
-
-/** Client identity is separate from the legacy account permission family. */
-export function isBrowserClient(value: unknown): value is BrowserClient {
-  return BROWSER_CLIENTS.includes(value as BrowserClient);
-}
+import type { BrowserClient } from "../../domain/browser-session.js";
+export { BROWSER_CLIENTS, isBrowserClient, type BrowserClient } from "../../domain/browser-session.js";
 
 function digest(value: string) {
   return createHash("sha256").update(value).digest("hex");

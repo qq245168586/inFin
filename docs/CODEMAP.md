@@ -8,7 +8,50 @@
 
 ## Backend Migration Status
 
-[后端迁移需求](requirements/REQ-20261129-backend-microservices-mysql.md) 当前处于契约与离线演练阶段（P0/P1 部分实现），不是全业务 MySQL 已上线。下方 System Topology 保留现有 JSON/API/MQTT 业务边界；[七服务目标设计](architecture/backend-microservices-mysql.md) 及其独立 schema、事务 outbox、唯一发布者属于尚待实施的目标，不是新增生产进程清单。
+**当前目标已于 2026-12-03 改为 PostgreSQL**，见[当前需求](requirements/REQ-20261203-backend-postgresql.md)。
+下文 MySQL 是历史方案/演练，不是当前最终技术选型；数据库无关的异步鉴权、网关、outbox 策略继续复用。
+
+PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
+`services/platform-auth/`（SQL 会话与导入）、`services/course-catalog/`（课程包关系与权限端口）、
+`services/outbox/`（消息策略/SQL 适配）、`services/compat-gateway/`（独立流式网关）。
+新增业务域见下表；这些模块尚未替换全部生产业务。`tools/migration/verify-postgres.sh` 是服务回归真库门禁，
+根测试流程与 `.github/workflows/postgres.yml` 调用；要求显式隔离数据库配置，拒绝跳过测试。
+`tools/migration/candidate-e2e.mjs` 是编译后 JSON 基线验证，不代表 PostgreSQL 全服务 E2E。
+
+| PostgreSQL 开发模块 | 责任与运行边界 |
+| --- | --- |
+| `services/service-runtime/` | 独立 owner 进程、显式配置、限时内部 RPC、统一异步身份端口；不自动 DDL/导入。内部路径不出公网网关。 |
+| `services/platform-auth/` | 账号、场馆、浏览器/旧 Bearer 会话、加密凭据保全；账号变更撤销会话。`lifecycle.ts` 将场馆变更投递给 coach/device，按场馆版本排序、持久化重试与确认。 |
+| `services/course-catalog/`、`course-content/`、`course-schedules/` | 同一个课程域事务：包/动作/类型/课程/模板/排课，周复制与历史引用。跨域绑定引用使用持久化 reservation，不依赖远端 GET 后直接删除。 |
+| `services/coach-control/`、`outbox/` | 场馆启用包、current session、时间转换和通知意图同事务；真实 Broker 单发布者与跨域释放仍须整体验收。 |
+| `services/device-registry/` | 物理屏位、配对凭据、心跳、绑定历史和设备任务；不可用日志上传鉴权要求替代旧 TV 只读查询协议。 |
+| `services/asset-registry/` | 资源/安装包元数据关系表，文件上传/Range/缩略图/诊断日志仍保存到文件系统；媒体二进制不进 SQL。 |
+| `services/tv-api/` | 无数据库只读聚合，引用范围内课程和资源，保留旧哈希字段顺序；切包与依赖故障不得伪装为空成功。 |
+| `services/ops-api/` | 运维日志查询、SSE 和跨服务概览，不拥有其他域写权限。 |
+
+`tools/migration/postgres-business-e2e.mjs` 已验证编译后 PostgreSQL fixture HTTP 组合，
+报告明确 `finalAcceptance:false`；它不能代替全部 owner 独立进程、实际迁移、MQTT 和旧端协议验收。
+
+| 验收/运维入口 | 范围 |
+| --- | --- |
+| `tools/migration/postgres-services-e2e.mjs` | fresh build 后七个 owner、网关、独立发布者、真实认证 Broker 和五个 PG 数据库；原生报告列出未覆盖项，不能代替生产源数据验收。 |
+| `tools/migration/postgres-import.mjs` | 14 集合逐字段导入/读回、保留原 ID 与顺序、历史引用证据及加密字段；仅空目标，显式执行 DDL/绑定引用回填。 |
+| `tools/migration/postgres-acceptance.mjs` | 五独立库/角色交付、资源清单、真实 dump/restore、恢复后的新增写入验证；私有产物不得提交 Git。 |
+| `tools/migration/postgres-history-policy.mjs` | 对历史播放异常进行明确分类；只有精确审批且满足终止时间/非 current 等条件的记录才能原样归档，活动或矛盾状态仍阻断。 |
+| `tools/migration/postgres-server-rehearsal.mjs` | 服务器本地单 inode 快照、备份证据和待审核清单；在线采集不代表正式停写切点，不自动批准异常。 |
+| `tools/migration/postgres-resource-audit.mjs`、`postgres-prepare-resources.mjs` | 精确资源身份、文件校验和、隔离本地复制与限定 OSS 来源下载；原 URL/storage 不变，真实数据和报告只留服务器私有目录。 |
+| `tools/migration/postgres-deployment/` | 版本/报告/DDL 清单门禁、systemd/Nginx 模板及审查命令计划；不是自动生产执行器。 |
+| `tools/migration/postgres-deployment/provision-rehearsal.sh` | 服务器 PostgreSQL 17.9 隔离安装与验证实例；校验官方源码 SHA-256，私有 Socket、资源限额，不切换 API。 |
+| `tools/migration/host-preflight.mjs` | 实测主机资源、端口、只读 PG 和 FFmpeg 能力；显式身份探测，不改系统权限或服务。能力通过不等于运行负载或生产切换通过。 |
+| `apps/server/tests/compat-gateway-nginx.test.ts` | 真实 Nginx 的 X-Accel、全文件/HEAD/Range 传输，以及内部文件路径禁止公网直接访问。 |
+
+2026-12-03 开始继续完整业务迁移。`src/domain/browser-session.ts` 定义异步会话端口和
+统一 client 常量；HTTP 鉴权等待持久化结果，注入新端口时不加载 JSON 会话实现。
+默认兼容路径仍使用 JSON，新增端口不是已经切换数据库的证明。
+`tests/browser-auth-port.test.ts` 覆盖等待登录/注销提交、依赖失败不清 Cookie/不冒充 401。
+最终完成条件见需求中的 Completion Contract，最终 E2E 必须启动编译后制品。
+
+[历史后端迁移需求](requirements/REQ-20261129-backend-microservices-mysql.md) 的 MySQL 验证只完成契约与离线演练，没有全业务 MySQL 上线。下方 System Topology 保留现网 JSON/API/MQTT 边界；上述 PostgreSQL 新实现须完成验收再切换，不是已上线进程清单。
 
 | 当前模块 | 职责与限制 |
 | --- | --- |
