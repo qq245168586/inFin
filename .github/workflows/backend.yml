@@ -1,4 +1,4 @@
-name: Backend contracts and MySQL rehearsal
+name: Backend contracts and PostgreSQL verification
 
 "on":
   pull_request:
@@ -33,22 +33,32 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     services:
-      mysql:
-        image: mysql:8.0
+      postgres:
+        image: postgres:17.9
         env:
           # Disposable CI database only. Never use this password in production.
-          MYSQL_ROOT_PASSWORD: ephemeral-ci-only
-          MYSQL_ROOT_HOST: '%'
+          POSTGRES_PASSWORD: disposable-ci-only
         ports:
-          - 3306/tcp
+          - 5432/tcp
         options: >-
-          --health-cmd="mysqladmin ping --silent"
+          --health-cmd="pg_isready -U postgres"
           --health-interval=5s --health-timeout=5s --health-retries=30
     env:
       CI: 'true'
-      INFINI_MYSQL_HOST: 127.0.0.1
-      INFINI_MYSQL_USER: root
-      INFINI_MYSQL_PASSWORD: ephemeral-ci-only
+      INFINI_POSTGRES_HOST: 127.0.0.1
+      INFINI_POSTGRES_USER: postgres
+      INFINI_POSTGRES_PASSWORD: disposable-ci-only
+      INFINI_POSTGRES_DATABASE: postgres
+      INFINI_POSTGRES_TEST_ALLOW_CREATE: '1'
+      INFINI_POSTGRES_REPORT_DIR: ${{ runner.temp }}/infini-backend-reports/postgres
+      INFINI_PG_DUMP_PATH: /usr/lib/postgresql/17/bin/pg_dump
+      INFINI_PG_RESTORE_PATH: /usr/lib/postgresql/17/bin/pg_restore
+      INFINI_MOSQUITTO_BIN: /usr/sbin/mosquitto
+      INFINI_TEST_MOSQUITTO_BIN: /usr/sbin/mosquitto
+      INFINI_MOSQUITTO_PASSWD_BIN: /usr/bin/mosquitto_passwd
+      INFINI_TEST_MOSQUITTO_PASSWD_BIN: /usr/bin/mosquitto_passwd
+      INFINI_TEST_FFMPEG: /usr/bin/ffmpeg
+      INFINI_TEST_NGINX: /usr/sbin/nginx
     outputs:
       verified_sha: ${{ steps.package.outputs.verified_sha }}
       archive_sha256: ${{ steps.package.outputs.archive_sha256 }}
@@ -95,13 +105,30 @@ jobs:
           for path in apps/server/package.json apps/server/pnpm-lock.yaml \
             apps/mqtt-client/package.json apps/mqtt-client/pnpm-lock.yaml \
             packages/shared/package.json apps/websimulator/src \
-            tools/migration/verify-backend.sh tools/migration/workbench-deploy-server.sh; do
+            tools/migration/verify-backend.sh tools/migration/verify-postgres.sh \
+            tools/migration/workbench-deploy-server.sh; do
             test -e "$path"
           done
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22'
+
+      - name: Real media, broker and matching PostgreSQL backup tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y curl ca-certificates gpg ffmpeg mosquitto mosquitto-clients nginx
+          sudo systemctl stop mosquitto nginx
+          sudo install -d /usr/share/postgresql-common/pgdg
+          curl --fail --silent --show-error --output "$RUNNER_TEMP/pgdg.asc" https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          fingerprint="$(gpg --show-keys --with-colons "$RUNNER_TEMP/pgdg.asc" | awk -F: '$1 == "fpr" {print $10; exit}')"
+          test "$fingerprint" = B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
+          sudo install -m 0644 "$RUNNER_TEMP/pgdg.asc" /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc
+          printf '%s\n' 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main' | sudo tee /etc/apt/sources.list.d/infini-pgdg.list > /dev/null
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-17
+          /usr/lib/postgresql/17/bin/pg_dump --version
 
       - name: Install pinned package manager and locked dependencies
         id: install
@@ -112,10 +139,10 @@ jobs:
           pnpm --dir apps/mqtt-client install --frozen-lockfile 2>&1 | tee -a "$RUNNER_TEMP/infini-backend-reports/install.log"
           pnpm --dir apps/websimulator install --frozen-lockfile 2>&1 | tee -a "$RUNNER_TEMP/infini-backend-reports/install.log"
 
-      - name: Verify contracts, build, MQTT and isolated MySQL rehearsal
+      - name: Verify contracts, build, MQTT and strict PostgreSQL gate
         id: tests
         env:
-          INFINI_MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
         run: |
           bash tools/migration/verify-backend.sh 2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/verify.log"
           pnpm --dir apps/websimulator test 2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/simulator.log"
@@ -124,7 +151,7 @@ jobs:
       - name: Build JSON-compatible package without contacting production
         id: package
         env:
-          INFINI_MYSQL_PORT: ${{ job.services.mysql.ports[3306] }}
+          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
         if: >-
           github.repository == 'qq245168586/inFin' &&
           github.ref == 'refs/heads/main' &&
@@ -181,7 +208,7 @@ jobs:
             printf '| Runtime artifact upload | %s |\n\n' "$ARTIFACT_RESULT"
             printf 'See verify.log for test counts, failed assertions and replay statistics; package.log contains the clean rebuild rerun.\n\n'
             printf 'A 112/112 method/path hit count is request-path reachability, NOT complete business, authorization, transaction or edge-case coverage.\n\n'
-            printf 'Skipped or interrupted stages are not passes. MySQL checks are isolated rehearsals, not a production cutover.\n'
+            printf 'Skipped or interrupted stages are not passes. PostgreSQL checks are isolated tests, not a production cutover or PG release approval. The packaged runtime remains JSON-compatible.\n'
           } | tee "$RUNNER_TEMP/infini-backend-reports/summary.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload diagnostics even when verification fails
@@ -225,6 +252,6 @@ jobs:
             printf 'Commit: `%s`\n\nArchive SHA-256: `%s`\n\n' "$VERIFIED_SHA" "$ARCHIVE_SHA256"
             printf 'Artifact: %s\n\n' "$ARTIFACT_URL"
             printf 'No deployment ran. Follow tools/migration/backend-delivery.md before Workbench.\n'
-            printf 'MySQL was exercised in isolation only; production remains JSON.\n'
+            printf 'PostgreSQL was exercised in isolation only; this approval is for the JSON-compatible package, not a PG release.\n'
             printf '112/112 method/path hits, if reported, do not establish complete business coverage.\n'
           } >> "$GITHUB_STEP_SUMMARY"

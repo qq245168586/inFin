@@ -7,10 +7,14 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import { buildArtifact, verifyArtifact, SOURCE_INPUTS } from "./release-artifact.mjs";
+import * as artifact from "./release-artifact.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const digest = file => createHash("sha256").update(fs.readFileSync(file)).digest("hex");
 const runtimeHelpers = ["runtime-preflight.mjs", "preserve-runtime-config.mjs", "release-recovery.mjs", "production-host.mjs", "production-release.mjs"]
+  .map(name => "tools/migration/" + name);
+const verificationHelpers = ["verify-postgres.sh", "backend-ci.test.mjs", "postgres-services-e2e.test.mjs",
+  "postgres-acceptance.test.mjs", "postgres-business-e2e.test.mjs", "host-preflight.test.mjs"]
   .map(name => "tools/migration/" + name);
 
 function command(program, args, options = {}) {
@@ -39,10 +43,12 @@ function fixture(t, gateSuffix = "") {
   put("tools/migration/apply-json-release.sh", "#!/bin/sh\necho must-not-apply >&2\nexit 91\n", 0o755);
   put("tools/migration/check-idle.mjs", "// committed fixture idle gate\n");
   for (const name of runtimeHelpers) put(name, "// committed runtime helper: " + name + "\n");
+  for (const name of verificationHelpers) put(name, "# committed verification fixture\n");
   put("apps/mqtt-client/src/server.js", "// committed fixture MQTT runtime\n");
   put("tools/migration/verify-backend.sh", `#!/bin/sh
 set -eu
 root="$(cd "$(dirname "$0")/../.." && pwd)"
+FIXTURE_LOG=${JSON.stringify(path.join(root, "commands.log"))}
 test -f "$root/apps/server/src/fixture.txt"
 test ! -e "$root/apps/server/storage"
 test ! -e "$root/apps/server/dist/stale.js"
@@ -60,6 +66,7 @@ ${gateSuffix}
   const commit = git("rev-parse", "HEAD");
   fs.writeFileSync(path.join(bin, "pnpm"), `#!/bin/sh
 set -eu
+FIXTURE_LOG=${JSON.stringify(path.join(root, "commands.log"))}
 if [ "$1" = --version ]; then printf '10.11.0\\n'; exit 0; fi
 printf 'install %s\\n' "$*" >> "$FIXTURE_LOG"
 `, {mode:0o755});
@@ -113,6 +120,7 @@ test("final full commit builds from clean allowlist, reruns the gate, and binds 
   f.build();
   const result = f.verify();
   assert.equal(result.provenance.commit, f.commit);
+  assert.equal(result.provenance.kind, "infini-json-runtime");
   assert.equal(result.provenance.archiveSha256, digest(f.archive));
   assert.equal(result.provenance.applyScriptSha256, digest(path.join(f.repo, "tools/migration/apply-json-release.sh")));
   for (const name of runtimeHelpers) {
@@ -130,6 +138,54 @@ test("final full commit builds from clean allowlist, reruns the gate, and binds 
   assert.ok(operations.slice(0,2).every(line => line.includes("install --frozen-lockfile")));
   assert.equal(operations[2], "gate");
 });
+
+test("clean build forwards only explicit PG/test tools, preserves empty password, and forces CI", () => {
+  assert.equal(typeof artifact.cleanBuildEnv, "function");
+  const allowed = { PATH:"/trusted/bin", HOME:"/test/home", TMPDIR:"/test/tmp", LANG:"C", LC_ALL:"C", TZ:"UTC", PNPM_HOME:"/pnpm",
+    INFINI_POSTGRES_HOST:"/test/socket", INFINI_POSTGRES_PORT:"55437", INFINI_POSTGRES_USER:"postgres",
+    INFINI_POSTGRES_PASSWORD:"", INFINI_POSTGRES_DATABASE:"postgres", INFINI_POSTGRES_TEST_ALLOW_CREATE:"1",
+    INFINI_POSTGRES_REPORT_DIR:"/test/report", INFINI_PG_DUMP_PATH:"/tools/pg_dump", INFINI_PG_RESTORE_PATH:"/tools/pg_restore",
+    INFINI_MOSQUITTO_BIN:"/tools/mosquitto", INFINI_TEST_MOSQUITTO_BIN:"/tools/mosquitto",
+    INFINI_MOSQUITTO_PASSWD_BIN:"/tools/mosquitto_passwd", INFINI_TEST_MOSQUITTO_PASSWD_BIN:"/tools/mosquitto_passwd",
+    INFINI_TEST_FFMPEG:"/tools/ffmpeg", INFINI_TEST_NGINX:"/tools/nginx" };
+  const denied = Object.fromEntries(["NODE_OPTIONS", "NODE_PATH", "LD_PRELOAD", "DYLD_INSERT_LIBRARIES", "PGPASSWORD", "PGHOST", "PGSERVICE",
+    "INFINI_MYSQL_PASSWORD", "INFINI_DATA_ROOT", "INFINI_DB_PASSWORD", "MQTT_PASSWORD", "INFINI_INTERNAL_SERVICE_TOKEN",
+    "INFINI_POSTGRES_UNREVIEWED", "INFINI_MIGRATION_TEST_BUNDLE", "INFINI_PRESERVATION_KEY_HEX", "HTTPS_PROXY", "FIXTURE_LOG"].map(key => [key, "must-not-leak"]));
+  const input = Object.freeze({ ...allowed, ...denied, CI:"false" });
+  assert.deepEqual(artifact.cleanBuildEnv(input), { ...allowed, CI:"true" });
+  assert.equal(input.CI, "false");
+  assert.deepEqual(artifact.cleanBuildEnv({}), { CI:"true" });
+});
+
+test("clean artifact gate receives PG and tool values, but no caller secrets or bundle override", t => {
+  const f = fixture(t, `test "$INFINI_POSTGRES_HOST" = /test/socket
+test "\${INFINI_POSTGRES_PASSWORD+x}" = x
+test -z "$INFINI_POSTGRES_PASSWORD"
+test "$INFINI_POSTGRES_TEST_ALLOW_CREATE" = 1
+test "$INFINI_PG_DUMP_PATH" = /tools/pg_dump
+test "$INFINI_TEST_MOSQUITTO_PASSWD_BIN" = /tools/mosquitto_passwd
+test "$INFINI_TEST_NGINX" = /tools/nginx
+test "$CI" = true
+test -z "\${MQTT_PASSWORD+x}\${INFINI_MIGRATION_TEST_BUNDLE+x}\${INFINI_MYSQL_HOST+x}"`);
+  Object.assign(f.env, { INFINI_POSTGRES_HOST:"/test/socket", INFINI_POSTGRES_PASSWORD:"", INFINI_POSTGRES_TEST_ALLOW_CREATE:"1",
+    INFINI_PG_DUMP_PATH:"/tools/pg_dump", INFINI_TEST_MOSQUITTO_PASSWD_BIN:"/tools/mosquitto_passwd", INFINI_TEST_NGINX:"/tools/nginx",
+    MQTT_PASSWORD:"NEVER_IN_ARTIFACT", INFINI_MIGRATION_TEST_BUNDLE:"/wrong/source", INFINI_MYSQL_HOST:"wrong-db" });
+  f.build();
+  const proof = f.verify().provenance;
+  assert.equal(proof.kind, "infini-json-runtime");
+  assert.doesNotMatch(JSON.stringify(proof), /NEVER_IN_ARTIFACT|\/test\/socket|\/wrong\/source/);
+});
+
+for (const helper of verificationHelpers) {
+  test(`requires committed verification helper ${helper} before dependency installation`, t => {
+    const f = fixture(t);
+    f.git("rm", helper);
+    f.git("-c", "user.name=Artifact Fixture", "-c", "user.email=fixture@example.invalid", "commit", "-qm", "Missing verification helper");
+    assert.throws(() => buildArtifact({ ...f, expectedCommit:f.git("rev-parse", "HEAD") }), /Missing committed verification input/);
+    assert.equal(fs.existsSync(f.env.FIXTURE_LOG), false);
+    assert.equal(fs.existsSync(f.archive), false);
+  });
+}
 
 for (const helper of runtimeHelpers) {
   test(`requires committed runtime helper ${helper} before installing or running the gate`, t => {

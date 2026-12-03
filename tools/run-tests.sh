@@ -61,6 +61,7 @@ overall=0
 
 run_step "production-transports" "$ROOT_DIR" bash tools/check-production-transports.sh || overall=1
 run_step "test-report" "$ROOT_DIR" node --test tools/test-report.test.mjs || overall=1
+run_step "backend-ci" "$ROOT_DIR" node --test tools/migration/backend-ci.test.mjs || overall=1
 run_step "release-gates" "$ROOT_DIR" node --test tools/migration/release-gate.test.mjs || overall=1
 run_step "release-safety" "$ROOT_DIR" node --test tools/migration/preserve-runtime-config.test.mjs tools/migration/runtime-preflight.test.mjs tools/migration/release-artifact.test.mjs tools/migration/release-recovery.test.mjs || overall=1
 run_step "release-host" "$ROOT_DIR" node --test tools/migration/production-host.test.mjs tools/migration/production-release.test.mjs || overall=1

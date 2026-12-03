@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { isDeepStrictEqual } from "node:util";
 
 export const SOURCE_INPUTS = [
+  ".github/workflows/backend.yml",
   "apps/server/package.json", "apps/server/pnpm-lock.yaml", "apps/server/pnpm-workspace.yaml",
   "apps/server/tsconfig.json", "apps/server/vitest.config.mjs", "apps/server/vitest.asset-rehearsal.config.mjs",
   "apps/server/scripts", "apps/server/src", "apps/server/tests", "apps/server/openapi.json",
@@ -25,6 +26,11 @@ const REQUIRED_RUNTIME_HELPERS = [
   "tools/migration/production-host.mjs",
   "tools/migration/production-release.mjs"
 ];
+const REQUIRED_VERIFICATION_INPUTS = [
+  GATE, BUILDER, APPLY, "tools/migration/verify-postgres.sh", "tools/migration/backend-ci.test.mjs",
+  "tools/migration/postgres-services-e2e.test.mjs", "tools/migration/postgres-acceptance.test.mjs",
+  "tools/migration/postgres-business-e2e.test.mjs", "tools/migration/host-preflight.test.mjs"
+];
 const RUNTIME_INPUTS = [
   "apps/server/package.json", "apps/server/pnpm-workspace.yaml", "apps/server/pnpm-lock.yaml", "apps/server/dist",
   "apps/mqtt-client/package.json", "apps/mqtt-client/pnpm-lock.yaml", "apps/mqtt-client/src",
@@ -37,6 +43,18 @@ const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 const matches = (name, roots) => roots.some(root => name === root || name.startsWith(root + "/"));
 const order = (a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0;
 function demand(condition, message) { if (!condition) throw new Error(message); }
+
+export function cleanBuildEnv(env) {
+  const result = {};
+  for (const key of ["PATH", "HOME", "TMPDIR", "TMP", "TEMP", "PNPM_HOME", "LANG", "LC_ALL", "TZ",
+    "INFINI_POSTGRES_HOST", "INFINI_POSTGRES_PORT", "INFINI_POSTGRES_USER", "INFINI_POSTGRES_PASSWORD",
+    "INFINI_POSTGRES_DATABASE", "INFINI_POSTGRES_TEST_ALLOW_CREATE", "INFINI_POSTGRES_REPORT_DIR",
+    "INFINI_PG_DUMP_PATH", "INFINI_PG_RESTORE_PATH", "INFINI_MOSQUITTO_BIN", "INFINI_TEST_MOSQUITTO_BIN",
+    "INFINI_MOSQUITTO_PASSWD_BIN", "INFINI_TEST_MOSQUITTO_PASSWD_BIN", "INFINI_TEST_FFMPEG", "INFINI_TEST_NGINX"]) {
+    if (typeof env[key] === "string") result[key] = env[key];
+  }
+  return {...result, CI:"true"};
+}
 
 function safePath(name) {
   demand(typeof name === "string" && name.length > 0 && !/[\\\x00-\x1f\x7f]/.test(name)
@@ -71,6 +89,9 @@ function committedSource(repo, commit) {
   for (const required of SOURCE_INPUTS) demand(entries.some(e => matches(e.path, [required])), "Missing committed input: " + required);
   for (const required of REQUIRED_RUNTIME_HELPERS) {
     demand(entries.some(entry => entry.path === required), "Missing committed runtime helper: " + required);
+  }
+  for (const required of REQUIRED_VERIFICATION_INPUTS) {
+    demand(entries.some(entry => entry.path === required), "Missing committed verification input: " + required);
   }
   demand(entries.length <= 50000, "Too many source files");
   const objects = git(repo, ["cat-file", "--batch"], entries.map(e => e.oid).join("\n") + "\n");
@@ -254,7 +275,7 @@ export function buildArtifact({repo, archive, expectedCommit, env = process.env}
       fs.mkdirSync(path.dirname(filename), {recursive:true});
       fs.writeFileSync(filename, entry.bytes, {mode:entry.mode, flag:"wx"});
     }
-    const buildEnv = {...env, CI:"true"};
+    const buildEnv = cleanBuildEnv(env);
     const pnpmVersion = run("pnpm", ["--version"], {env:buildEnv, encoding:"utf8"}).trim();
     demand(pnpmVersion === "10.11.0", "Use pnpm 10.11.0 for a verified artifact");
     for (const [program, ...args] of INSTALLS) run(program, args, {cwd:work, env:buildEnv, stdio:"inherit", timeout:20 * 60_000});
