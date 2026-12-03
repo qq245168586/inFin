@@ -8,6 +8,7 @@ import { isDeepStrictEqual } from "node:util";
 
 export const SOURCE_INPUTS = [
   ".github/workflows/backend.yml",
+  ".github/workflows/postgres.yml",
   "apps/server/package.json", "apps/server/pnpm-lock.yaml", "apps/server/pnpm-workspace.yaml",
   "apps/server/tsconfig.json", "apps/server/vitest.config.mjs", "apps/server/vitest.asset-rehearsal.config.mjs",
   "apps/server/scripts", "apps/server/src", "apps/server/tests", "apps/server/openapi.json",

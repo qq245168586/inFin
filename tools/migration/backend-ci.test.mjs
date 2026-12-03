@@ -65,7 +65,7 @@ test('active backend CI provisions PG and real tools for verification AND clean 
   assert.match(source, /image: postgres:17\.9/);
   assert.doesNotMatch(source, /mysql:8|INFINI_MYSQL|job\.services\.mysql/);
   for (const key of Object.keys(pg)) assert.match(source, new RegExp(`${key}:`));
-  assert.equal([...source.matchAll(/INFINI_POSTGRES_PORT: \$\{\{ job\.services\.postgres\.ports\[5432\] \}\}/g)].length, 2);
+  assert.equal([...source.matchAll(/INFINI_POSTGRES_PORT: \$\{\{ job\.services\.postgres\.ports\['5432'\] \}\}/g)].length, 2);
   for (const tool of ['postgresql-client-17', 'mosquitto-clients', 'ffmpeg', 'nginx']) assert.ok(source.includes(tool), tool);
   for (const variable of ['INFINI_PG_DUMP_PATH', 'INFINI_PG_RESTORE_PATH', 'INFINI_MOSQUITTO_BIN',
     'INFINI_TEST_MOSQUITTO_BIN', 'INFINI_MOSQUITTO_PASSWD_BIN', 'INFINI_TEST_MOSQUITTO_PASSWD_BIN', 'INFINI_TEST_FFMPEG', 'INFINI_TEST_NGINX']) assert.match(source, new RegExp(`${variable}:`));
@@ -76,3 +76,12 @@ test('active backend CI provisions PG and real tools for verification AND clean 
   assert.match(source, /No deployment ran/);
   assert.match(source, /inputs\.expected_sha == github\.sha/);
 });
+
+for (const workflow of ['backend', 'postgres']) {
+  test(`${workflow} report directory uses runner context only at step scope`, () => {
+    const source = fs.readFileSync(path.join(here, `../../.github/workflows/${workflow}.yml`), 'utf8');
+    assert.doesNotMatch(source, /^ {6}INFINI_POSTGRES_REPORT_DIR:.*runner\.temp/m);
+    const reports = [...source.matchAll(/^ {10}INFINI_POSTGRES_REPORT_DIR: \$\{\{ runner\.temp \}\}/gm)];
+    assert.equal(reports.length, workflow === 'backend' ? 2 : 1);
+  });
+}

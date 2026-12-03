@@ -50,7 +50,6 @@ jobs:
       INFINI_POSTGRES_PASSWORD: disposable-ci-only
       INFINI_POSTGRES_DATABASE: postgres
       INFINI_POSTGRES_TEST_ALLOW_CREATE: '1'
-      INFINI_POSTGRES_REPORT_DIR: ${{ runner.temp }}/infini-backend-reports/postgres
       INFINI_PG_DUMP_PATH: /usr/lib/postgresql/17/bin/pg_dump
       INFINI_PG_RESTORE_PATH: /usr/lib/postgresql/17/bin/pg_restore
       INFINI_MOSQUITTO_BIN: /usr/sbin/mosquitto
@@ -142,7 +141,8 @@ jobs:
       - name: Verify contracts, build, MQTT and strict PostgreSQL gate
         id: tests
         env:
-          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
+          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports['5432'] }}
+          INFINI_POSTGRES_REPORT_DIR: ${{ runner.temp }}/infini-backend-reports/postgres
         run: |
           bash tools/migration/verify-backend.sh 2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/verify.log"
           pnpm --dir apps/websimulator test 2>&1 | tee "$RUNNER_TEMP/infini-backend-reports/simulator.log"
@@ -151,7 +151,8 @@ jobs:
       - name: Build JSON-compatible package without contacting production
         id: package
         env:
-          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
+          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports['5432'] }}
+          INFINI_POSTGRES_REPORT_DIR: ${{ runner.temp }}/infini-backend-reports/postgres
         if: >-
           github.repository == 'qq245168586/inFin' &&
           github.ref == 'refs/heads/main' &&
@@ -200,6 +201,8 @@ jobs:
           mkdir -p "$RUNNER_TEMP/infini-backend-reports"
           {
             printf '## Backend verification summary\n\n'
+            # Markdown backticks are literal, not shell substitutions.
+            # shellcheck disable=SC2016
             printf 'Commit: `%s`; run: `%s`; attempt: `%s`\n\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
             printf '| Stage | Outcome |\n| --- | --- |\n'
             printf '| Dependency installation | %s |\n' "$INSTALL_RESULT"
@@ -249,6 +252,8 @@ jobs:
         run: |
           {
             printf '## Manual JSON release approval only\n\n'
+            # Markdown backticks are literal, not shell substitutions.
+            # shellcheck disable=SC2016
             printf 'Commit: `%s`\n\nArchive SHA-256: `%s`\n\n' "$VERIFIED_SHA" "$ARCHIVE_SHA256"
             printf 'Artifact: %s\n\n' "$ARTIFACT_URL"
             printf 'No deployment ran. Follow tools/migration/backend-delivery.md before Workbench.\n'

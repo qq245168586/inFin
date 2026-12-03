@@ -37,7 +37,6 @@ jobs:
       INFINI_MOSQUITTO_PASSWD_BIN: /usr/bin/mosquitto_passwd
       INFINI_TEST_FFMPEG: /usr/bin/ffmpeg
       INFINI_TEST_NGINX: /usr/sbin/nginx
-      INFINI_POSTGRES_REPORT_DIR: ${{ runner.temp }}/postgres-report
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -68,7 +67,8 @@ jobs:
           pnpm --dir apps/server install --frozen-lockfile
       - name: Real PostgreSQL gate (no skipped database suites)
         env:
-          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports[5432] }}
+          INFINI_POSTGRES_PORT: ${{ job.services.postgres.ports['5432'] }}
+          INFINI_POSTGRES_REPORT_DIR: ${{ runner.temp }}/postgres-report
         shell: bash
         run: |
           set -o pipefail
