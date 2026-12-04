@@ -141,7 +141,8 @@ async function setup() {
       device_venue_lifecycle_state,device_venue_lifecycle_receipts TO "${role}"`);
     await admin.query(`GRANT USAGE,SELECT ON ALL SEQUENCES IN SCHEMA public TO "${role}"`);
     const protection = new DeviceCredentialProtection(randomBytes(32));
-    let now = Date.UTC(2026, 11, 3, 10);
+    // Dispatch leases use the database clock; a calendar fixture eventually expires every new job.
+    let now = Number((await admin.query('SELECT floor(extract(epoch FROM clock_timestamp()) * 1000)::bigint AS now')).rows[0].now);
     const state = { session: null as DeviceSession | null, deny: false, failSession: false, failVenue: false, packagePlatform: 'tv' };
     const venues = [{ id: 'v1', name: 'Venue One', accountNamespace: 'venue-one', enabled: true },
       { id: 'v2', name: 'Venue Two', accountNamespace: 'venue-two', enabled: true }];

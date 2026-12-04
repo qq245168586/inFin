@@ -42,4 +42,9 @@ console.log(JSON.stringify({ scope: 'postgres-service-regressions', finalAccepta
   passed: report.numPassedTests, note: 'Full independent-service E2E and migration acceptance remain separate required gates.' }));
 JS
 cd "$root"
+if [[ -z "${INFINI_POSTGRES_PERSIST_TEST_ARTIFACT_ROOT:-}" ]]; then
+  # This test retains its synthetic database, so keep recovery material beyond report cleanup.
+  export INFINI_POSTGRES_PERSIST_TEST_ARTIFACT_ROOT
+  INFINI_POSTGRES_PERSIST_TEST_ARTIFACT_ROOT="$(mktemp -d "${TMPDIR:-/tmp}/infini-postgres-persist-test.XXXXXX")"
+fi
 node --test tools/migration/postgres-*.test.mjs tools/migration/postgres-deployment/*.test.mjs tools/migration/host-preflight.test.mjs

@@ -38,6 +38,12 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 | `tools/migration/postgres-import.mjs` | 14 集合逐字段导入/读回、保留原 ID 与顺序、历史引用证据及加密字段；仅空目标，显式执行 DDL/绑定引用回填。 |
 | `tools/migration/postgres-acceptance.mjs` | 五独立库/角色交付、资源清单、真实 dump/restore、恢复后的新增写入验证；私有产物不得提交 Git。 |
 | `tools/migration/postgres-history-policy.mjs` | 对历史播放异常进行明确分类；只有精确审批且满足终止时间/非 current 等条件的记录才能原样归档，活动或矛盾状态仍阻断。 |
+| `tools/migration/postgres-action-audit.mjs` | 服务器本地按课程包/名称分组，以视频 SHA-256 区分不同视频、同视频候选和未知项；保留全部 ID，只输出汇总。 |
+| `tools/migration/postgres-selection.mjs` | 导入前纯函数选择；支持明确排除已删除课程的历史排课/终止会话，保护今天、未来、current 和剩余依赖，绑定源/记录哈希，不修改源文件、不写数据库。 |
+| `tools/migration/postgres-selected-audit.mjs` | 在内存中组合依赖筛选、视频指纹核对及剩余导入异常审计；只保存私有回执、输出汇总，不落盘新的 JSON 数据源。 |
+| `tools/migration/postgres-approved-source.mjs` | 执行用户明确授权的历史排除与同名动作保留策略，输出内存数据和绑定源哈希的导入清单，其他完整性错误仍阻断。 |
+| `tools/migration/postgres-persist.mjs` | 将有效数据导入全新 PostgreSQL 五 schema 中转库，非管理员 owner、事务导入、引用回填、新连接读回，保留 SQL 库及私有恢复凭据；不自动切流或删库。 |
+| `tools/migration/postgres-import-server-run.mjs` | 服务器批量导入入口，读取显式配置，保存私有选择回执及加密 key，调用持久化导入执行器，仅输出统计。 |
 | `tools/migration/postgres-server-rehearsal.mjs` | 服务器本地单 inode 快照、备份证据和待审核清单；在线采集不代表正式停写切点，不自动批准异常。 |
 | `tools/migration/postgres-resource-audit.mjs`、`postgres-prepare-resources.mjs` | 精确资源身份、文件校验和、隔离本地复制与限定 OSS 来源下载；原 URL/storage 不变，真实数据和报告只留服务器私有目录。 |
 | `tools/migration/postgres-deployment/` | 版本/报告/DDL 清单门禁、systemd/Nginx 模板及审查命令计划；不是自动生产执行器。 |

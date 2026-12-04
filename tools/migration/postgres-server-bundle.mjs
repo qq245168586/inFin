@@ -89,7 +89,7 @@ export async function buildServerBundle(destination) {
   for (const name of dependencies) await vendor(name, require);
   for (const ddl of new Set(Object.values(DOMAIN_DDL).flat())) await copy(path.join(server, 'src/services', ddl), path.join('apps/server/src/services', ddl));
   await copy(path.join(server, 'scripts/migration/audit-snapshot.mjs'), 'apps/server/scripts/migration/audit-snapshot.mjs');
-  for (const name of ['postgres-runtime.mjs','postgres-import.mjs','postgres-history-policy.mjs','postgres-acceptance.mjs','postgres-source-audit.mjs','postgres-server.mjs','postgres-acceptance.md']) await copy(path.join(root, 'tools/migration', name), `tools/migration/${name}`);
+  for (const name of ['postgres-runtime.mjs','postgres-import.mjs','postgres-history-policy.mjs','postgres-acceptance.mjs','postgres-source-audit.mjs','postgres-server.mjs','postgres-acceptance.md','postgres-selection.mjs','postgres-action-audit.mjs','postgres-selected-audit.mjs','postgres-approved-source.mjs','postgres-persist.mjs','postgres-import-server-run.mjs']) await copy(path.join(root, 'tools/migration', name), `tools/migration/${name}`);
   await writeFile(path.join(destination, 'apps/server/package.json'), JSON.stringify({ private: true, type: 'module', dependencies: Object.fromEntries(versions) }, null, 2));
   await writeFile(path.join(destination, 'package.json'), JSON.stringify({ private: true, type: 'module' }));
   await writeFile(path.join(destination, 'apps/server/migration-runtime.json'), JSON.stringify({ schemaVersion: 1, compiledOnly: true }));
