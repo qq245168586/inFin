@@ -123,21 +123,22 @@ export function serializeEnvironment(env) {
     return `${key}="${value.replaceAll('\\', '\\\\').replaceAll('"', '\\"')}"`;
   }).join('\n') + '\n';
 }
-const quote = value => `"${value}"`;
+// Only word-parsed directives unquote values. Scalar path directives take the literal path.
+const unitWord = value => `"${value}"`;
 function unit(name, user, layout) {
   const { artifactRoot, configRoot, directories: d, live } = layout;
   const entry = name === 'gateway' ? 'compat-gateway/main.js' : name === 'publisher' ? 'coach-control/publisher-main.js' : 'service-runtime/main.js';
   const writes = name === 'asset' ? [d.media, d.package, d.diagnostics] : name === 'ops' ? [d.ops, d.diagnostics] : [];
   return `[Unit]\nDescription=Infini PG candidate ${name}\nAfter=network-online.target\n`
-    + (name === 'publisher' ? `ConditionPathExists=${quote(`${configRoot}/open-writes-authorized`)}\n` : '')
-    + `\n[Service]\nType=simple\nUser=${user}\nGroup=${user}\nWorkingDirectory=${quote(`${artifactRoot}/apps/server`)}\n`
+    + (name === 'publisher' ? `ConditionPathExists=${configRoot}/open-writes-authorized\n` : '')
+    + `\n[Service]\nType=simple\nUser=${user}\nGroup=${user}\nWorkingDirectory=${artifactRoot}/apps/server\n`
     + (DOMAINS.includes(name) || name === 'publisher' ? 'SupplementaryGroups=infini_pg_verify\n' : '')
-    + `EnvironmentFile=${quote(`${configRoot}/env/${name}.env`)}\n`
-    + `ExecStart=/usr/bin/node ${quote(`${artifactRoot}/apps/server/dist/services/${entry}`)}\n`
+    + `EnvironmentFile=${configRoot}/env/${name}.env\n`
+    + `ExecStart=/usr/bin/node ${unitWord(`${artifactRoot}/apps/server/dist/services/${entry}`)}\n`
     + `Restart=${name === 'publisher' ? 'no' : 'on-failure'}\nRestartSec=5\nTimeoutStopSec=30\nKillSignal=SIGTERM\n`
     + 'NoNewPrivileges=true\nPrivateTmp=true\nProtectSystem=strict\nProtectHome=true\nUMask=0077\n'
-    + `ReadOnlyPaths=${[artifactRoot, configRoot, d.backup, ...live].map(quote).join(' ')}\n`
-    + (writes.length ? `ReadWritePaths=${writes.map(quote).join(' ')}\n` : '');
+    + `ReadOnlyPaths=${[artifactRoot, configRoot, d.backup, ...live].map(unitWord).join(' ')}\n`
+    + (writes.length ? `ReadWritePaths=${writes.map(unitWord).join(' ')}\n` : '');
 }
 
 /** Only inspect paths and generate private configuration; no process, DB or network operations. */
@@ -229,17 +230,28 @@ export async function generateCandidateConfig(input) {
   const users = Object.fromEntries([...OWNERS, 'gateway', 'publisher'].map(k => [k,
     `infini-pg-${['asset', 'ops'].includes(k) ? 'data' : k}-${nonce.slice(0, 6)}`]));
   const systemd = Object.fromEntries(Object.keys(env).map(k => [`infini-candidate-${k}.service`, unit(k, users[k], layout)]));
-  const brokerAcl = `# Merge only after auditing existing listeners, auth plugins and wildcard grants.\n`
+  const brokerAcl = `# Mosquitto format (legacy filename for compatibility); NOT EMQX.\n`
+    + `# Review fragment only; never applied automatically. EMQX uses broker-emqx-acl.fragment.\n`
+    + `# Merge only after auditing existing listeners, auth plugins and wildcard grants.\n`
     + `user ${publisherCredential.username}\ntopic write infini/tv/control\ntopic write infini/tv/control/#\ntopic write infini/tv/session\ntopic write infini/tv/session/#\n\n`
     + `user ${opsCredential.username}\ntopic read infini/tv/control/#\ntopic read infini/tv/session/#\ntopic read infini/tv/pairing\n`;
+  const emqxTopics = JSON.stringify(['infini/tv/control', 'infini/tv/control/#', 'infini/tv/session', 'infini/tv/session/#']);
+  const brokerEmqxAcl = `%% EMQX 5.8.9 file authorization fragment; NOT a complete authorization configuration.\n`
+    + `%% Insert BOTH rules in this order BEFORE existing localhost or wildcard allow rules.\n`
+    + `%% Never applied automatically. Preserve existing subscribe, device telemetry and pairing rules.\n`
+    + `%% Audit earlier authorization sources, superuser bypasses and caches; revoke old publisher sessions.\n`
+    + `{allow,{username,"${publisherCredential.username}"},publish,${emqxTopics}}.\n`
+    + `{deny,all,publish,${emqxTopics}}.\n`;
   const files = { ...Object.fromEntries(Object.entries(env).map(([k, v]) => [`env/${k}.env`, serializeEnvironment(v)])),
-    ...Object.fromEntries(Object.entries(systemd).map(([k, v]) => [`systemd/${k}`, v])), 'broker-acl.fragment': brokerAcl };
-  return { schemaVersion: 1, phase: 'prepare', productionEligible: false, autoStart: false, env, systemd, users, files, brokerAcl, layout,
+    ...Object.fromEntries(Object.entries(systemd).map(([k, v]) => [`systemd/${k}`, v])),
+    'broker-acl.fragment': brokerAcl, 'broker-emqx-acl.fragment': brokerEmqxAcl };
+  return { schemaVersion: 1, phase: 'prepare', productionEligible: false, autoStart: false, env, systemd, users, files, brokerAcl, brokerEmqxAcl, layout,
     requiredActions: ['Provision the listed NEW non-login OS users; asset and ops share only the data OS identity, not SQL roles.',
       'Copy and verify resources into independent roots; never hardlink original files. Keep live roots read-only.',
       'Install env files root:root 0600; units refer to configRoot/env, not the staging output directory.',
       'Backup root needs five owner directories and a verified version=1 backups manifest; no backup evidence is invented.',
       'Audit Broker auth/ACL and revoke old publishers and sessions. No Nginx or Broker auth URL changes are generated.',
+      'EMQX: manually merge broker-emqx-acl.fragment BEFORE localhost/wildcard allow rules; broker-acl.fragment is Mosquitto-only. Neither is a complete authorization configuration or applied automatically.',
       'Keep public admission closed. Open only after durable write marker and authority verification; set lifecycle=1, authorize publisher, then start explicitly.'] };
 }
 

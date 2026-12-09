@@ -75,6 +75,39 @@ test('all nine services preserve compatibility, isolate credentials and never au
   assert.notEqual(second.env.platform.INFINI_INTERNAL_TOKEN, platform.INFINI_INTERNAL_TOKEN);
 });
 
+test('Broker fragments distinguish legacy Mosquitto from ordered EMQX publish fencing', async t => {
+  const { input, root } = await fixture(t);
+  const result = await generateCandidateConfig(input);
+  const mosquitto = result.files['broker-acl.fragment'];
+  assert.equal(mosquitto, result.brokerAcl);
+  assert.match(mosquitto, /Mosquitto format.*NOT EMQX/);
+  assert.ok(mosquitto.includes(`user ${result.env.publisher.MQTT_USERNAME}\n`));
+  assert.ok(mosquitto.includes(`user ${result.env.ops.MQTT_USERNAME}\n`));
+  const emqx = result.files['broker-emqx-acl.fragment'];
+  assert.equal(emqx, result.brokerEmqxAcl);
+  assert.match(emqx, /EMQX 5\.8\.9/);
+  assert.match(emqx, /BEFORE.*localhost.*wildcard.*allow/);
+  assert.match(emqx, /NOT a complete authorization configuration/);
+  assert.match(emqx, /Never applied automatically/);
+  const topics = '["infini/tv/control","infini/tv/control/#","infini/tv/session","infini/tv/session/#"]';
+  assert.deepEqual(emqx.split('\n').filter(line => line && !line.startsWith('%%')), [
+    `{allow,{username,"${result.env.publisher.MQTT_USERNAME}"},publish,${topics}}.`,
+    `{deny,all,publish,${topics}}.`,
+  ]);
+  for (const value of [result.env.publisher.MQTT_PASSWORD, result.env.ops.MQTT_PASSWORD, result.env.platform.MQTT_AUTH_PASSWORD]) {
+    assert.ok(!mosquitto.includes(value)); assert.ok(!emqx.includes(value));
+  }
+  assert.doesNotMatch(Object.values(result.systemd).join('\n'), /broker.*acl|emqx|mosquitto/i);
+  const out = path.join(root, 'broker-config');
+  await writeCandidateConfig(input, out);
+  const written = await fs.readFile(path.join(out, 'broker-emqx-acl.fragment'), 'utf8');
+  const publisherEnv = await fs.readFile(path.join(out, 'env', 'publisher.env'), 'utf8');
+  const username = publisherEnv.match(/^MQTT_USERNAME="([a-zA-Z0-9_-]+)"$/m)[1];
+  assert.ok(written.includes(`{username,"${username}"}`));
+  assert.equal((await fs.stat(path.join(out, 'broker-emqx-acl.fragment'))).mode & 0o777, 0o600);
+  assert.ok((await fs.stat(path.join(out, 'broker-acl.fragment'))).isFile());
+});
+
 for (const mqttUrl of [undefined, 'wss://114.215.185.184/infini/mqtt', 'ws://127.0.0.1:8083/mqtt'])
 test(`generated environments satisfy actual runtime loaders and reserved MQTT auth: ${mqttUrl ?? 'mqtts'}`, async t => {
   const { input } = await fixture(t);
@@ -123,7 +156,72 @@ test('3100 ingress keeps public origin and resource prefix without generating Ng
   assert.equal(result.env.asset.INFINI_PUBLIC_BASE_URL, input.effectiveEnv.INFINI_PUBLIC_BASE_URL);
   assert.equal(result.env.asset.INFINI_MEDIA_X_ACCEL_PREFIX, '');
   assert.ok(Object.keys(result.files).every(k => !k.includes('nginx')));
-  assert.ok(Object.values(result.systemd).every(s => s.includes('EnvironmentFile="/etc/infini/pg-candidate/env/')));
+  assert.ok(Object.values(result.systemd).every(s => s.includes('EnvironmentFile=/etc/infini/pg-candidate/env/')));
+});
+
+test('systemd scalar paths are literal while ExecStart and path lists retain word quoting', async t => {
+  const { input, root } = await fixture(t);
+  input.configRoot = path.join(root, 'config with spaces');
+  input.directories.diagnostics = path.join(root, 'diagnostics with spaces');
+  const result = await generateCandidateConfig(input);
+  for (const name of [...owners, 'gateway', 'publisher']) {
+    const text = result.systemd[`infini-candidate-${name}.service`];
+    const values = Object.fromEntries(text.split('\n').filter(line => line.includes('=')).map(line => {
+      const index = line.indexOf('='); return [line.slice(0, index), line.slice(index + 1)];
+    }));
+    assert.equal(values.WorkingDirectory, `${input.artifactRoot}/apps/server`);
+    assert.equal(values.EnvironmentFile, `${input.configRoot}/env/${name}.env`);
+    if (name === 'publisher') assert.equal(values.ConditionPathExists, `${input.configRoot}/open-writes-authorized`);
+    else assert.equal(values.ConditionPathExists, undefined);
+    const entry = name === 'gateway' ? 'compat-gateway/main.js' : name === 'publisher' ? 'coach-control/publisher-main.js' : 'service-runtime/main.js';
+    assert.equal(values.ExecStart, `/usr/bin/node "${input.artifactRoot}/apps/server/dist/services/${entry}"`);
+    assert.equal(values.ReadOnlyPaths, [input.artifactRoot, input.configRoot, input.directories.backup, ...input.liveDataRoots]
+      .map(p => `"${p}"`).join(' '));
+    const writes = name === 'asset' ? [input.directories.media, input.directories.package, input.directories.diagnostics]
+      : name === 'ops' ? [input.directories.ops, input.directories.diagnostics] : [];
+    assert.equal(values.ReadWritePaths, writes.length ? writes.map(p => `"${p}"`).join(' ') : undefined);
+  }
+});
+
+function assertCleanSystemdVerification(run) {
+  assert.equal(run.error, undefined, 'systemd-analyze could not execute');
+  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.stderr.trim(), '', 'systemd-analyze emitted diagnostics despite successful exit');
+}
+
+test('systemd verification rejects exit-zero warnings as well as nonzero exits', () => {
+  assertCleanSystemdVerification({ status: 0, stderr: '' });
+  for (const directive of ['WorkingDirectory', 'EnvironmentFile', 'ConditionPathExists']) {
+    assert.throws(() => assertCleanSystemdVerification({ status: 0,
+      stderr: `unit.service: ${directive}= path is not absolute: "/opt/infini/candidate"\n` }));
+  }
+  assert.throws(() => assertCleanSystemdVerification({ status: 1, stderr: '' }));
+  assert.throws(() => assertCleanSystemdVerification({ status: null, stderr: '', error: new Error('spawn failed') }));
+});
+
+test('native systemd-analyze verifies all units without stderr diagnostics when available', async t => {
+  const probe = spawnSync('systemd-analyze', ['--version'], { encoding: 'utf8', timeout: 5000 });
+  if (probe.error?.code === 'ENOENT') { t.skip('systemd-analyze is not installed on this host'); return; }
+  assertCleanSystemdVerification(probe);
+  const { input, root } = await fixture(t);
+  const result = await generateCandidateConfig(input);
+  const files = [];
+  for (const [name, text] of Object.entries(result.systemd)) {
+    const file = path.join(root, name); await fs.writeFile(file, text); files.push(file);
+  }
+  const options = { encoding: 'utf8', timeout: 15000,
+    env: { ...process.env, SYSTEMD_LOG_LEVEL: 'warning', SYSTEMD_COLORS: '0', SYSTEMD_URLIFY: '0' } };
+  assertCleanSystemdVerification(spawnSync('systemd-analyze', ['--man=no', 'verify', ...files], options));
+  // Exercise the actual parser, not just exit status: these malformed scalar values may only warn.
+  for (const directive of ['WorkingDirectory', 'EnvironmentFile', 'ConditionPathExists']) {
+    const file = path.join(root, 'infini-candidate-publisher.service');
+    const malformed = result.systemd['infini-candidate-publisher.service']
+      .replace(new RegExp(`^${directive}=(.+)$`, 'm'), `${directive}="$1"`);
+    await fs.writeFile(file, malformed);
+    const run = spawnSync('systemd-analyze', ['--man=no', 'verify', file], options);
+    assert.ok(run.stderr.includes(directive), `native parser did not report malformed ${directive}`);
+    assert.throws(() => assertCleanSystemdVerification(run));
+  }
 });
 
 test('raw five-domain credentials and legacy MQTT_PASSWORD fallback remain supported', async t => {

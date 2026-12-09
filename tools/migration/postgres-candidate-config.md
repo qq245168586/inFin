@@ -1,7 +1,7 @@
 # PostgreSQL Candidate Configuration
 
-Generates seven owner environments, gateway, publisher, nine systemd units and a
-Broker ACL review fragment. It never starts processes, connects to a database or
+Generates seven owner environments, gateway, publisher, nine systemd units and
+separate Mosquitto/EMQX ACL review fragments. It never starts processes, connects to a database or
 Broker, copies data, installs units, changes permissions, changes Nginx or commits.
 Only the explicit CLI output/new-directory writer writes files. Treat the returned
 object and generated env files as secrets; do not log or upload them.
@@ -81,6 +81,35 @@ Merge the generated ACL only after auditing every listener, plugin and wildcard
 grant, and revoke old publisher identities AND active sessions. The fragment
 alone does not prove exclusive authority.
 
+### Broker Format and Precedence
+
+The deployed Broker is EMQX 5.8.9. Outputs distinguish the two formats:
+
+| Output / returned property | Format and purpose |
+| --- | --- |
+| `broker-acl.fragment` / `brokerAcl` | Legacy **Mosquitto** syntax; filename/property retained for compatibility. Not valid EMQX configuration. |
+| `broker-emqx-acl.fragment` / `brokerEmqxAcl` | EMQX file-authorization Erlang terms; use this fragment for the current Broker. |
+
+The new fragment contains exactly these two ordered rules, with the generated
+publisher username substituted from the SAME result as `env/publisher.env`:
+
+```erlang
+{allow,{username,"<publisher>"},publish,["infini/tv/control","infini/tv/control/#","infini/tv/session","infini/tv/session/#"]}.
+{deny,all,publish,["infini/tv/control","infini/tv/control/#","infini/tv/session","infini/tv/session/#"]}.
+```
+
+Manually place BOTH rules, in that order, BEFORE existing localhost or wildcard
+allow rules. The first grants the designated publisher; the second denies other
+identities (including ops and old publishers) for those publish namespaces.
+Neither fragment is a complete authorization configuration. Preserve required
+device/ops subscriptions, telemetry, pairing and unrelated topic permissions.
+Do not replace the entire ACL with either fragment. Audit earlier authorization
+sources, superuser bypasses and authorization caches, revoke old sessions, then
+test allow/new and deny/old through the actual Broker. These files contain
+usernames, not passwords. The generator never applies or reloads either fragment,
+and no systemd unit references them. Only an operator-reviewed merge can change
+Broker authorization. The writer now emits 21 files including `provisioning.json`.
+
 This version supports local copied assets and explicitly selected OSS, but only
 the existing `infini/tv/control`, `infini/tv/session` topics. Custom topics fail
 closed (ops currently has fixed subscriptions). Existing X-Accel settings are
@@ -134,6 +163,25 @@ Do not manufacture restore evidence. Root-owned env files must remain 0600.
 Code, CA files, configRoot and all read-only roots must exist and be accessible
 inside the systemd sandbox. `ProtectHome=true` means deployed artifacts must not
 live under `/home` or `/root`.
+
+### Systemd Scalar Paths and Verification
+
+`WorkingDirectory=`, `EnvironmentFile=` and `ConditionPathExists=` receive
+literal absolute scalar paths WITHOUT surrounding quotes. `ExecStart=` arguments
+and each `ReadOnlyPaths=`/`ReadWritePaths=` list item retain word-level quotes.
+Do not globally add/remove quotes across all directives. The path validator
+permits internal spaces but excludes quotes, backslashes and specifier characters;
+tests cover paths containing spaces for scalar, command and list settings.
+
+Run `systemd-analyze --man=no verify` on all nine final units before installing
+or reloading them, and check BOTH the exit code AND stderr. A zero exit code with
+warnings about ignored EnvironmentFile or ConditionPathExists settings is a
+failure, not a pass. The test suite rejects any nonempty stderr even with exit
+code zero and deliberately feeds quoted scalar values to the native parser when
+available. Native verification is explicitly skipped if `systemd-analyze` is
+absent; local string assertions do not replace target-system verification.
+Verification does not start services. Neither the generator nor its tests apply
+the generated units to systemd.
 
 Path checks resolve existing symlink ancestors and reject original-data,
 artifact/config, and inter-directory overlap. They inspect the generating host's

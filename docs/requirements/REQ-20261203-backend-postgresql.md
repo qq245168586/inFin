@@ -98,6 +98,19 @@
 - 候选 Platform 显式关闭 lifecycle 后台消费者，开写前再启用；正式 publisher/ops 使用保留用户名及独立密码，HTTP MQTT 鉴权禁止它们回退到设备共享密码。Broker ACL 与存量连接撤销仍须实测，不能仅靠配置声明。
 - 生产实际只有 `/infini/api/` 和其独立 SSE location 属于 Infini；根 `/api/` 属于 TMY，不能误改。旧诊断目录保留只读，新服务使用副本，避免 retention 清理改动原件。
 
+### Frozen Delivery Verification (2026-12-09)
+
+- 用户已明确允许停机；旧 API 与旧 MQTT 发布进程停止，Infini API 保持维护状态，TMY 的路由及服务不变。
+- 停写切点为 `2026-12-09T02:41:55.187Z`。原始目录及完整副本的 28,237 个普通文件 SHA-256 和 982 个符号链接目标全部一致；没有覆盖或删除原件。
+- 最终快照重新导入全新中转库，再交付五个全新独立业务库，逐字段读回全部通过。不是复用 12 月 4 日的旧设备状态。
+- 五个新业务库分别生成 custom-format dump，恢复到另外五个隔离数据库，78 张业务表的行数及完整行 JSON 排序摘要全部一致。恢复凭据、加密密钥和校验回执仅留在服务器私有目录。
+- 七个 owner 的真实内部健康检查均返回 PostgreSQL 就绪，网关监听原 API 端口；Platform lifecycle 关闭，正式 publisher 尚未启动。
+- 新服务使用独立系统账号和 SQL 权限，只有相应新资源副本可写。systemd 的 `WorkingDirectory`、`EnvironmentFile`、`ConditionPathExists` 使用无外围引号的 scalar 路径；路径列表及命令参数分别编码。实际 `systemd-analyze verify` 无错误、无警告，测试不能只检查退出码。
+- 生产 Broker 为 EMQX 5.8.9。生成器明确区分 Mosquitto 与 EMQX ACL 片段；新发布者 allow 和其他身份 deny 必须先于旧 localhost/wildcard allow，不能直接安装 Mosquitto 格式。线上只在随机非业务 topic 验证：WSS 443 与回环 WS 共 14 项通过，旧身份/ops 的发布被拒绝，设备共享密码无法冒充新发布者。未向真实场馆发送播放控制。
+- 线上只读资源验收：181 个本地媒体 HEAD 大小一致，视频 Range 返回 206 和正确字节范围。新进程启动后观察可用内存约 719 MiB、磁盘余量约 17 GiB；这是瞬时观察，不代表峰值容量验收。
+- 本地完整提交门禁 17/17 通过；独立真实服务 E2E 84/84，九端合同 44 场景、合并成功路径 112/112；独立运行包测试 6/6。均不等同于生产账号写入、真实客户端 UI 或 TV 硬件验收。
+- 下一步为持久记录 SQL 开写、生产登录和业务读写验收、启动唯一 publisher、解除维护及最终 HTTPS 验证。执行保护要求对“开写后不得直接回退旧 JSON”单独确认；截至本节记录尚未写入该状态，不宣称正式切换完成。
+
 ## References
 
 - [node-postgres transactions](https://node-postgres.com/features/transactions)
