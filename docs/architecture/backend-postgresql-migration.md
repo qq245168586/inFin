@@ -2,7 +2,10 @@
 
 Status: In Progress. Database choice changed by the user on 2026-12-03.
 This is the active database plan; the MySQL documents retain historical evidence.
-Production remains on its existing JSON authority until a verified explicit cutover.
+On 2026-12-09 the user authorized downtime and new PostgreSQL databases as the
+sole runtime authority. The old JSON and files are preserved only as migration
+verification/recovery evidence, never as a runtime fallback. SQL acceptance is
+in progress behind maintenance; public admission has not yet been opened.
 
 ## Ownership
 
@@ -30,6 +33,10 @@ in one transaction domain; active package and playback intent stay in another.
 - Use locked `pg` dependencies and a shared connection/transaction wrapper. A
   transaction owns one checked-out client through COMMIT/ROLLBACK; `pool.query`
   is not a transaction boundary. No automatic retry after ambiguous COMMIT.
+- Acquisition uses a bounded FIFO independent of the physical pool size, with
+  one queue/connect deadline, cancellation and late-client disposal. Overload
+  still fails closed; increasing pool size or serializing one endpoint is not
+  a substitute for testing concurrent callers under the actual two-slot budget.
 - Explicit migrations only; startup checks readiness, never synchronizes schemas.
 - Parameterized `$1` queries, identity sequences/RETURNING, PostgreSQL row locks
   and SQLSTATE handling replace MySQL placeholders/insertId/error codes.

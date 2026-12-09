@@ -248,10 +248,10 @@ describe('explicit PostgreSQL configuration', () => {
 });
 
 describe('pg driver boundary', () => {
-  function driver() {
+  function driver(queueLimit?: number) {
     const client = Object.assign(new EventEmitter(), { query: vi.fn(async () => result('SELECT')), release: vi.fn() });
     const pool = Object.assign(new EventEmitter(), { connect: vi.fn(async () => client), end: vi.fn(async () => {}) });
-    return { client, pool, port: adaptPgPool(pool as unknown as Pool, 1) };
+    return { client, pool, port: adaptPgPool(pool as unknown as Pool, 1, { queueLimit }) };
   }
   it('forces extended protocol for parameterless queries and copies parameter arrays', async () => {
     const { client, port } = driver(); const lease = await port.connect();
@@ -262,8 +262,8 @@ describe('pg driver boundary', () => {
     expect((vi.mocked(client.query).mock.calls[0] as any)[0].values).not.toBe(params);
     lease.release();
   });
-  it('bounds the connection queue and restores admission after release', async () => {
-    const { client, pool, port } = driver(); const lease = await port.connect();
+  it('explicit zero queue bounds admission and restores capacity after release', async () => {
+    const { client, pool, port } = driver(0); const lease = await port.connect();
     await expect(port.connect()).rejects.toMatchObject({ code: 'PG_POOL_EXHAUSTED' });
     expect(pool.connect).toHaveBeenCalledTimes(1);
     lease.release(); lease.release();
@@ -343,6 +343,52 @@ describe.runIf(testEnabled)('isolated real PostgreSQL transactions', () => {
       }
     }
   }
+
+  it('pool=2 completes three concurrent pg_sleep transactions without exhaustion', async () => {
+    await withDatabase(async (_, config) => {
+      const small = createPgUnitOfWork({ ...config, connectionLimit: 2 });
+      const work = vi.fn((tx: PgExecutor) => tx.query('SELECT pg_sleep(0.05)'));
+      try {
+        const results = await Promise.allSettled([small.transaction(work), small.transaction(work), small.transaction(work)]);
+        expect(results.map(r => r.status === 'fulfilled' ? 'ok' : r.reason.code)).toEqual(['ok', 'ok', 'ok']);
+        expect(work).toHaveBeenCalledTimes(3);
+      } finally { await small.close(); }
+    });
+  }, 20_000);
+
+  it('real pool=2 queue=2 bounds a six-request burst and never replays accepted writes', async () => {
+    await withDatabase(async (_, config) => {
+      const small = createPgUnitOfWork({ ...config, connectionLimit: 2, acquireQueueLimit: 2 });
+      const work = vi.fn(async (tx: PgExecutor, id: number) => {
+        await tx.query('SELECT pg_sleep(0.05)');
+        await tx.query('INSERT INTO items(id,value) VALUES ($1,$2)', [id, 'once']);
+      });
+      try {
+        const results = await Promise.allSettled(Array.from({ length: 6 }, (_, id) => small.transaction(tx => work(tx, id))));
+        expect(results.map(r => r.status === 'fulfilled' ? 'ok' : r.reason.code)).toEqual(['ok', 'ok', 'ok', 'ok', 'PG_POOL_EXHAUSTED', 'PG_POOL_EXHAUSTED']);
+        expect(work).toHaveBeenCalledTimes(4);
+        expect(await small.transaction(tx => tx.query('SELECT count(*)::int AS count FROM items'))).toMatchObject({ rows: [{ count: 4 }] });
+        expect(await small.healthCheck()).toMatchObject({ ok: true, pool: { connectionLimit: 2, queueLimit: 2, queueRejected: 2, inUse: 0, waiting: 0 } });
+      } finally { await small.close(); }
+    });
+  }, 20_000);
+
+  it('real acquisition timeout removes queued work and recovers the same small pool', async () => {
+    await withDatabase(async (_, config) => {
+      const small = createPgUnitOfWork({ ...config, connectionLimit: 1, acquireQueueLimit: 1, acquireTimeoutMs: 50 });
+      let started!: () => void;
+      const ready = new Promise<void>(resolve => { started = resolve; });
+      const first = small.transaction(async tx => { started(); await tx.query('SELECT pg_sleep(0.15)'); });
+      const work = vi.fn(async (tx: PgExecutor) => tx.query("INSERT INTO items VALUES (1,'must-not-run')"));
+      try {
+        await Promise.race([ready, first]);
+        await expect(small.transaction(work)).rejects.toMatchObject({ code: 'PG_TIMEOUT', outcome: 'not-committed' });
+        await first; expect(work).not.toHaveBeenCalled();
+        expect(await small.transaction(tx => tx.query('SELECT count(*)::int AS count FROM items'))).toMatchObject({ rows: [{ count: 0 }] });
+        expect(await small.healthCheck()).toMatchObject({ ok: true, pool: { acquireTimeouts: 1, waiting: 0, inUse: 0 } });
+      } finally { await first.catch(() => {}); await small.close(); }
+    });
+  }, 20_000);
 
   it('commits durably, rolls back failures and reuses the released client', async () => {
     await withDatabase(async (uow, config) => {

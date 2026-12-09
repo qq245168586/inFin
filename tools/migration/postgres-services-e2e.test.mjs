@@ -55,6 +55,9 @@ test('required real PG + seven compiled owners + gateway + ACL broker + sole pub
   assert.equal(report.finalAcceptance, false);
   assert.equal(report.publisherEvidence.deviceInstallPackage, true);
   assert.equal(report.publisherEvidence.deviceClearCache, true);
+  assert.deepEqual(report.poolConcurrencyEvidence, {
+    connectionLimit: 2, venueCount: 3, rounds: 5, parallelReads: 3, successfulReads: 15
+  });
   for (const name of [
     'gateway-options-health-and-configured-mqtt-auth-boundaries',
     'coach-package-switch-unbind-and-plan-real-publisher',
@@ -62,6 +65,7 @@ test('required real PG + seven compiled owners + gateway + ACL broker + sole pub
     'device-self-bind-pair-reassign-admin-and-coach-unbind-real-delivery',
     'ops-sse-bounded-real-control-frames-abort-and-reconnect',
     'venue-create-http-real-outbox-two-owner-acks',
+    'pool-two-three-venues-repeated-concurrent-admin-reads',
     'venue-name-only-update-preserves-bindings',
     'venue-namespace-rename-commits-pending-during-device-disconnect',
     'venue-rename-retries-after-sender-and-device-new-process-restart',

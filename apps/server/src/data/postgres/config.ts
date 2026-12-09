@@ -11,6 +11,7 @@ export interface PgConfig {
   connectionLimit?: number;
   connectTimeoutMs?: number;
   acquireTimeoutMs?: number;
+  acquireQueueLimit?: number;
   operationTimeoutMs?: number;
   transactionTimeoutMs?: number;
 }
@@ -26,7 +27,7 @@ function positive(value: number | undefined, fallback: number, name: string): nu
   return result;
 }
 
-export function validatePgConfig(config: PgConfig): { poolOptions: PoolConfig; timeouts: PgTimeouts } {
+export function validatePgConfig(config: PgConfig): { poolOptions: PoolConfig; timeouts: PgTimeouts; acquireQueueLimit: number } {
   for (const name of ['host', 'user', 'password', 'database'] as const) {
     if (typeof config[name] !== 'string' || !config[name].trim()) throw new Error(`PostgreSQL ${name} is required`);
   }
@@ -36,17 +37,20 @@ export function validatePgConfig(config: PgConfig): { poolOptions: PoolConfig; t
   const insecureLoopback = config.allowInsecureLoopback === true && ['127.0.0.1', '::1'].includes(config.host);
   if (socket && config.tls) throw new Error('PostgreSQL Unix sockets do not use TLS');
   if (!socket && !config.tls && !insecureLoopback) throw new Error('PostgreSQL TCP requires verified TLS');
+  const connectionLimit = positive(config.connectionLimit, 5, 'connection limit');
+  const acquireQueueLimit = config.acquireQueueLimit ?? Math.min(connectionLimit * 4, 64);
+  if (!Number.isSafeInteger(acquireQueueLimit) || acquireQueueLimit < 0 || acquireQueueLimit > 65_536) throw new Error('Invalid PostgreSQL acquisition queue limit');
   const timeouts = {
     acquireTimeoutMs: positive(config.acquireTimeoutMs, 5_000, 'acquisition timeout'),
     operationTimeoutMs: positive(config.operationTimeoutMs, 10_000, 'operation timeout'),
     transactionTimeoutMs: positive(config.transactionTimeoutMs, 30_000, 'transaction timeout'),
   };
   return {
-    timeouts,
+    timeouts, acquireQueueLimit,
     poolOptions: {
       host: config.host, port: config.port, user: config.user, password: config.password, database: config.database,
       ssl: config.tls ? { ca: config.tls.ca, cert: config.tls.cert, key: config.tls.key, rejectUnauthorized: true } : false,
-      max: positive(config.connectionLimit, 5, 'connection limit'),
+      max: connectionLimit,
       connectionTimeoutMillis: positive(config.connectTimeoutMs, 5_000, 'connection timeout'),
       idleTimeoutMillis: 30_000, keepAlive: true,
       statement_timeout: timeouts.operationTimeoutMs,

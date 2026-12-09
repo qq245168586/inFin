@@ -292,7 +292,7 @@ export async function runServicesE2E({ env = process.env, signal, onProgress = (
         ...(name === 'ops' ? broker.environment('ops') : {}),
         ...(name === 'platform' ? { INFINI_COMPAT_BASIC_AUTH: seed.compatBasicAuthorization, MQTT_AUTH_PASSWORD: mqttAuthPassword } : {}),
         ...(pg ? { INFINI_DB_HOST: pg.host, INFINI_DB_PORT: String(pg.port), INFINI_DB_NAME: pg.database,
-          INFINI_DB_USER: pg.user, INFINI_DB_PASSWORD: pg.password, INFINI_DB_ALLOW_INSECURE_LOOPBACK: '1' } : {}) };
+          INFINI_DB_USER: pg.user, INFINI_DB_PASSWORD: pg.password, INFINI_DB_POOL_SIZE: '2', INFINI_DB_ALLOW_INSECURE_LOOPBACK: '1' } : {}) };
     }
     processEnvs.gateway = { ...clean, INFINI_GATEWAY_HOST: '127.0.0.1', INFINI_GATEWAY_PORT: String(ports.gateway),
       INFINI_GATEWAY_PUBLIC_ORIGIN: origins.gateway, INFINI_GATEWAY_TIMEOUT_MS: '10000', INFINI_GATEWAY_STREAM_TIMEOUT_MS: '15000',
@@ -660,6 +660,30 @@ export async function runServicesE2E({ env = process.env, signal, onProgress = (
         body: { coursePackageId: 7 } }), 200, '/api/admin/venues/id/course-packages');
       status(await call(`/api/admin/venues/${lifecycle.venueId}/active-course-package`, { method: 'POST', session: adminSession,
         body: { coursePackageId: 7, commandId: randomUUID() } }), 200, '/api/admin/venues/id/active-course-package');
+    });
+    await assertCase('pool-two-three-venues-repeated-concurrent-admin-reads', async () => {
+      for (const name of sqlOwners) assert.equal(processEnvs[name].INFINI_DB_POOL_SIZE, '2');
+      const route = '/api/admin/venues';
+      const extra = status(await call(route, { method: 'POST', session: adminSession,
+        body: { name: 'Concurrent read fixture', namespace: `pool-${randomBytes(6).toString('hex')}` } }), 201, route).data.data;
+      const baseline = status(await call(route, { session: adminSession }), 200, route).data.data;
+      assert.deepEqual(baseline.map(row => row.id).sort(), [seed.venueId, lifecycle.venueId, extra.id].sort());
+      for (const [id, packages, active] of [[seed.venueId, [7], 7], [lifecycle.venueId, [7], 7], [extra.id, [], 0]]) {
+        const venue = baseline.find(row => row.id === id);
+        assert.deepEqual(venue.coursePackageIds, packages); assert.equal(venue.activeCoursePackageId, active);
+      }
+      let successfulReads = 0;
+      for (let round = 0; round < 5; round += 1) {
+        // Each gateway request fans out to three real coach transactions with only two pool slots.
+        const results = await Promise.all(Array.from({ length: 3 }, () => call(route, { session: adminSession })));
+        for (const result of results) {
+          assert.deepEqual(status(result, 200, route).data.data, baseline);
+          successfulReads += 1;
+        }
+      }
+      status(await call(`${route}/${extra.id}`, { method: 'DELETE', session: adminSession }), 204, route);
+      report.poolConcurrencyEvidence = { connectionLimit: Number(processEnvs.coach.INFINI_DB_POOL_SIZE),
+        venueCount: baseline.length, rounds: 5, parallelReads: 3, successfulReads };
     });
     await assertCase('venue-name-only-update-preserves-bindings', async () => {
       status(await call(`/api/admin/venues/${lifecycle.venueId}`, { method: 'PATCH', session: adminSession,

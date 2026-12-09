@@ -17,7 +17,7 @@ fi
 cd "$root/apps/server"
 pnpm run check:refs
 pnpm run build
-pnpm exec vitest run tests/postgres-transaction.test.ts tests/course-catalog*.test.ts \
+pnpm exec vitest run tests/postgres-transaction.test.ts tests/postgres-driver-concurrency.test.ts tests/course-catalog*.test.ts \
   tests/course-content*.test.ts tests/course-schedules*.test.ts tests/platform-*.test.ts \
   tests/outbox*.test.ts tests/browser-auth-port.test.ts tests/coach-control*.test.ts \
   tests/device-registry*.test.ts tests/service-*.test.ts tests/tv-api*.test.ts \
@@ -29,7 +29,7 @@ const report = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 if (!report.success || report.numFailedTests || report.numPendingTests || !report.numPassedTests) {
   throw new Error('PostgreSQL gate requires actual assertions with no failures or skips');
 }
-for (const name of ['postgres-transaction', 'course-catalog.postgres', 'course-content.postgres',
+for (const name of ['postgres-transaction', 'postgres-driver-concurrency', 'course-catalog.postgres', 'course-content.postgres',
   'course-schedules.integration.postgres', 'platform-auth.postgres', 'platform-accounts.postgres',
   'outbox.postgres', 'coach-control.postgres', 'device-registry.postgres', 'asset-registry.postgres',
   'compat-gateway-nginx']) {

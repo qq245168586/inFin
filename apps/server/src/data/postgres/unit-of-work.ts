@@ -10,9 +10,14 @@ export interface PgClientPort extends PgExecutor {
   release(destroy?: boolean): void;
 }
 export interface PgPoolPort {
-  connect(): Promise<PgClientPort>;
+  connect(signal?: AbortSignal): Promise<PgClientPort>;
   end(): Promise<void>;
   idleErrorCount?(): number;
+  poolStats?(): PgPoolStats;
+}
+export interface PgPoolStats {
+  connectionLimit: number; queueLimit: number; inUse: number; waiting: number;
+  queueRejected: number; acquireTimeouts: number; lateDisposals: number; disposalErrors: number;
 }
 export type PgOutcome = 'not-committed' | 'committed' | 'unknown';
 export class PgUnitOfWorkError extends Error {
@@ -56,7 +61,7 @@ class ClientLease {
   release(): void { if (!this.discarded) this.client.release(); }
 }
 
-export interface PgHealth { ok: boolean; latencyMs: number; code?: string; idleErrorCount?: number }
+export interface PgHealth { ok: boolean; latencyMs: number; code?: string; idleErrorCount?: number; pool?: PgPoolStats }
 
 /** A local, single-client transaction; never retries business work. */
 export class PgUnitOfWork {
@@ -76,12 +81,16 @@ export class PgUnitOfWork {
   }
   private async acquire(): Promise<ClientLease> {
     let expired = false;
-    const acquisition = this.pool.connect().then(client => {
+    const controller = new AbortController();
+    const acquisition = this.pool.connect(controller.signal).then(client => {
       const lease = new ClientLease(client, this.timeouts.operationTimeoutMs);
       if (expired) lease.discard();
       return lease;
     });
-    return deadline(acquisition, this.timeouts.acquireTimeoutMs, () => { expired = true; });
+    return deadline(acquisition, this.timeouts.acquireTimeoutMs, () => {
+      expired = true;
+      controller.abort(new PgUnitOfWorkError('PG_TIMEOUT'));
+    });
   }
   transaction<T>(work: (tx: PgExecutor) => Promise<T>): Promise<T> {
     const parent = transactionContext.getStore();
@@ -179,10 +188,10 @@ export class PgUnitOfWork {
       lease = await this.acquire();
       await lease.query('SELECT 1');
       lease.release();
-      return { ok: true, latencyMs: performance.now() - start, idleErrorCount: this.pool.idleErrorCount?.() };
+      return { ok: true, latencyMs: performance.now() - start, idleErrorCount: this.pool.idleErrorCount?.(), pool: this.pool.poolStats?.() };
     } catch (error) {
       lease?.discard();
-      return { ok: false, latencyMs: performance.now() - start, idleErrorCount: this.pool.idleErrorCount?.(),
+      return { ok: false, latencyMs: performance.now() - start, idleErrorCount: this.pool.idleErrorCount?.(), pool: this.pool.poolStats?.(),
         code: error instanceof PgUnitOfWorkError ? error.code : 'PG_UNAVAILABLE' };
     }
   }

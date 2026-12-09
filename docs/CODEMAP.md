@@ -14,7 +14,7 @@
 PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 `services/platform-auth/`（SQL 会话与导入）、`services/course-catalog/`（课程包关系与权限端口）、
 `services/outbox/`（消息策略/SQL 适配）、`services/compat-gateway/`（独立流式网关）。
-新增业务域见下表；这些模块尚未替换全部生产业务。`tools/migration/verify-postgres.sh` 是服务回归真库门禁，
+新增业务域见下表；2026-12-09 已在维护窗口启用五独立新库和候选服务，旧 JSON 仅为备份，公共入口尚待最终验收放行。`tools/migration/verify-postgres.sh` 是服务回归真库门禁，
 根测试流程与 `.github/workflows/postgres.yml` 调用；要求显式隔离数据库配置，拒绝跳过测试。
 `tools/migration/candidate-e2e.mjs` 是编译后 JSON 基线验证，不代表 PostgreSQL 全服务 E2E。
 
@@ -46,6 +46,7 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 | `tools/migration/postgres-deliver-domains.mjs` | 以只读一致性快照导出中转库，恢复为五个永久独立业务库；分离 NOLOGIN DDL owner 与运行账号、逐字段核对，失败保留回执，不改原库或自动切流。 |
 | `tools/migration/postgres-cutover-freeze.mjs` / `postgres-cutover-data.mjs` | 显式停机授权后封住旧写入、完整备份原数据并验证哈希；冻结副本导入新中转库和五个独立库，不覆盖源文件。 |
 | `tools/migration/postgres-candidate-config.mjs` | 从私有凭据生成候选服务环境、systemd 文件及分别标明格式的 Mosquitto/EMQX ACL 片段；scalar 路径与参数列表独立编码，原数据目录不可作为写目录，后台任务/发布者在验证前关闭。 |
+| `tools/migration/postgres-boot-guard.mjs` | PostgreSQL 已为唯一权威后显式生成开机维护 guard 与新服务 drop-ins；8 个 HTTP 服务可启用，发布者保留人工核验启动，不恢复 JSON 服务、不修改共享 Nginx。 |
 | `tools/migration/emqx-cli-runtime-wrapper.mjs` | 只在内存修正现有 EMQX CLI 对尾部 Erlang 参数的 data_dir 解析，以 Broker 用户调用，不覆盖原厂脚本。 |
 | `apps/server/src/services/platform-auth/mqtt-auth.ts` | MQTT 服务保留身份使用独立密码，不能用设备共享密码冒充发布者；未配置保留身份时兼容原设备认证。 |
 | `tools/migration/postgres-import-server-run.mjs` | 服务器批量导入入口，读取显式配置，保存私有选择回执及加密 key，调用持久化导入执行器，仅输出统计。 |
