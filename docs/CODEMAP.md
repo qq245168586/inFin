@@ -14,7 +14,7 @@
 PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 `services/platform-auth/`（SQL 会话与导入）、`services/course-catalog/`（课程包关系与权限端口）、
 `services/outbox/`（消息策略/SQL 适配）、`services/compat-gateway/`（独立流式网关）。
-新增业务域见下表；2026-12-09 已在维护窗口启用五独立新库和候选服务，旧 JSON 仅为备份，公共入口尚待最终验收放行。`tools/migration/verify-postgres.sh` 是服务回归真库门禁，
+新增业务域见下表；2026-12-09 五独立新库及新服务已正式开放，公网 262/262 检查通过，旧 JSON 仅为备份。实际制品与验收边界见[发布报告](architecture/backend-postgresql-release-20261209.md)。`tools/migration/verify-postgres.sh` 是服务回归真库门禁，
 根测试流程与 `.github/workflows/postgres.yml` 调用；要求显式隔离数据库配置，拒绝跳过测试。
 `tools/migration/candidate-e2e.mjs` 是编译后 JSON 基线验证，不代表 PostgreSQL 全服务 E2E。
 
@@ -23,7 +23,7 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 | `services/service-runtime/` | 独立 owner 进程、显式配置、限时内部 RPC、统一异步身份端口；不自动 DDL/导入。内部路径不出公网网关。 |
 | `services/platform-auth/` | 账号、场馆、浏览器/旧 Bearer 会话、加密凭据保全；账号变更撤销会话。`lifecycle.ts` 将场馆变更投递给 coach/device，按场馆版本排序、持久化重试与确认。 |
 | `services/course-catalog/`、`course-content/`、`course-schedules/` | 同一个课程域事务：包/动作/类型/课程/模板/排课，周复制与历史引用。跨域绑定引用使用持久化 reservation，不依赖远端 GET 后直接删除。 |
-| `services/coach-control/`、`outbox/` | 场馆启用包、current session、时间转换和通知意图同事务；真实 Broker 单发布者与跨域释放仍须整体验收。 |
+| `services/coach-control/`、`outbox/` | 场馆启用包、current session、时间转换和通知意图同事务；独立服务测试覆盖真实 Broker 与跨域释放，生产隔离场馆已验证唯一发布者交付。QoS 0 不保证物理设备收到。 |
 | `services/device-registry/` | 物理屏位、配对凭据、心跳、绑定历史和设备任务；不可用日志上传鉴权要求替代旧 TV 只读查询协议。 |
 | `services/asset-registry/` | 资源/安装包元数据关系表，文件上传/Range/缩略图/诊断日志仍保存到文件系统；媒体二进制不进 SQL。 |
 | `services/tv-api/` | 无数据库只读聚合，引用范围内课程和资源，保留旧哈希字段顺序；切包与依赖故障不得伪装为空成功。 |
@@ -59,15 +59,15 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 
 2026-12-03 开始继续完整业务迁移。`src/domain/browser-session.ts` 定义异步会话端口和
 统一 client 常量；HTTP 鉴权等待持久化结果，注入新端口时不加载 JSON 会话实现。
-默认兼容路径仍使用 JSON，新增端口不是已经切换数据库的证明。
+旧单体兼容入口保留 JSON 实现用于历史基线测试，但不在正式部署中运行；生产使用上表独立 SQL owner 与兼容网关。
 `tests/browser-auth-port.test.ts` 覆盖等待登录/注销提交、依赖失败不清 Cookie/不冒充 401。
 最终完成条件见需求中的 Completion Contract，最终 E2E 必须启动编译后制品。
 
-[历史后端迁移需求](requirements/REQ-20261129-backend-microservices-mysql.md) 的 MySQL 验证只完成契约与离线演练，没有全业务 MySQL 上线。下方 System Topology 保留现网 JSON/API/MQTT 边界；上述 PostgreSQL 新实现须完成验收再切换，不是已上线进程清单。
+[历史后端迁移需求](requirements/REQ-20261129-backend-microservices-mysql.md) 的 MySQL 验证只完成契约与离线演练，没有全业务 MySQL 上线。下表中的旧 JSON/影子模块只作历史基线；System Topology 表示 2026-12-09 已上线的 PostgreSQL 拓扑。
 
 | 当前模块 | 职责与限制 |
 | --- | --- |
-| [兼容请求入口](../apps/server/src/interfaces/http/compat-request-handler.ts)、[JSON store](../apps/server/src/data/json-store/) | 正式业务请求与 JSON 数据权威来源。不能因存在影子查询就标为已换 MySQL repository。 |
+| [旧兼容请求入口](../apps/server/src/interfaces/http/compat-request-handler.ts)、[JSON store](../apps/server/src/data/json-store/) | 历史单体与契约基线，生产已停用；正式业务权威为五个 PostgreSQL 数据库，不能回退旧 JSON。 |
 | [纯 APK 目录逻辑](../apps/server/src/domain/app-packages.ts)、[记录排序](../apps/server/src/utils/record-order.ts) | 列表过滤、序列化和排序共用，不持有数据库连接或文件写权限。 |
 | [APK 文件访问](../apps/server/src/services/app-package-path.ts)、[路径回归](../apps/server/tests/app-package-path.test.ts) | 防穿越、畸形编码、符号链接替换与已验证文件描述符边界；与目录影子查询分离。 |
 | [APK 影子模块](../apps/server/src/services/asset-catalog/)、[真库测试](../apps/server/tests/rehearsal/asset-catalog.test.ts) | 演练库两表 SELECT-only；畸形 URL 拒绝，无 DML/DDL 或两表以外的读取权限。异步 match/mismatch/unavailable 观察不替代原 JSON 响应。 |
@@ -76,7 +76,7 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 | [HTTP 契约](../apps/server/tests/contracts/)、[回放统计](../apps/server/scripts/contracts/replay-coverage.mjs)、[MQTT 测试](../apps/mqtt-client/tests/) | 客户端实际请求及协议基线；112/112 method/path 命中不等于完整业务、授权或事务覆盖。 |
 | [统一门禁](../tools/migration/verify-backend.sh)、[GitHub 工作流](../.github/workflows/backend.yml) | hosted 验证与 main-only JSON 制品/人工审批，无自动 CD、生产 secrets 或 self-hosted 作业；配置及首次 hosted 实测尚未完成。 |
 
-早期代码/测试证据与四项发布阻断见[阶段验收](architecture/backend-migration-acceptance-20261129.md)。2026-11-29 的 JSON 兼容版本 `97df2ff` 已通过 hosted CI 和实际发布验收，Basic/MQTT 原身份已迁入服务器受保护配置，完整备份恢复已验证；最新证据见[发布报告](architecture/backend-compat-release-20261129.md)。无参入口和旧 apply 草稿仍失败关闭，正式切换使用显式人工入口。生产仍为 JSON，完整 MySQL 业务写入及切库没有完成。目标模型及退出条件见[迁移设计](architecture/backend-mysql-migration.md)、[CI 配置](../tools/migration/github-actions.md)和[JSON 兼容交付](../tools/migration/backend-delivery.md)。
+早期代码/测试证据与四项发布阻断见[阶段验收](architecture/backend-migration-acceptance-20261129.md)。2026-11-29 的 JSON 兼容版本 `97df2ff` 及其[发布报告](architecture/backend-compat-release-20261129.md)均为历史记录，已由本次 PostgreSQL 发布替代。Basic/MQTT 原身份保留在受保护配置中；无参入口和旧 apply 草稿仍失败关闭。旧 MySQL 设计和 JSON 交付工具不得作为当前生产恢复入口。
 
 ## Flutter TV
 
@@ -88,12 +88,16 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 
 ```mermaid
 flowchart LR
-  Admin["admin-web\n场馆/账号/设备/版本管理"] --> Api["server\nREST API"]
+  Admin["admin-web\n场馆/账号/设备/版本管理"] --> Api["Compatibility gateway\n既有 HTTPS API"]
   Course["course-web\n编课/动作/模板/排课"] --> Api
   Coach["coach-web\n教练课表/控制 TV"] --> Api
-  Api --> Store["JSON DB / Files\ninfini-data"]
-  Api --> MqttGateway["mqtt-client\nHTTP -> MQTT"]
-  MqttGateway --> Emqx["EMQX MQTT"]
+  Api --> Owners["platform / course / coach / device / asset"]
+  Api --> Aggregates["TV API / Ops 聚合"]
+  Aggregates --> Owners
+  Owners --> Store["5 independent PostgreSQL databases"]
+  Owners --> Files["新媒体 / 安装包 / 日志目录"]
+  Store --> Publisher["唯一 MQTT outbox publisher"]
+  Publisher --> Emqx["EMQX MQTT"]
   TV["tv-android\n5 屏 TV 客户端"] --> Api
   TV <--> Emqx
   Download["download-web\nAPK 下载页"] --> Packages["app-packages"]
@@ -115,7 +119,7 @@ flowchart LR
 
 内部结构约定：
 
-- `src/data/json-store/browser-session-store.ts`：独立 Web 会话域；按 `browserClient`/浏览器 Cookie 分离，固定随机 Cookie 的 hash 持久化，12h 访问租约、15d 绝对上限；续期/退出只作用于对应会话，不改课程和场馆数据。
+- `src/services/platform-auth/`：正式 SQL Web 会话域；按 `browserClient`/浏览器 Cookie 分离，固定随机 Cookie 的 hash 持久化，12h 访问租约、15d 绝对上限；续期/退出只作用于对应会话。`src/data/json-store/browser-session-store.ts` 仅保留历史基线。
 - `src/interfaces/http/browser-session-auth.ts`：请求入口的 Cookie/CSRF 适配，`/api/browser-auth/{client}/{login,refresh,logout}` 与明确的 client/session header；角色权限在服务端校验，TV/旧 Bearer 兼容路径不变。
 - `packages/shared/src/browser-session.ts`：所有 Web 的 Cookie 请求、一次鉴权重试、同页续期合并、跨标签页公开身份同步、迟到响应保护；`course/admin/coach` 的 `src/services/browserSession.ts` 为各端配置；Ops 与模拟器使用同一工具，模拟器复用 course 会话。
 - `tests/browser-sessions.test.ts`、`tests/browser-session-client.test.ts`：分端/跨浏览器会话、权限/CSRF、续期、网络失败和竞态回归；`tests/browser-session-smoke.ts` 使用临时 DB、已构建 Web 与本机 Chrome 验证真实 Cookie、多标签与登录 UI，不连接生产。
@@ -260,7 +264,7 @@ TV APK 下载页：
 | `/infini/ops/` | Ops Web |
 | `/infini/course/simulator/` | Web Simulator |
 
-生产客户端通过 HTTPS/443 访问 API 和媒体，通过 `wss://114.215.185.184/infini/mqtt` 访问 MQTT。Nginx 的 80 监听负责 HTTPS 跳转和 IP 证书续期；内部 API/网关/broker 仅监听 `127.0.0.1:3100/3205/8083`。本地调试构建可使用局域网 HTTP/MQTT TCP，不进入生产包。
+生产客户端通过 HTTPS/443 访问 API 和媒体，通过 `wss://114.215.185.184/infini/mqtt` 访问 MQTT。Nginx 的 80 监听负责 HTTPS 跳转和 IP 证书续期；新网关/owner/Broker 使用回环端口 `3100`、`4410` 至 `4416`、`8083`，PostgreSQL 只使用私有 Unix Socket。旧 MQTT HTTP 发布进程不再运行。本地调试构建可使用局域网 HTTP/MQTT TCP，不进入生产包。
 
 ## MQTT Isolation
 
@@ -277,14 +281,14 @@ TV APK 下载页：
 ## Deployment Notes
 
 - 生产运行目标迁移到 Aliyun ECS `i-bp1gy4to0n4dh5gk7tuw`；运维和部署通过 Workbench 连接，不再把旧公网 SSH 地址作为部署目标。
-- 新 ECS 与 TMY 服务共用 Nginx 80/443，通过 `/infini/*` 路径分流；Infini 内部端口为 `127.0.0.1:3100/3205/8083`。
-- 生产数据目录迁移为 `/var/lib/infini`，TV APK 位于 `/var/lib/infini/app-packages`；旧服务器目录在迁移观察期内只作为回滚源保留。
+- 新 ECS 与 TMY 服务共用 Nginx 80/443，通过 `/infini/*` 路径分流；Infini 网关为 `127.0.0.1:3100`，七个 owner 为回环 `4410` 至 `4416`，Broker WS 为回环 `8083`。根 `/api/` 属于 TMY，不得修改。
+- 当前数据库为五个 PostgreSQL 独立库，新文件写目录为 `/var/lib/infini-pg-live/20261209/{media,packages,diagnostics,ops,backups}`。原 `/var/lib/infini` 数据及冻结副本保留核对，禁止恢复旧 JSON 运行时覆盖新 SQL 写入；维护标记仍使用原路径。
 - API 和 Web 使用新 ECS 已有 IP SAN 证书，`tmy-certificate-renew.timer` 自动续期并验证/reload Nginx。
 - API Base 为 `https://114.215.185.184/infini`，MQTT 为 `wss://114.215.185.184/infini/mqtt`；TV 1.0.77 和所有 Web 重建到该地址。
 - `src/utils/public-resource-url.ts` 在 Server JSON/MQTT 输出边界转换资源链接，不修改数据库中的媒体记录。Web request/upload/SSE 使用统一 resolver，模拟器和 Course 共用独立的 `infini-course-web-auth` 登录缓存。
-- `tools/migration/workbench-deploy-web.sh` 是独立 Web 发布入口；`workbench-deploy-server.sh --package-only` 要求完整 commit SHA。无参入口及旧 apply 草稿保持阻断。`production-release.mjs` 是针对已盘点拓扑的显式人工切换入口，校验制品/配置、备份恢复、隔离启动及实际健康后才开放 Infini API；CI 人工审批不是自动 CD。详见[交付说明](../tools/migration/backend-delivery.md)。
+- `tools/migration/workbench-deploy-web.sh` 是独立 Web 发布入口。`production-release.mjs`、旧 `workbench-deploy-server.sh`/apply 及 [JSON 交付说明](../tools/migration/backend-delivery.md)属于历史单体链路，不能用于当前生产发布或恢复。当前 PG 制品在 `/opt/infini-pg-runtime/3ade819/runtime`，由九个独立 unit 运行；显式人工安装/验收与恢复约束见[PG 发布报告](architecture/backend-postgresql-release-20261209.md)和[开机流程](../tools/migration/postgres-boot-guard.md)。CI 验证不自动部署。
 - `1.0.35` 之前的 TV 包已清理。
-- 公开仓库统一审查和提交；应用按模块构建，不再按旧私有子仓库分别 push。GitHub main/codex/** push 与 PR 到 main 运行 hosted 验证，仅 main 可打 runtime 制品/请求人工审批；hosted 实际通过及环境保护配置尚未验收，不自动推 tag 或部署。
+- 公开仓库统一审查和提交；应用按模块构建，不再按旧私有子仓库分别 push。GitHub main/codex/** push 与 PR 到 main 运行 hosted 验证；本次 PG 与 Backend 两条 CI 已通过。main-only JSON 打包/审批作业仍属历史交付，不是 PG 发布入口，不自动推 tag 或部署。
 
 ## Requirement Maintenance
 

@@ -1,11 +1,12 @@
 # PostgreSQL Migration And Service Boundaries
 
-Status: In Progress. Database choice changed by the user on 2026-12-03.
+Status: Shipped for backend/API scope on 2026-12-09. Database choice changed by the user on 2026-12-03.
 This is the active database plan; the MySQL documents retain historical evidence.
 On 2026-12-09 the user authorized downtime and new PostgreSQL databases as the
 sole runtime authority. The old JSON and files are preserved only as migration
-verification/recovery evidence, never as a runtime fallback. SQL acceptance is
-in progress behind maintenance; public admission has not yet been opened.
+verification/recovery evidence, never as a runtime fallback. Public admission is
+open on the new services; 262 production HTTPS checks and both required CI runs
+passed. See the [release evidence and untested boundaries](backend-postgresql-release-20261209.md).
 
 ## Ownership
 
@@ -20,7 +21,8 @@ in progress behind maintenance; public admission has not yet been opened.
 | MQTT dispatch | Delivery attempts, admission and publisher ownership; unchanged external topics |
 | Compatibility gateway | Existing external routes, headers and response contracts; no database ownership |
 
-Initially schemas may share one PostgreSQL instance. Each service has a separate
+Production uses five independent databases on one PostgreSQL 17.9 instance.
+Each owning service has a separate
 runtime role, no superuser/DDL grants and no cross-domain writes. Cross-service
 references are explicit ports, not hidden SQL joins. Course/schedule writes stay
 in one transaction domain; active package and playback intent stay in another.
@@ -85,8 +87,9 @@ can duplicate a valid event; do not claim exactly-once or TV delivery from QoS 0
 1. Freeze a read-only source snapshot and resource manifest; explain all historical
    orphan references and duplicates without auto-merging or deleting records.
 2. Import into a new isolated PostgreSQL database under an explicit migration role.
-   Preserve credentials, original IDs, source order, historical deleted courses and
-   old sessions. Never invoke JSON startup normalization as an importer.
+   Preserve credentials, original IDs, source order and old session fields. Exclude
+   only the explicitly approved obsolete history; preserve the unmodified source
+   and the bound exclusion receipt. Never invoke JSON startup normalization as an importer.
 3. Compare every reconstructed object, ordered relation, checksum and resource hash.
 4. Start compiled independent processes and the gateway. Run client API contracts,
    full business chains, SQL failure/concurrency/restart and MQTT transport tests.

@@ -2,10 +2,11 @@
 
 ## Status
 
-- Status: In Progress
+- Status: Shipped (backend/API acceptance; physical client UI not run)
 - Updated: 2026-12-09
 - Supersedes database choice in [MySQL proposal](REQ-20261129-backend-microservices-mysql.md).
 - 用户明确将数据库改为 PostgreSQL；完整业务微服务和最终 End-to-End 验收目标不变。
+- 2026-12-09 17:06 北京时间正式开放新 PostgreSQL 服务，17:07 完成公网验收；最终状态见[发布报告](../architecture/backend-postgresql-release-20261209.md)。下方带日期的演练与停机检查点是历史记录，不表示当前仍使用 JSON 或仍在维护。
 
 ## Scope And Boundaries
 
@@ -87,7 +88,7 @@
 
 ## Full API Cutover (2026-12-09)
 
-### Current Checkpoint
+### Pre-Opening Checkpoint (Historical)
 
 - 旧 API/发布进程已停止并禁用；入口保持维护，尚未宣布正式开放。七个 owner 和网关使用五个全新独立 PostgreSQL 业务库。
 - 冻结源的 14 集合逐字段读回通过；五份真实备份独立恢复后，78 张表的行数及排序哈希一致。原文件 28,237 项及符号链接 982 项核对通过，私有数据/凭据/备份不进入 Git。
@@ -121,6 +122,15 @@
 - 本地完整提交门禁 17/17 通过；独立真实服务 E2E 84/84，九端合同 44 场景、合并成功路径 112/112；独立运行包测试 6/6。均不等同于生产账号写入、真实客户端 UI 或 TV 硬件验收。
 - 下一步为持久记录 SQL 开写、生产登录和业务读写验收、启动唯一 publisher、解除维护及最终 HTTPS 验证。执行保护要求对“开写后不得直接回退旧 JSON”单独确认；截至本节记录尚未写入该状态，不宣称正式切换完成。
 - GitHub Linux runner 暴露两处测试环境假设：硬编码 macOS 临时目录，以及依赖宿主 `/usr/bin/node`。测试改用系统临时目录和隔离的 systemd root，原样校验生成 unit；真实服务器非 root 解析正反例通过，既不跳过 Linux 检查，也不修改宿主可执行文件或生产配置。修正后的 hosted CI 结果需独立确认。
+
+## Final Release (2026-12-09)
+
+- 正式运行制品为 `3ade819dd3723c56ab3c1427cf91958f8b78a748`，已推送 GitHub；七个业务/聚合服务、兼容网关和唯一 MQTT 发布者均使用该制品。五独立 PostgreSQL 业务库为唯一权威，旧 API 和旧 MQTT 发布进程停止并禁用。
+- GitHub PostgreSQL 与 Backend verification 两条流水线通过；本地完整提交门禁 17/17 通过，server 956/956、严格 PG 回归 645/645。独立编译服务 E2E 包含真实 Broker、五库、跨服务业务链路和 112/112 已登记方法/路径；通过数不是所有分支或 UI 的覆盖率。
+- 最终制品公网 HTTPS 验收 262/262 通过：四端浏览器登录/续期/会话隔离、旧 App 令牌、课程/周课表/模板/动作、Android/Flutter TV 请求、Ops、181 个本地媒体 HEAD、视频 Range 和安装包。真实 SQL -> MQTT 测试只在新建且无设备的隔离场馆进行，QoS 0、retain=false；测试账号及场馆已清理。
+- 保留 47 门课程、168 条排课、411 个动作、36 个模板、11 个用户、3 个场馆、17 条屏幕记录、533 个媒体记录和 52 个安装包记录。仅排除用户批准的 65 条失效历史排课及 186 条异常历史播放记录；原件及冻结备份仍完整保留。
+- 原件与冻结备份 28,237 个文件及 982 个符号链接复核一致；五份切换 SQL 备份实际恢复到独立数据库，78 张表行数和排序摘要一致。新库开写后禁止 JSON 回退，后续恢复必须保留新 SQL 写入。
+- 开机保护已安装并在 Linux 原生解析验证通过：主机重启先进入维护，旧服务不恢复，发布者需人工核验后启动。未实际重启主机；物理 TV 画面、App/Web UI 人工验收及峰值容量测试未执行，不以接口通过代替。
 
 ## References
 
