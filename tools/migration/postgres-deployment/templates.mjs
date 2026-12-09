@@ -19,7 +19,8 @@ export async function templates() {
   for (const owner of OWNERS) {
     const env = { ...base, INFINI_SERVICE_NAME: owner, INFINI_SERVICE_PORT: PORTS[owner], ...(DOMAINS.includes(owner) ? db(owner) : {}) };
     if (owner === 'platform') Object.assign(env, { INFINI_PRESERVATION_KEY_HEX: unset, INFINI_PRESERVATION_KEY_ID: unset,
-      INFINI_COMPAT_BASIC_AUTH: unset, MQTT_AUTH_PASSWORD: unset });
+      INFINI_COMPAT_BASIC_AUTH: unset, MQTT_AUTH_PASSWORD: unset,
+      INFINI_MQTT_SERVICE_CREDENTIALS: unset, INFINI_PLATFORM_LIFECYCLE_ENABLED: '0' });
     if (owner === 'device') Object.assign(env, { INFINI_DEVICE_CREDENTIAL_KEY_HEX: unset, INFINI_DEVICE_CREDENTIAL_KEY_ID: unset });
     if (owner === 'asset') Object.assign(env, { INFINI_ASSET_MEDIA_ROOT: '/srv/infini-media', INFINI_ASSET_PACKAGE_ROOT: '/srv/infini-packages',
       INFINI_DIAGNOSTIC_ROOT: '/srv/infini-diagnostics', INFINI_ASSET_FFMPEG_PATH: '/usr/bin/ffmpeg', INFINI_ASSET_STORAGE: 'local',

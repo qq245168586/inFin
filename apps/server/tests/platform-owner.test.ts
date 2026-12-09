@@ -15,6 +15,40 @@ function context() {
 }
 
 describe('platform owner factory', () => {
+  it.each([undefined, '1', '0'])('controls background lifecycle dispatch with explicit configuration: %j', async value => {
+    vi.useFakeTimers();
+    const f = context(); f.ctx.config.env.INFINI_PLATFORM_LIFECYCLE_ENABLED = value;
+    let app: Awaited<ReturnType<typeof createPlatformOwner>> | undefined;
+    try {
+      app = await createPlatformOwner(f.ctx);
+      expect(vi.getTimerCount()).toBe(0);
+      await app.readiness();
+      await app.readiness();
+      expect(f.query).toHaveBeenCalledTimes(24);
+      expect(f.query.mock.calls.every(([sql]) => sql.startsWith('SELECT '))).toBe(true);
+      expect(vi.getTimerCount()).toBe(value === '0' ? 0 : 1);
+      f.query.mockClear(); f.transaction.mockClear();
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(f.transaction).toHaveBeenCalledTimes(value === '0' ? 0 : 3);
+      expect(f.query).toHaveBeenCalledTimes(value === '0' ? 0 : 3);
+      for (const [sql] of f.query.mock.calls) expect(sql).toContain('FOR UPDATE OF d SKIP LOCKED');
+      expect(f.call).not.toHaveBeenCalled();
+      await app.close?.();
+      expect(vi.getTimerCount()).toBe(0);
+      f.query.mockClear();
+      await vi.advanceTimersByTimeAsync(3000);
+      expect(f.query).not.toHaveBeenCalled();
+      expect(f.close).not.toHaveBeenCalled();
+    } finally {
+      await app?.close?.();
+      vi.useRealTimers();
+    }
+  });
+  it.each(['', ' ', 'true', 'false', '2', '-1', ' 0', '0 ', '01', null, 0, 1, false])('rejects invalid lifecycle configuration before constructing dependencies: %j', async value => {
+    const f = context(); f.ctx.config.env.INFINI_PLATFORM_LIFECYCLE_ENABLED = value;
+    await expect(createPlatformOwner(f.ctx)).rejects.toThrow('INFINI_PLATFORM_LIFECYCLE_ENABLED');
+    expect(f.rpc).not.toHaveBeenCalled(); expect(f.transaction).not.toHaveBeenCalled();
+  });
   it('constructs local auth and SQL repositories without I/O or remote self identity', async () => {
     const f = context(); const app = await createPlatformOwner(f.ctx);
     expect(app.handlers).toHaveLength(2); expect(app.close).toBeTypeOf('function');
@@ -39,8 +73,9 @@ describe('platform owner factory', () => {
     const g = context(); g.ctx.config.name = 'coach'; await expect(createPlatformOwner(g.ctx)).rejects.toThrow('platform owner');
     const h = context(); h.ctx.config.internalToken = 'short'; await expect(createPlatformOwner(h.ctx)).rejects.toThrow('credential');
   });
-  it('readiness reports dependency failure without exposing SQL details or closing the borrowed pool', async () => {
+  it.each([undefined, '0', '1'])('readiness still checks dependencies with lifecycle configuration %j without exposing SQL details or closing the borrowed pool', async value => {
     const f = context(); f.transaction.mockRejectedValue(new Error('private database detail'));
+    f.ctx.config.env.INFINI_PLATFORM_LIFECYCLE_ENABLED = value;
     const app = await createPlatformOwner(f.ctx);
     await expect(app.readiness()).rejects.toMatchObject({ code: 'SERVICE_DEPENDENCY_UNAVAILABLE', message: 'Service dependency unavailable.' });
     expect(f.close).not.toHaveBeenCalled();

@@ -23,6 +23,39 @@ test("publisher process configuration requires dedicated explicit SQL/Broker aut
   assert.equal(loadCoachPublisherConfig({...env,MQTT_URL:"mqtt://127.0.0.1:1883",INFINI_COACH_MQTT_ALLOW_INSECURE_LOOPBACK:"1"}).mqtt.url,"mqtt://127.0.0.1:1883");
 });
 
+test.each([
+  "wss://114.215.185.184/infini/mqtt", "wss://broker.internal/",
+  "wss://broker.internal:8443/custom/mqtt/v2/", "wss://broker.internal/mqtt%20endpoint",
+  "mqtts://broker.internal:8883", "mqtts://broker.internal:8883/"
+])("publisher accepts secure Broker URL %s unchanged", MQTT_URL => {
+  const config=loadCoachPublisherConfig({...publisherEnv(),MQTT_URL});
+  assert.equal(config.mqtt.url,MQTT_URL);
+});
+
+test.each(["127.0.0.1", "[::1]"])("publisher WS requires explicit numeric loopback opt-in for %s", host => {
+  const MQTT_URL=`ws://${host}:8083/infini/mqtt`;
+  for(const flag of [undefined,"0","true"]) {
+    assert.throws(()=>loadCoachPublisherConfig({...publisherEnv(),MQTT_URL,INFINI_COACH_MQTT_ALLOW_INSECURE_LOOPBACK:flag}));
+  }
+  assert.equal(loadCoachPublisherConfig({...publisherEnv(),MQTT_URL,INFINI_COACH_MQTT_ALLOW_INSECURE_LOOPBACK:"1"}).mqtt.url,MQTT_URL);
+});
+
+test.each([
+  "ws://localhost:8083/mqtt", "ws://broker.internal:8083/mqtt", "ws://114.215.185.184/infini/mqtt",
+  "wss://broker.internal", "wss://broker.internal/mqtt?query=1", "wss://broker.internal/mqtt?",
+  "wss://broker.internal/mqtt#fragment", "wss://broker.internal/mqtt#",
+  "wss://user:password@broker.internal/mqtt", "wss://user@broker.internal/mqtt", "wss://@broker.internal/mqtt",
+  "wss://broker.internal/a/../mqtt", "wss://broker.internal/a/%2e%2e/mqtt", "wss://broker.internal/./mqtt",
+  "wss://broker.internal/mqtt endpoint", "wss://broker.internal/mqtt\nendpoint", "wss://broker.internal/mqtt%ZZ",
+  "wss://broker.internal/a\\mqtt", "wss:///mqtt", "https://broker.internal/infini/mqtt",
+  "ws://127.0.0.1:8083/mqtt?query=1", "ws://user:password@127.0.0.1:8083/mqtt",
+  "mqtts://broker.internal:8883/infini/mqtt", "mqtts://broker.internal:8883/?query=1",
+  "mqtts://broker.internal:8883/#fragment", "mqtts://user:password@broker.internal:8883",
+  "mqtt://127.0.0.1:1883/infini/mqtt", "mqtt://broker.internal:1883"
+])("publisher rejects unsafe or incompatible Broker URL %s", MQTT_URL => {
+  assert.throws(()=>loadCoachPublisherConfig({...publisherEnv(),MQTT_URL,INFINI_COACH_MQTT_ALLOW_INSECURE_LOOPBACK:"1"}));
+});
+
 const record = (): SessionRecord => ({ id: "ps_legacy_id", venueId: "venue", coursePackageId: 1, accountNamespace: "ns",
   state: "PREVIEW", version: 1, scheduleId: "42", courseId: 7, duration: 1, expectedDurationMs: 0,
   courseName: "Course", bundleChecksum: "legacy-md5", scheduledStartAtMs: 2000, serverStartAtMs: 0,

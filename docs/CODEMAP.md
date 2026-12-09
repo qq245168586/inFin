@@ -43,6 +43,11 @@ PostgreSQL 开发入口：`apps/server/src/data/postgres/`（连接/事务），
 | `tools/migration/postgres-selected-audit.mjs` | 在内存中组合依赖筛选、视频指纹核对及剩余导入异常审计；只保存私有回执、输出汇总，不落盘新的 JSON 数据源。 |
 | `tools/migration/postgres-approved-source.mjs` | 执行用户明确授权的历史排除与同名动作保留策略，输出内存数据和绑定源哈希的导入清单，其他完整性错误仍阻断。 |
 | `tools/migration/postgres-persist.mjs` | 将有效数据导入全新 PostgreSQL 五 schema 中转库，非管理员 owner、事务导入、引用回填、新连接读回，保留 SQL 库及私有恢复凭据；不自动切流或删库。 |
+| `tools/migration/postgres-deliver-domains.mjs` | 以只读一致性快照导出中转库，恢复为五个永久独立业务库；分离 NOLOGIN DDL owner 与运行账号、逐字段核对，失败保留回执，不改原库或自动切流。 |
+| `tools/migration/postgres-cutover-freeze.mjs` / `postgres-cutover-data.mjs` | 显式停机授权后封住旧写入、完整备份原数据并验证哈希；冻结副本导入新中转库和五个独立库，不覆盖源文件。 |
+| `tools/migration/postgres-candidate-config.mjs` | 从私有凭据生成候选服务环境与 systemd 文件；原数据目录不可作为写目录，后台任务/发布者在验证前关闭。 |
+| `tools/migration/emqx-cli-runtime-wrapper.mjs` | 只在内存修正现有 EMQX CLI 对尾部 Erlang 参数的 data_dir 解析，以 Broker 用户调用，不覆盖原厂脚本。 |
+| `apps/server/src/services/platform-auth/mqtt-auth.ts` | MQTT 服务保留身份使用独立密码，不能用设备共享密码冒充发布者；未配置保留身份时兼容原设备认证。 |
 | `tools/migration/postgres-import-server-run.mjs` | 服务器批量导入入口，读取显式配置，保存私有选择回执及加密 key，调用持久化导入执行器，仅输出统计。 |
 | `tools/migration/postgres-server-rehearsal.mjs` | 服务器本地单 inode 快照、备份证据和待审核清单；在线采集不代表正式停写切点，不自动批准异常。 |
 | `tools/migration/postgres-resource-audit.mjs`、`postgres-prepare-resources.mjs` | 精确资源身份、文件校验和、隔离本地复制与限定 OSS 来源下载；原 URL/storage 不变，真实数据和报告只留服务器私有目录。 |

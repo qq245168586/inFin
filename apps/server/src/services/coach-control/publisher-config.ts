@@ -25,8 +25,14 @@ export function loadCoachPublisherConfig(env:NodeJS.ProcessEnv):CoachPublisherPr
   if(required(env,"INFINI_COACH_BROKER_AUTHORITY")!=="exclusive-rights-externally-verified")throw new Error("External Broker rights verification required");
   if(!["0","1"].includes(required(env,"INFINI_COACH_DEVICE_DISPATCH")))throw new Error("Explicit device dispatch mode required");
   const rawUrl=required(env,"MQTT_URL"),url=new URL(rawUrl);
-  if(!["mqtt:","mqtts:"].includes(url.protocol)||url.username||url.password||url.search||url.hash||(url.pathname&&url.pathname!=="/"))throw new Error("Invalid sole publisher MQTT URL");
-  if(url.protocol==="mqtt:"&&!(env.INFINI_COACH_MQTT_ALLOW_INSECURE_LOOPBACK==="1"&&["127.0.0.1","[::1]"].includes(url.hostname)))throw new Error("Broker requires verified TLS or explicit numeric loopback test transport");
+  const websocket=url.protocol==="ws:"||url.protocol==="wss:";
+  if(!["mqtt:","mqtts:","ws:","wss:"].includes(url.protocol)||url.username||url.password||url.search||url.hash||(!websocket&&url.pathname&&url.pathname!=="/"))throw new Error("Invalid sole publisher MQTT URL");
+  if(websocket){
+    // Require an explicit path and reject URL-parser repairs (dot segments, whitespace, backslashes).
+    const path=rawUrl.match(/^wss?:\/\/[^/?#@\\\s]+(\/[^?#\\\s]*)$/i)?.[1];
+    if(!url.hostname||!path||path!==url.pathname||/%(?![0-9a-f]{2})/i.test(path))throw new Error("Invalid sole publisher MQTT URL");
+  }
+  if((url.protocol==="mqtt:"||url.protocol==="ws:")&&!(env.INFINI_COACH_MQTT_ALLOW_INSECURE_LOOPBACK==="1"&&["127.0.0.1","[::1]"].includes(url.hostname)))throw new Error("Broker requires verified TLS or explicit numeric loopback test transport");
   const clientId=required(env,"INFINI_COACH_MQTT_CLIENT_ID");
   if(!/^[a-zA-Z0-9:_-]{1,128}$/.test(clientId))throw new Error("Invalid publisher client ID");
   const pg:PgConfig={host:required(env,"INFINI_DB_HOST"),port:positive(env,"INFINI_DB_PORT",0,65535),

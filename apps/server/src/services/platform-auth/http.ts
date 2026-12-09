@@ -3,7 +3,8 @@ import type { BrowserSessionPort } from '../../domain/browser-session.js';
 import { isBrowserClient } from '../../domain/browser-session.js';
 import { handleBrowserAuthentication } from '../../interfaces/http/browser-session-auth.js';
 import { sendJson, sendNoContent } from '../../utils/http.js';
-import { configuredSecret, hasConfiguredCompatBasicAuth } from '../../config/runtime-secrets.js';
+import { hasConfiguredCompatBasicAuth } from '../../config/runtime-secrets.js';
+import { createMqttPasswordGuard } from './mqtt-auth.js';
 import { resolveGatewayRoute } from '../compat-gateway/routes.js';
 import { authenticateOwnerRequest, type IdentityPort, type PublicActor } from '../service-runtime/identity.js';
 import { PLATFORM_RPC } from '../service-runtime/contracts.js';
@@ -12,7 +13,7 @@ import type { PlatformActor } from './account-ports.js';
 import { PlatformAccountError } from './account-ports.js';
 import type { PostgresAccountRepository } from './postgres-accounts.js';
 import type { PostgresVenueRepository } from './postgres-venues.js';
-import { matches, rows, trim } from './shared.js';
+import { rows, trim } from './shared.js';
 import { PlatformLifecyclePending, type PostgresPlatformLifecycleDispatcher } from './lifecycle.js';
 
 export type PlatformHttpHandler = (req: IncomingMessage, res: ServerResponse, url: URL) => Promise<boolean>;
@@ -115,7 +116,7 @@ export function createPlatformInternalHandler(deps: Pick<PlatformHttpDependencie
 export function createPlatformHttpHandler(deps: PlatformHttpDependencies): PlatformHttpHandler {
   const identity = createPlatformIdentityPort(deps); const internal = createPlatformInternalHandler(deps);
   const env = { ...deps.env };
-  const mqttPassword = configuredSecret(env.MQTT_AUTH_PASSWORD !== undefined ? 'MQTT_AUTH_PASSWORD' : 'MQTT_PASSWORD', env);
+  const mqttPasswordAllowed = createMqttPasswordGuard(env);
   return async (req, res, url) => {
     if (url.pathname.startsWith('/internal/platform/')) return internal(req, res, url);
     const operationId = url.pathname === '/api/admin/venues' ? url.searchParams.get('operationId') : null;
@@ -127,7 +128,7 @@ export function createPlatformHttpHandler(deps: PlatformHttpDependencies): Platf
         let input: Record<string, any>;
         try { input = await body(req); } catch (error) { if (error instanceof HttpInputError && error.status === 400) input = {}; else throw error; }
         const password = String(input.password || '').trim();
-        const result = mqttPassword && password && matches(mqttPassword, password)
+        const result = mqttPasswordAllowed(String(input.username || '').trim(), password)
           ? { result: 'allow', is_superuser: false, client_attrs: { username: String(input.username || '').trim(), clientid: String(input.clientid || input.clientId || '').trim() } }
           : { result: 'deny', is_superuser: false };
         const json = JSON.stringify(result); res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Content-Length': Buffer.byteLength(json) }); res.end(json); return true;

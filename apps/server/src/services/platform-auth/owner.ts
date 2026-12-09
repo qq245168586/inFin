@@ -15,6 +15,10 @@ export async function createPlatformOwner(context: OwnerContext): Promise<OwnerA
   if (context.config.name !== 'platform') throw new Error('Platform factory requires platform owner configuration');
   if (!context.uow) throw new Error('Platform factory requires an explicit PostgreSQL unit of work');
   const env = { ...context.config.env };
+  const lifecycleEnabled = env.INFINI_PLATFORM_LIFECYCLE_ENABLED;
+  if (lifecycleEnabled !== undefined && lifecycleEnabled !== '0' && lifecycleEnabled !== '1') {
+    throw new Error('INFINI_PLATFORM_LIFECYCLE_ENABLED must be 0 or 1 when configured');
+  }
   const keyHex = env.INFINI_PRESERVATION_KEY_HEX;
   const keyId = env.INFINI_PRESERVATION_KEY_ID;
   if (typeof keyHex !== 'string' || !/^[a-f0-9]{64}$/i.test(keyHex)) throw new Error('INFINI_PRESERVATION_KEY_HEX must be exactly 64 hex characters');
@@ -59,7 +63,7 @@ export async function createPlatformOwner(context: OwnerContext): Promise<OwnerA
             (SELECT count(*) FROM platform_event_deliveries d WHERE d.event_id=e.id) <> 2 LIMIT 1`);
           if (incomplete.rowCount) throw new Error('Incomplete platform lifecycle migration');
         });
-        lifecycle.start();
+        if (lifecycleEnabled !== '0') lifecycle.start();
       } catch { throw new ServiceDependencyError(); }
     }
   };
