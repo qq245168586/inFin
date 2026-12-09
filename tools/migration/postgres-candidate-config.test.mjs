@@ -17,7 +17,8 @@ async function fixture(t) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'infini-candidate-'));
   t.after(() => fs.rm(root, { recursive: true, force: true }));
   const directories = Object.fromEntries(['media', 'package', 'diagnostics', 'ops', 'backup'].map(k => [k, path.join(root, k)]));
-  for (const dir of [...Object.values(directories), path.join(root, 'live'), path.join(root, 'artifact with spaces')]) await fs.mkdir(dir);
+  const configRoot = path.join(root, 'config');
+  for (const dir of [...Object.values(directories), configRoot, path.join(root, 'live'), path.join(root, 'artifact with spaces')]) await fs.mkdir(dir);
   await fs.writeFile(path.join(root, 'live', 'original.json'), 'unchanged');
   const input = {
     credentials: { runtime: Object.fromEntries(owners.slice(0, 5).map(name => [name, {
@@ -27,7 +28,7 @@ async function fixture(t) {
       MQTT_URL: 'mqtts://broker.example:8883', MQTT_USERNAME: 'old-client', MQTT_PASSWORD: 'old-outbound-password',
       INFINI_ASSET_FFMPEG_PATH: '/usr/bin/ffmpeg', INFINI_PUBLIC_BASE_URL: 'https://example.test/infini',
       INFINI_DATA_ROOT: path.join(root, 'live'), DO_NOT_COPY: 'old-secret' },
-    directories, liveDataRoots: [path.join(root, 'live')], artifactRoot: path.join(root, 'artifact with spaces'),
+    directories, configRoot, liveDataRoots: [path.join(root, 'live')], artifactRoot: path.join(root, 'artifact with spaces'),
     publicOrigin: 'https://example.test', ports: Object.fromEntries([...owners, 'gateway'].map((k, i) => [k, 4410 + i])),
   };
   return { root, input };
@@ -156,7 +157,7 @@ test('3100 ingress keeps public origin and resource prefix without generating Ng
   assert.equal(result.env.asset.INFINI_PUBLIC_BASE_URL, input.effectiveEnv.INFINI_PUBLIC_BASE_URL);
   assert.equal(result.env.asset.INFINI_MEDIA_X_ACCEL_PREFIX, '');
   assert.ok(Object.keys(result.files).every(k => !k.includes('nginx')));
-  assert.ok(Object.values(result.systemd).every(s => s.includes('EnvironmentFile=/etc/infini/pg-candidate/env/')));
+  assert.ok(Object.values(result.systemd).every(s => s.includes(`EnvironmentFile=${input.configRoot}/env/`)));
 });
 
 test('systemd scalar paths are literal while ExecStart and path lists retain word quoting', async t => {
@@ -199,26 +200,86 @@ test('systemd verification rejects exit-zero warnings as well as nonzero exits',
   assert.throws(() => assertCleanSystemdVerification({ status: null, stderr: '', error: new Error('spawn failed') }));
 });
 
+const parserExecutable = '#!/bin/sh\n# Parser fixture only; systemd-analyze must never execute this.\nexit 99\n';
+async function nativeSystemdFixture(root, result) {
+  const isolatedRoot = path.join(root, 'systemd-root');
+  const inside = absolute => path.join(isolatedRoot, absolute.slice(1));
+  const unitDirectory = inside('/etc/systemd/system');
+  const { artifactRoot, configRoot, directories, live } = result.layout;
+  for (const directory of [unitDirectory, inside('/usr/bin'), inside('/run'), inside('/var'),
+    inside(`${artifactRoot}/apps/server`), inside(`${configRoot}/env`),
+    ...Object.values(directories).map(inside), ...live.map(inside)]) {
+    await fs.mkdir(directory, { recursive: true });
+  }
+  // Offline verify checks executable access, not execution. Never provision the host /usr/bin/node.
+  const executable = inside('/usr/bin/node');
+  await fs.writeFile(executable, parserExecutable, { mode: 0o755 });
+  await fs.writeFile(inside('/etc/os-release'), 'ID=infini-parser-fixture\n');
+  for (const name of ['sysinit', 'basic', 'shutdown', 'network-online', 'sockets', 'local-fs']) {
+    await fs.writeFile(path.join(unitDirectory, `${name}.target`),
+      `[Unit]\nDescription=Isolated ${name} target\nDefaultDependencies=no\n`);
+  }
+  await fs.writeFile(path.join(unitDirectory, 'system.slice'),
+    '[Unit]\nDescription=Isolated system slice\nDefaultDependencies=no\n[Slice]\n');
+  for (const [name, text] of Object.entries(result.systemd)) {
+    await fs.writeFile(path.join(unitDirectory, name), text);
+  }
+  for (const [name, text] of Object.entries(result.files)) {
+    if (name.startsWith('env/')) await fs.writeFile(inside(`${configRoot}/${name}`), text, { mode: 0o600 });
+  }
+  for (const entry of ['service-runtime/main.js', 'compat-gateway/main.js', 'coach-control/publisher-main.js']) {
+    const file = inside(`${artifactRoot}/apps/server/dist/services/${entry}`);
+    await fs.mkdir(path.dirname(file), { recursive: true });
+    await fs.writeFile(file, '// Parser fixture only; never executed.\n');
+  }
+  return { isolatedRoot, unitDirectory, executable };
+}
+
+test('native parser fixture supplies executable and dependencies without changing generated units', async t => {
+  const { input, root } = await fixture(t);
+  const result = await generateCandidateConfig(input);
+  const sandbox = await nativeSystemdFixture(root, result);
+  assert.equal(result.layout.configRoot, path.join(root, 'config'));
+  assert.ok(Object.values(result.systemd).every(text => !text.includes('/etc/infini/pg-candidate')));
+  assert.equal(await fs.readFile(sandbox.executable, 'utf8'), parserExecutable);
+  assert.equal((await fs.stat(sandbox.executable)).mode & 0o111, 0o111);
+  assert.ok(sandbox.executable.startsWith(root + path.sep));
+  for (const [name, text] of Object.entries(result.systemd)) {
+    assert.equal(await fs.readFile(path.join(sandbox.unitDirectory, name), 'utf8'), text);
+  }
+  for (const name of ['sysinit.target', 'basic.target', 'shutdown.target', 'network-online.target', 'sockets.target', 'local-fs.target', 'system.slice']) {
+    assert.ok((await fs.stat(path.join(sandbox.unitDirectory, name))).isFile());
+  }
+  await assert.rejects(fs.stat(path.join(sandbox.isolatedRoot, result.layout.configRoot.slice(1), 'open-writes-authorized')), { code: 'ENOENT' });
+});
+
 test('native systemd-analyze verifies all units without stderr diagnostics when available', async t => {
   const probe = spawnSync('systemd-analyze', ['--version'], { encoding: 'utf8', timeout: 5000 });
-  if (probe.error?.code === 'ENOENT') { t.skip('systemd-analyze is not installed on this host'); return; }
+  if (probe.error?.code === 'ENOENT' && process.platform !== 'linux') {
+    t.skip('systemd-analyze is not installed on this non-Linux host'); return;
+  }
   assertCleanSystemdVerification(probe);
   const { input, root } = await fixture(t);
   const result = await generateCandidateConfig(input);
-  const files = [];
-  for (const [name, text] of Object.entries(result.systemd)) {
-    const file = path.join(root, name); await fs.writeFile(file, text); files.push(file);
-  }
+  const sandbox = await nativeSystemdFixture(root, result);
   const options = { encoding: 'utf8', timeout: 15000,
-    env: { ...process.env, SYSTEMD_LOG_LEVEL: 'warning', SYSTEMD_COLORS: '0', SYSTEMD_URLIFY: '0' } };
-  assertCleanSystemdVerification(spawnSync('systemd-analyze', ['--man=no', 'verify', ...files], options));
+    env: { PATH: process.env.PATH ?? '/usr/bin:/bin', LANG: 'C', LC_ALL: 'C',
+      SYSTEMD_LOG_LEVEL: 'warning', SYSTEMD_COLORS: '0', SYSTEMD_URLIFY: '0' } };
+  const verify = names => spawnSync('systemd-analyze', ['--root', sandbox.isolatedRoot, '--man=no', 'verify', ...names], options);
+  assertCleanSystemdVerification(verify(Object.keys(result.systemd)));
+  // Prove executable verification remains active inside the root, rather than suppressing missing-command errors.
+  await fs.unlink(sandbox.executable);
+  const missingExecutable = verify(['infini-candidate-platform.service']);
+  assert.match(missingExecutable.stderr, /\/usr\/bin\/node.*(?:not executable|No such file)/);
+  assert.throws(() => assertCleanSystemdVerification(missingExecutable));
+  await fs.writeFile(sandbox.executable, parserExecutable, { mode: 0o755 });
   // Exercise the actual parser, not just exit status: these malformed scalar values may only warn.
   for (const directive of ['WorkingDirectory', 'EnvironmentFile', 'ConditionPathExists']) {
-    const file = path.join(root, 'infini-candidate-publisher.service');
+    const file = path.join(sandbox.unitDirectory, 'infini-candidate-publisher.service');
     const malformed = result.systemd['infini-candidate-publisher.service']
       .replace(new RegExp(`^${directive}=(.+)$`, 'm'), `${directive}="$1"`);
     await fs.writeFile(file, malformed);
-    const run = spawnSync('systemd-analyze', ['--man=no', 'verify', file], options);
+    const run = verify(['infini-candidate-publisher.service']);
     assert.ok(run.stderr.includes(directive), `native parser did not report malformed ${directive}`);
     assert.throws(() => assertCleanSystemdVerification(run));
   }
@@ -242,12 +303,12 @@ test('raw five-domain credentials and legacy MQTT_PASSWORD fallback remain suppo
 });
 
 test('private CA and SQL TLS are carried explicitly rather than bypassed', async t => {
-  const { input } = await fixture(t);
+  const { input, root } = await fixture(t);
   input.credentials.runtime.course.host = 'db.example';
   input.credentials.runtime.course.tls = { ca: 'test CA contents\nsecond line' };
   input.effectiveEnv.INFINI_COACH_MQTT_TLS_CA = 'test broker CA';
   await assert.rejects(generateCandidateConfig(input), /ops CA file/);
-  input.effectiveEnv.NODE_EXTRA_CA_CERTS = '/etc/infini/broker-ca.pem';
+  input.effectiveEnv.NODE_EXTRA_CA_CERTS = path.join(root, 'broker-ca.pem');
   const result = await generateCandidateConfig(input);
   assert.equal(result.env.course.INFINI_DB_TLS_CA, input.credentials.runtime.course.tls.ca);
   assert.equal(result.env.ops.NODE_EXTRA_CA_CERTS, input.effectiveEnv.NODE_EXTRA_CA_CERTS);

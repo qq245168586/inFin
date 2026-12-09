@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createRequire, isBuiltin } from 'node:module';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { buildServerBundle, collectRuntimeSpecifiers } from './postgres-server-bundle.mjs';
 
@@ -47,8 +48,9 @@ test('computed, mutable, cyclic and environment-derived imports fail closed', ()
 });
 
 test('invalid mode and existing destinations fail before build or overwrite', async t => {
-  const directory = await mkdtemp('/private/tmp/infini-bundle-validation-');
+  const directory = await mkdtemp(path.join(tmpdir(), 'infini-bundle-validation-'));
   t.after(() => rm(directory, { recursive: true, force: true }));
+  assert.equal(path.dirname(directory), path.resolve(tmpdir()));
   const absent = path.join(directory, 'not-created');
   await assert.rejects(buildServerBundle(absent, { mode: 'production' }), /INVALID_BUNDLE_MODE/);
   await assert.rejects(lstat(absent), { code: 'ENOENT' });
@@ -68,7 +70,8 @@ test('candidate config has only its schema-manifest dependency and Node builtins
 test('real migration and runtime archives have a complete detached closure and fail only on missing env', {
   skip: process.env.INFINI_BUNDLE_RUNTIME_BUILD_TEST !== '1', timeout: 240000
 }, async t => {
-  const directory = await mkdtemp('/private/tmp/infini-runtime-bundle-');
+  const directory = await mkdtemp(path.join(tmpdir(), 'infini-runtime-bundle-'));
+  assert.equal(path.dirname(directory), path.resolve(tmpdir()));
   t.diagnostic(`Retained build root: ${directory}`);
   const migration = await buildServerBundle(path.join(directory, 'migration'));
   const runtime = await buildServerBundle(path.join(directory, 'runtime'), { mode: 'runtime' });
